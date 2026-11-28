@@ -1129,12 +1129,12 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 <div class="html-learning" id="html-lessons">
 <div class="html-intro">
 <div class="html-badge"><i class="fa-brands fa-python"></i> PYTHON • COMPLETE COURSE</div>
-<h2>تعلم <span>Python</span> من الصفر</h2>
-<p>تعلم Python خطوة بخطوة، من المتغيرات وأنواع البيانات والشروط والحلقات إلى القوائم والقواميس والدوال والبرمجة كائنية التوجه وتحليل البيانات وبناء المشاريع.</p>
+<h2><span data-i18n="pythonCourseTitle">تعلم</span> <span>Python</span> <span data-i18n="pythonFromScratch">من الصفر</span></h2>
+<p data-i18n="pythonCourseDescription">تعلم Python خطوة بخطوة، من المتغيرات وأنواع البيانات والشروط والحلقات إلى القوائم والقواميس والدوال والبرمجة كائنية التوجه وتحليل البيانات وبناء المشاريع.</p>
 </div>
 <div class="html-search-wrap">
 <i class="fa-solid fa-magnifying-glass"></i>
-<input aria-label="ابحث في دروس Python" class="html-search" id="lessonSearch" placeholder="ابحث عن درس... مثل: المتغيرات، الشروط، الحلقات، القوائم، الدوال، NumPy" type="search"/>
+<input aria-label="ابحث في دروس Python" data-i18n-aria="pythonSearchAria" class="html-search" id="lessonSearch" data-i18n-placeholder="pythonSearchPlaceholder" placeholder="ابحث عن درس... مثل: المتغيرات، الشروط، الحلقات، القوائم، الدوال، NumPy" type="search"/>
 </div>
 <div class="html-lessons-grid" id="htmlLessonsGrid"><article class="html-topic" data-search="ما هي Python؟ Python برمجة ما هي python؟"><div class="html-topic-head"><span class="html-topic-num">01</span><h3>ما هي Python؟</h3></div><p>Python لغة برمجة عالية المستوى، سهلة القراءة وتُستخدم في تطوير الويب وتحليل البيانات والذكاء الاصطناعي والأتمتة وغيرها.</p><div class="html-tip">تتميز Python ببساطة صياغتها وتوفر مكتبات كثيرة.</div></article><article class="html-topic" data-search="تثبيت Python وتجهيز بيئة العمل Python برمجة تثبيت python وتجهيز بيئة العمل"><div class="html-topic-head"><span class="html-topic-num">02</span><h3>تثبيت Python وتجهيز بيئة العمل</h3></div><p>يمكن تثبيت Python من الموقع الرسمي، ثم كتابة البرامج في محرر مثل VS Code أو تشغيلها من الطرفية Terminal.</p><div class="code-box"><div class="code-top"><span>terminal.txt</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>python --version
 # أو في بعض الأنظمة:
@@ -1525,10 +1525,10 @@ top_student = max(students, key=students.get)
 print(&quot;Average:&quot;, average)
 print(&quot;Top student:&quot;, top_student)
 print(&quot;Grade:&quot;, students[top_student])</code></pre></div><div class="html-tip">استخدم اسم Mouattassim ضمن بيانات التدريب، ثم جرّب إضافة طلاب آخرين.</div></article></div>
-<div class="html-no-results" id="noLessons">لا توجد دروس مطابقة لبحثك.</div>
+<div class="html-no-results" id="noLessons" data-i18n="pythonNoResults">لا توجد دروس مطابقة لبحثك.</div>
 <div class="html-project">
-<h3><i class="fa-solid fa-laptop-code"></i> مشروعك الأول</h3>
-<p>بعد إنهاء الدروس، جرّب إنشاء صفحة تعريفية بسيطة تحتوي على عنوان رئيسي، وفقرة عنك، وصورة، ورابط، وقائمة بالمهارات التي تتعلمها. لا تنتقل إلى CSS قبل أن تفهم هيكل HTML جيدًا.</p>
+<h3><i class="fa-solid fa-laptop-code"></i> <span data-i18n="pythonProjectTitle">مشروعك الأول</span></h3>
+<p data-i18n="pythonProjectDescription">بعد إنهاء الدروس، جرّب إنشاء صفحة تعريفية بسيطة تحتوي على عنوان رئيسي، وفقرة عنك، وصورة، ورابط، وقائمة بالمهارات التي تتعلمها. لا تنتقل إلى CSS قبل أن تفهم هيكل HTML جيدًا.</p>
 </div>
 </div>
 </section>
@@ -1604,7 +1604,16 @@ servicesDescription: "اكتسب المعرفة خطوة بخطوة، وطبق �
 contact: "تواصل معنا",
 
 footerDescription: "طريقك نحو التميز في عالم البرمجة.",
-rights: "جميع الحقوق محفوظة."
+rights: "جميع الحقوق محفوظة.",
+
+pythonCourseTitle: "تعلم",
+pythonFromScratch: "من الصفر",
+pythonCourseDescription: "تعلم Python خطوة بخطوة، من المتغيرات وأنواع البيانات والشروط والحلقات إلى القوائم والقواميس والدوال والبرمجة كائنية التوجه وتحليل البيانات وبناء المشاريع.",
+pythonSearchAria: "ابحث في دروس Python",
+pythonSearchPlaceholder: "ابحث عن درس... مثل: المتغيرات، الشروط، الحلقات، القوائم، الدوال، NumPy",
+pythonNoResults: "لا توجد دروس مطابقة لبحثك.",
+pythonProjectTitle: "مشروعك الأول",
+pythonProjectDescription: "بعد إنهاء الدروس، جرّب إنشاء صفحة تعريفية بسيطة تحتوي على عنوان رئيسي، وفقرة عنك، وصورة، ورابط، وقائمة بالمهارات التي تتعلمها. لا تنتقل إلى CSS قبل أن تفهم هيكل HTML جيدًا."
 
 },
 
@@ -1648,7 +1657,16 @@ servicesDescription: "Gain knowledge step by step and apply what you learn throu
 contact: "Contact Us",
 
 footerDescription: "Your path to excellence in programming.",
-rights: "All rights reserved."
+rights: "All rights reserved.",
+
+pythonCourseTitle: "Learn",
+pythonFromScratch: "from Scratch",
+pythonCourseDescription: "Learn Python step by step, from variables, data types, conditions and loops to lists, dictionaries, functions, object-oriented programming, data analysis and project building.",
+pythonSearchAria: "Search Python lessons",
+pythonSearchPlaceholder: "Search for a lesson... e.g. variables, conditions, loops, lists, functions, NumPy",
+pythonNoResults: "No lessons match your search.",
+pythonProjectTitle: "Your First Project",
+pythonProjectDescription: "After completing the lessons, try creating a simple profile page with a main heading, a paragraph about yourself, an image, a link and a list of the skills you are learning. Do not move on to CSS before you understand the structure of HTML."
 
 },
 
@@ -1692,7 +1710,16 @@ servicesDescription: "Acquérez des connaissances étape par étape et appliquez
 contact: "Contactez-nous",
 
 footerDescription: "Votre chemin vers l'excellence en programmation.",
-rights: "Tous droits réservés."
+rights: "Tous droits réservés.",
+
+pythonCourseTitle: "Apprendre",
+pythonFromScratch: "depuis zéro",
+pythonCourseDescription: "Apprenez Python étape par étape : variables, types de données, conditions et boucles, puis listes, dictionnaires, fonctions, programmation orientée objet, analyse de données et création de projets.",
+pythonSearchAria: "Rechercher dans les cours Python",
+pythonSearchPlaceholder: "Rechercher une leçon... ex. variables, conditions, boucles, listes, fonctions, NumPy",
+pythonNoResults: "Aucun cours ne correspond à votre recherche.",
+pythonProjectTitle: "Votre premier projet",
+pythonProjectDescription: "Après avoir terminé les leçons, essayez de créer une page de présentation simple contenant un titre principal, un paragraphe à votre sujet, une image, un lien et une liste des compétences que vous apprenez. Ne passez pas au CSS avant d’avoir compris la structure du HTML."
 
 }
 
@@ -1719,6 +1746,20 @@ function setLanguage(language) {
             element.textContent = translations[selected][key];
         }
 
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        if (translations[selected][key] !== undefined) {
+            element.placeholder = translations[selected][key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        const key = element.dataset.i18nAria;
+        if (translations[selected][key] !== undefined) {
+            element.setAttribute("aria-label", translations[selected][key]);
+        }
     });
 
     languageSelect.value = selected;
