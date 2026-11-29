@@ -1726,6 +1726,131 @@ rights: "Tous droits réservés."
 
 };
 
+
+/* ================= CSS COURSE TRANSLATIONS ================= */
+const cssCourseOriginals = (() => {
+ const intro = document.querySelector('.html-intro');
+ const search = document.getElementById('lessonSearch');
+ const project = document.querySelector('.html-project');
+ return {
+  badge: intro?.querySelector('.html-badge')?.innerHTML || '',
+  title: intro?.querySelector('h2')?.innerHTML || '',
+  description: intro?.querySelector('p')?.textContent || '',
+  search: search?.placeholder || '',
+  searchLabel: search?.getAttribute('aria-label') || '',
+  titles: [...document.querySelectorAll('.html-topic h3')].map(el => el.textContent),
+  descriptions: [...document.querySelectorAll('.html-topic > p')].map(el => el.textContent),
+  tips: [...document.querySelectorAll('.html-tip')].map(el => el.textContent),
+  searchData: [...document.querySelectorAll('.html-topic')].map(el => el.getAttribute('data-search') || ''),
+  copy: [...document.querySelectorAll('.copy-code')].map(el => el.innerHTML),
+  noResults: document.getElementById('noLessons')?.textContent || '',
+  projectTitle: project?.querySelector('h3')?.innerHTML || '',
+  projectDescription: project?.querySelector('p')?.textContent || ''
+ };
+})();
+
+const cssCourseText = {
+ en: {
+  badge: 'CSS • COMPLETE COURSE',
+  title: 'Learn <span>CSS</span> from Zero',
+  description: 'Learn to style web pages step by step, from the basics of colors and fonts to Flexbox, Grid, responsive design and animations.',
+  search: 'Search CSS lessons... e.g. colors, Flexbox, Grid, Responsive',
+  searchLabel: 'Search CSS lessons',
+  copy: 'Copy code',
+  noResults: 'No lessons match your search. Try another keyword.',
+  projectTitle: 'Your First Project',
+  projectDescription: 'After completing the lessons, create a simple personal profile card with an image, your name, a short description and a button. Build its HTML structure first, then use CSS to style it.',
+  titles: ["What is CSS?", "Ways to Add CSS", "Linking CSS to an HTML Page", "CSS Rule Structure", "Selectors", "Multiple and Nested Selectors", "Colors", "Backgrounds", "Text and Fonts", "Units of Measurement", "Width and Height", "Margin and Padding", "Borders and Rounded Corners", "The Box Model", "Display Property", "Inline, Block and Inline-Block", "Positioning Elements", "Overflow", "Shadows", "Opacity and Visibility", "Pseudo-classes", "Combinators", "Position Property", "Stacking Order: z-index", "Flexbox: Introduction", "Flexbox: Alignment and Distribution", "Flexbox: Wrapping and Growth", "CSS Grid: Introduction", "Grid: Flexible Columns", "Responsive Design", "Media Queries", "Hover, Focus and Active States", "Before and After Pseudo-elements", "Transitions", "Transforms", "Animations and Keyframes", "CSS Variables", "calc, min, max and clamp Functions", "Lists and Tables", "Styling Images and Videos", "Styling Forms", "Transparent Layers and Gradients", "CSS Organization and Best Practices", "Specificity and Rule Priority", "Inheritance and Default Values", "Print Styles", "Accessibility and Reduced Motion", "Practical Project: Profile Card"],
+  descriptions: ["CSS stands for Cascading Style Sheets. It is the language responsible for styling HTML pages and controlling colors, fonts, spacing and layout.", "CSS can be added in three ways: an external file, a style element inside head, or a style attribute on an element. An external file is recommended for organizing a project.", "Create a file named style.css next to your HTML file, then connect it inside the head element using link.", "A CSS rule consists of a selector, followed by braces containing properties and values.", "Selectors identify the HTML elements you want to style. You can select an element by its tag name, class or id.", "You can style several selectors together using commas, or target an element inside another element by separating selectors with a space.", "CSS supports color names, Hex, RGB, RGBA and HSL. Choose the format that suits your project's color system.", "You can control the background color or add an image, then set its repeat behavior and size.", "Control text appearance using properties such as color, font-family, font-size, font-weight, line-height and text-align.", "CSS supports units such as px, %, em, rem, vw and vh. Choose fixed or flexible units according to the layout.", "Use width, height, min-width, max-width, min-height and max-height to control element dimensions.", "Margin creates space outside an element, while padding creates space between its content and its border.", "Use border to set an element's border and border-radius to round its corners.", "The box model consists of content, padding, border and margin. These layers determine the total size an element occupies.", "The display property determines how an element participates in layout, for example block, inline, flex or grid.", "Block elements usually start on a new line, inline elements flow within text, and inline-block combines features of both.", "Use display and positioning rules to control how elements are placed and arranged on the page.", "The overflow property controls what happens when content exceeds an element's available space.", "box-shadow adds a shadow around an element, while text-shadow adds a shadow to text.", "opacity controls transparency. visibility hides an element while preserving its layout space.", "Pseudo-classes style an element according to its state or position, such as hover, focus, first-child or checked.", "Combinators describe relationships between elements, such as descendants, direct children, adjacent siblings and general siblings.", "Positioning determines how an element is placed using static, relative, absolute, fixed or sticky.", "z-index controls the stacking order of overlapping elements. A higher value usually appears above a lower value within the same stacking context.", "Flexbox is a one-dimensional layout system for arranging items in a row or column. Enable it with display: flex on the parent.", "Use justify-content to distribute items along the main axis and align-items to align them along the cross axis.", "flex-wrap allows items to move onto a new line. flex-grow, flex-shrink and flex-basis control flexible item sizing.", "CSS Grid is a two-dimensional layout system for controlling rows and columns together. Enable it with display: grid on the container.", "Use repeat and minmax to create columns that adapt to available space instead of fixing the number of columns manually.", "Responsive design makes a page work on phones, tablets and large screens using flexible units, suitable images and media queries.", "@media applies CSS rules when a condition is met, such as a particular screen width. It is often used to adjust columns, font sizes and menus.", "Pseudo-classes style elements in states such as hover when the pointer passes over, focus when focused and active while pressed.", "::before and ::after add decorative content before or after an element's content. They usually require the content property.", "transition makes property changes smoother, such as color or size changes on hover.", "transform can move, rotate, scale or skew an element without changing the document flow.", "Use @keyframes to define animation stages, then animation to run them and set duration and repetition.", "Define variables using --name and access them with var(). They are often placed in :root to make them available throughout the page.", "CSS functions help calculate flexible sizes. calc performs calculations, min and max choose values, and clamp sets minimum, flexible and maximum values.", "Style lists with list-style and tables with border-collapse, padding and cell borders.", "Use object-fit to control how an image or video fills its area, and object-position to choose the visible part.", "Style input, textarea, select and button like other elements, while considering focus states and touch target size.", "linear-gradient and radial-gradient create gradient backgrounds. A gradient can also be combined with a background image to create a color overlay.", "Divide styles into clear sections, use understandable class names, avoid duplicated rules and do not increase specificity unnecessarily.", "When rules conflict, selector priority, rule origin, source order and !important matter. Avoid using !important as a permanent solution.", "Some CSS properties, such as color and font-family, are usually inherited from the parent, while properties such as margin are not normally inherited.", "@media print prepares a page for printing, for example by hiding buttons and menus or changing colors and backgrounds.", "Ensure clear contrast, show focus indicators and do not use color as the only way to communicate meaning. Respect reduced-motion preferences.", "Combine what you have learned to create a profile card with an image, name, description and button. Start with HTML structure, then connect the CSS file."],
+  tips: ["HTML builds the page structure, while CSS gives it its appearance and design.", "An external stylesheet makes styles reusable across multiple pages.", "Make sure the path to the CSS file is correct.", "End every declaration with a semicolon ;", "Use class when you want to apply the same styling to several elements.", "A comma applies the same style to multiple selectors; a space targets a nested element.", "RGBA lets you control transparency.", "background-size: cover fills the area but may crop the image.", "Use line-height to improve readability.", "rem is based on the root font size, while em is based on the current element's font size.", "max-width helps prevent content from becoming too wide.", "Use margin for outside spacing and padding for inside spacing.", "border-radius controls how rounded the corners appear.", "box-sizing: border-box makes width calculations easier.", "Flex and Grid are powerful display values for modern layouts.", "Use block for elements that should take a full line.", "Choose the positioning mode according to the behavior you need.", "overflow: auto shows scrollbars only when necessary.", "Keep shadows subtle so the interface remains clear.", "opacity: 0 makes an element transparent but does not remove its layout space.", "Pseudo-classes do not require adding extra classes in HTML.", "Combinators help target elements based on their relationship in the document.", "absolute is positioned relative to its nearest positioned ancestor.", "Understand positioning and stacking contexts when using z-index.", "An element with display: flex is called a flex container.", "Change flex-direction to see how the main axis changes.", "gap adds consistent spacing without needing margins.", "Grid is useful for card layouts and multi-column sections.", "auto-fit with minmax is useful for responsive card grids.", "Start with a simple small-screen layout, then expand it for larger screens.", "Choose a breakpoint when the design needs to change; it is not a magic number.", "Do not rely on hover alone; the interface must also work with a keyboard.", "Use pseudo-elements for decoration, not essential information.", "Specify the properties you want to transition instead of using all unnecessarily.", "You can combine more than one transform in the same property.", "Use animation moderately and respect prefers-reduced-motion.", "Variables make it easy to change site colors and sizes from one place.", "clamp is useful for responsive font sizes without many media queries.", "Ensure text and background contrast is clear in tables.", "cover fills the area and may crop the image; contain displays the entire image.", "Do not remove outline unless you provide a clear alternative focus indicator.", "Gradients can replace a simple background image in many interfaces.", "Good organization makes a project easier to maintain and extend.", "An id selector has higher specificity than a class selector; an element selector has lower specificity.", "Use inherit, initial or unset to control a property's value.", "Check the print preview to ensure important content is visible.", "Good design should be understandable and usable in different ways.", "Try changing the colors, spacing and corner radius yourself."]
+ },
+ fr: {
+  badge: 'CSS • COURS COMPLET',
+  title: 'Apprendre <span>CSS</span> depuis zéro',
+  description: 'Apprenez à mettre en forme des pages web étape par étape, des bases des couleurs et des polices à Flexbox, Grid, au design responsive et aux animations.',
+  search: 'Rechercher un cours CSS... ex. couleurs, Flexbox, Grid, Responsive',
+  searchLabel: 'Rechercher dans les cours CSS',
+  copy: 'Copier le code',
+  noResults: 'Aucun cours ne correspond à votre recherche. Essayez un autre mot-clé.',
+  projectTitle: 'Votre premier projet',
+  projectDescription: 'Après les cours, créez une carte de profil simple avec une image, votre nom, une courte description et un bouton. Créez d’abord sa structure HTML, puis utilisez CSS pour la mettre en forme.',
+  titles: ["Qu'est-ce que CSS ?", "Les façons d'ajouter CSS", "Lier CSS à une page HTML", "Structure d'une règle CSS", "Les sélecteurs", "Sélecteurs multiples et imbriqués", "Les couleurs", "Les arrière-plans", "Texte et polices", "Unités de mesure", "Largeur et hauteur", "Margin et padding", "Bordures et coins arrondis", "Le modèle de boîte", "La propriété display", "Inline, block et inline-block", "Positionnement des éléments", "Débordement", "Ombres", "Opacité et visibilité", "Pseudo-classes", "Combinateurs", "La propriété position", "Ordre des calques : z-index", "Flexbox : introduction", "Flexbox : alignement et distribution", "Flexbox : retour à la ligne et croissance", "CSS Grid : introduction", "Grid : colonnes flexibles", "Design responsive", "Media Queries", "États Hover, Focus et Active", "Pseudo-éléments Before et After", "Transitions", "Transformations", "Animations et Keyframes", "Variables CSS", "Fonctions calc, min, max et clamp", "Listes et tableaux", "Mise en forme des images et vidéos", "Mise en forme des formulaires", "Calques transparents et dégradés", "Organisation CSS et bonnes pratiques", "Specificity et priorité des règles", "Héritage et valeurs par défaut", "Styles d'impression", "Accessibilité et réduction des animations", "Projet pratique : carte de profil"],
+  descriptions: ["CSS signifie Cascading Style Sheets. C'est le langage qui permet de mettre en forme les pages HTML et de contrôler les couleurs, les polices, les espacements et la disposition.", "CSS peut être ajouté de trois façons : un fichier externe, une balise style dans head ou un attribut style sur un élément. Le fichier externe est recommandé pour organiser le projet.", "Créez un fichier nommé style.css à côté du fichier HTML, puis reliez-le dans head à l'aide de link.", "Une règle CSS comprend un sélecteur, suivi d'accolades contenant des propriétés et leurs valeurs.", "Les sélecteurs identifient les éléments HTML à mettre en forme. Vous pouvez sélectionner un élément par son nom, sa classe ou son id.", "Vous pouvez appliquer un style à plusieurs sélecteurs avec des virgules, ou cibler un élément situé dans un autre en séparant les sélecteurs par un espace.", "CSS accepte les noms de couleurs, Hex, RGB, RGBA et HSL. Choisissez le format adapté au système de couleurs de votre projet.", "Vous pouvez contrôler la couleur de fond ou ajouter une image, puis définir sa répétition et sa taille.", "Contrôlez l'apparence du texte avec color, font-family, font-size, font-weight, line-height et text-align.", "CSS propose des unités comme px, %, em, rem, vw et vh. Choisissez des unités fixes ou flexibles selon la mise en page.", "Utilisez width, height, min-width, max-width, min-height et max-height pour contrôler les dimensions d'un élément.", "Margin crée un espace extérieur à l'élément, tandis que padding crée un espace entre son contenu et sa bordure.", "Utilisez border pour définir la bordure et border-radius pour arrondir les coins.", "Le modèle de boîte comprend le contenu, padding, border et margin. Ces couches déterminent la taille totale occupée par un élément.", "La propriété display détermine la participation d'un élément à la mise en page, par exemple block, inline, flex ou grid.", "Les éléments block commencent généralement sur une nouvelle ligne, inline restent dans le texte et inline-block combine les deux comportements.", "Les règles de positionnement déterminent la place des éléments dans la page.", "La propriété overflow contrôle ce qui se passe lorsque le contenu dépasse l'espace disponible d'un élément.", "box-shadow ajoute une ombre autour d'un élément, tandis que text-shadow ajoute une ombre au texte.", "opacity contrôle la transparence. visibility masque un élément tout en conservant son espace dans la mise en page.", "Les pseudo-classes mettent en forme un élément selon son état ou sa position, comme hover, focus, first-child ou checked.", "Les combinateurs décrivent les relations entre éléments : descendants, enfants directs, frères adjacents ou frères généraux.", "Le positionnement détermine la place d'un élément avec static, relative, absolute, fixed ou sticky.", "z-index contrôle l'ordre de superposition des éléments. Une valeur élevée apparaît généralement au-dessus d'une valeur faible dans le même contexte d'empilement.", "Flexbox est un système de mise en page à une dimension pour disposer les éléments en ligne ou en colonne. Activez-le avec display: flex sur le parent.", "Utilisez justify-content pour répartir les éléments sur l'axe principal et align-items pour les aligner sur l'axe transversal.", "flex-wrap permet aux éléments de passer à la ligne. flex-grow, flex-shrink et flex-basis contrôlent leur dimensionnement flexible.", "CSS Grid est un système de mise en page à deux dimensions qui contrôle les lignes et les colonnes. Activez-le avec display: grid sur le conteneur.", "Utilisez repeat et minmax pour créer des colonnes qui s'adaptent à l'espace disponible au lieu de fixer leur nombre manuellement.", "Le design responsive adapte une page aux téléphones, tablettes et grands écrans grâce aux unités flexibles, aux images adaptées et aux media queries.", "@media applique des règles CSS lorsqu'une condition est remplie, par exemple une largeur d'écran donnée. Il sert souvent à ajuster les colonnes, les polices et les menus.", "Les pseudo-classes mettent en forme les éléments selon leur état : hover au passage du pointeur, focus lors de la sélection et active pendant l'appui.", "::before et ::after ajoutent du contenu décoratif avant ou après le contenu d'un élément. Ils nécessitent généralement la propriété content.", "transition rend plus fluides les changements de propriétés, comme la couleur ou la taille au survol.", "transform peut déplacer, faire pivoter, agrandir ou incliner un élément sans modifier le flux de la page.", "Utilisez @keyframes pour définir les étapes d'une animation, puis animation pour la lancer et définir sa durée et sa répétition.", "Définissez des variables avec --name et utilisez-les avec var(). Elles sont souvent placées dans :root pour être disponibles dans toute la page.", "Les fonctions CSS permettent de calculer des dimensions flexibles. calc effectue un calcul, min et max choisissent une valeur et clamp définit des limites.", "Mettez en forme les listes avec list-style et les tableaux avec border-collapse, padding et les bordures des cellules.", "Utilisez object-fit pour contrôler le remplissage de l'espace par une image ou une vidéo, et object-position pour choisir la partie visible.", "Mettez en forme input, textarea, select et button comme les autres éléments, en tenant compte de focus et de la taille des zones tactiles.", "linear-gradient et radial-gradient créent des arrière-plans dégradés. Un dégradé peut aussi être combiné à une image de fond pour créer un voile coloré.", "Divisez les styles en sections claires, utilisez des noms de classes compréhensibles, évitez les règles répétées et n'augmentez pas inutilement la spécificité.", "En cas de conflit, la priorité des sélecteurs, l'origine de la règle, son ordre et !important interviennent. Évitez d'utiliser !important comme solution permanente.", "Certaines propriétés CSS, comme color et font-family, sont généralement héritées du parent, tandis que margin ne l'est normalement pas.", "@media print prépare une page à l'impression, par exemple en masquant les boutons et les menus ou en modifiant les couleurs et les arrière-plans.", "Assurez un contraste clair, affichez l'indicateur de focus et n'utilisez pas uniquement la couleur pour transmettre une information. Respectez la préférence de réduction des animations.", "Combinez vos acquis pour créer une carte de profil avec une image, un nom, une description et un bouton. Commencez par la structure HTML, puis reliez le fichier CSS."],
+  tips: ["HTML construit la structure de la page, tandis que CSS lui donne son apparence.", "Une feuille de style externe permet de réutiliser les styles sur plusieurs pages.", "Vérifiez que le chemin du fichier CSS est correct.", "Terminez chaque déclaration par un point-virgule ;", "Utilisez class pour appliquer le même style à plusieurs éléments.", "La virgule applique le même style à plusieurs sélecteurs ; l'espace cible un élément imbriqué.", "RGBA permet de contrôler la transparence.", "background-size: cover remplit la zone mais peut recadrer l'image.", "Utilisez line-height pour améliorer la lisibilité.", "rem dépend de la taille de police racine, tandis que em dépend de celle de l'élément courant.", "max-width évite que le contenu devienne trop large.", "Utilisez margin pour l'espace extérieur et padding pour l'espace intérieur.", "border-radius contrôle l'arrondi des coins.", "box-sizing: border-box facilite le calcul des dimensions.", "Flex et Grid sont des valeurs display très utiles pour les mises en page modernes.", "Utilisez block pour les éléments qui doivent occuper une ligne entière.", "Choisissez le mode de positionnement selon le comportement souhaité.", "overflow: auto affiche les barres de défilement uniquement si nécessaire.", "Gardez les ombres discrètes pour préserver la clarté de l'interface.", "opacity: 0 rend un élément transparent sans supprimer son espace.", "Les pseudo-classes ne nécessitent pas d'ajouter des classes supplémentaires en HTML.", "Les combinateurs ciblent les éléments selon leur relation dans le document.", "absolute se positionne par rapport à son ancêtre positionné le plus proche.", "Comprenez position et les contextes d'empilement lors de l'utilisation de z-index.", "Un élément avec display: flex est appelé conteneur flex.", "Modifiez flex-direction pour voir comment l'axe principal change.", "gap ajoute un espacement régulier sans avoir besoin de margins.", "Grid convient aux cartes et aux sections à plusieurs colonnes.", "auto-fit avec minmax est utile pour les grilles de cartes adaptatives.", "Commencez par une mise en page simple pour mobile, puis adaptez-la aux grands écrans.", "Choisissez un point de rupture lorsque le design doit changer ; ce n'est pas un nombre magique.", "Ne dépendez pas uniquement de hover : l'interface doit aussi fonctionner au clavier.", "Utilisez les pseudo-éléments pour la décoration, pas pour les informations essentielles.", "Définissez les propriétés à animer au lieu d'utiliser all sans nécessité.", "Vous pouvez combiner plusieurs transformations dans la même propriété.", "Utilisez les animations avec modération et respectez prefers-reduced-motion.", "Les variables facilitent le changement des couleurs et des dimensions depuis un seul endroit.", "clamp est utile pour les tailles de police adaptatives sans nombreuses media queries.", "Veillez au contraste entre le texte et l'arrière-plan des tableaux.", "cover remplit la zone et peut recadrer l'image ; contain affiche l'image entière.", "Ne supprimez pas outline sans fournir un indicateur de focus alternatif clair.", "Les dégradés peuvent remplacer une simple image d'arrière-plan dans de nombreuses interfaces.", "Une bonne organisation facilite la maintenance et l'évolution du projet.", "Un sélecteur id a une spécificité supérieure à class ; un sélecteur d'élément a une spécificité inférieure.", "Utilisez inherit, initial ou unset pour contrôler la valeur d'une propriété.", "Vérifiez l'aperçu avant impression pour vous assurer que le contenu important est visible.", "Un bon design doit être compréhensible et utilisable de différentes façons.", "Essayez de modifier vous-même les couleurs, les espacements et les arrondis."]
+ }
+};
+
+function applyCssCourseLanguage(language) {
+ const intro = document.querySelector('.html-intro');
+ const search = document.getElementById('lessonSearch');
+ const project = document.querySelector('.html-project');
+ const cards = [...document.querySelectorAll('.html-topic')];
+
+ if (language === 'ar') {
+  if (intro) {
+   intro.querySelector('.html-badge').innerHTML = cssCourseOriginals.badge;
+   intro.querySelector('h2').innerHTML = cssCourseOriginals.title;
+   intro.querySelector('p').textContent = cssCourseOriginals.description;
+  }
+  if (search) {
+   search.placeholder = cssCourseOriginals.search;
+   search.setAttribute('aria-label', cssCourseOriginals.searchLabel);
+  }
+  cards.forEach((card, i) => {
+   const title = card.querySelector('h3');
+   const paragraph = card.querySelector(':scope > p');
+   if (title) title.textContent = cssCourseOriginals.titles[i] || title.textContent;
+   if (paragraph) paragraph.textContent = cssCourseOriginals.descriptions[i] || paragraph.textContent;
+   card.setAttribute('data-search', cssCourseOriginals.searchData[i] || '');
+  });
+  document.querySelectorAll('.html-tip').forEach((el, i) => el.textContent = cssCourseOriginals.tips[i] || el.textContent);
+  document.querySelectorAll('.copy-code').forEach((el, i) => {
+   el.innerHTML = cssCourseOriginals.copy[i] || el.innerHTML;
+   el.dataset.copyLabel = 'نسخ الكود';
+   el.dataset.copyState = 'idle';
+  });
+  const noResults = document.getElementById('noLessons');
+  if (noResults) noResults.textContent = cssCourseOriginals.noResults;
+  if (project) {
+   project.querySelector('h3').innerHTML = cssCourseOriginals.projectTitle;
+   project.querySelector('p').textContent = cssCourseOriginals.projectDescription;
+  }
+  return;
+ }
+
+ const t = cssCourseText[language];
+ if (!t) return;
+ if (intro) {
+  intro.querySelector('.html-badge').innerHTML = '<i class="fa-brands fa-css3-alt"></i> ' + t.badge;
+  intro.querySelector('h2').innerHTML = t.title;
+  intro.querySelector('p').textContent = t.description;
+ }
+ if (search) {
+  search.placeholder = t.search;
+  search.setAttribute('aria-label', t.searchLabel);
+ }
+ cards.forEach((card, i) => {
+  if (t.titles[i]) card.querySelector('h3').textContent = t.titles[i];
+  const paragraph = card.querySelector(':scope > p');
+  if (paragraph && t.descriptions[i]) paragraph.textContent = t.descriptions[i];
+  card.setAttribute('data-search', [t.titles[i], t.descriptions[i], t.tips[i]].filter(Boolean).join(' ').toLocaleLowerCase());
+ });
+ document.querySelectorAll('.html-tip').forEach((el, i) => {
+  if (t.tips[i]) el.textContent = t.tips[i];
+ });
+ document.querySelectorAll('.copy-code').forEach(button => {
+  button.innerHTML = '<i class="fa-regular fa-copy"></i> ' + t.copy;
+  button.dataset.copyLabel = t.copy;
+  button.dataset.copyState = 'idle';
+ });
+ const noResults = document.getElementById('noLessons');
+ if (noResults) noResults.textContent = t.noResults;
+ if (project) {
+  project.querySelector('h3').innerHTML = '<i class="fa-solid fa-laptop-code"></i> ' + t.projectTitle;
+  project.querySelector('p').textContent = t.projectDescription;
+ }
+}
+
 /* ================= LANGUAGE ================= */
 
 const languageSelect = document.getElementById("languageSelect");
@@ -1748,6 +1873,8 @@ function setLanguage(language) {
         }
 
     });
+
+    applyCssCourseLanguage(selected);
 
     languageSelect.value = selected;
 
@@ -1998,7 +2125,7 @@ document.querySelectorAll(".copy-code").forEach(button => {
         const original = button.innerHTML;
         try {
             await navigator.clipboard.writeText(code);
-            button.innerHTML = '<i class="fa-solid fa-check"></i> تم النسخ';
+            button.innerHTML = '<i class="fa-solid fa-check"></i> ' + (document.documentElement.lang === 'fr' ? 'Copié' : document.documentElement.lang === 'en' ? 'Copied' : 'تم النسخ');
         } catch (error) {
             const area = document.createElement("textarea");
             area.value = code;
@@ -2008,7 +2135,10 @@ document.querySelectorAll(".copy-code").forEach(button => {
             area.select();
             const copied = document.execCommand("copy");
             area.remove();
-            button.innerHTML = copied ? '<i class="fa-solid fa-check"></i> تم النسخ' : 'انسخ يدويًا';
+            const lang = document.documentElement.lang;
+            const copiedText = lang === 'fr' ? 'Copié' : lang === 'en' ? 'Copied' : 'تم النسخ';
+            const manualText = lang === 'fr' ? 'Copier manuellement' : lang === 'en' ? 'Copy manually' : 'انسخ يدويًا';
+            button.innerHTML = copied ? '<i class="fa-solid fa-check"></i> ' + copiedText : manualText;
         }
         setTimeout(() => button.innerHTML = original, 1600);
     });

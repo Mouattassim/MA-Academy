@@ -1852,6 +1852,217 @@ rights: "Tous droits réservés."
 
 };
 
+/* ================= HTML COURSE TRANSLATIONS ================= */
+const htmlCourseText = {
+ en: {
+  badge: 'HTML • BEGINNER COURSE',
+  introTitle: 'Learn HTML from Zero',
+  introDescription: 'Start building web pages step by step. Explore each element, try the examples, and copy the code to practice on your device.',
+  search: 'Search lessons... e.g. headings, images, links', searchLabel: 'Search HTML lessons',
+  copy: 'Copy code', copied: 'Copied', copyManual: 'Copy manually',
+  noResults: 'No lessons match your search. Try another keyword.',
+  projectTitle: 'Your First Project',
+  projectDescription: 'After completing the lessons, create a simple personal page with a main heading, a paragraph about yourself, an image, a link, and a list of the skills you are learning. Do not move on to CSS until you understand the HTML structure well.',
+  tips: [
+   'Fact: HTML is not a programming language; it is a markup language.',
+   'Save the file with the .html extension, then open it in your browser to view the result.',
+   'Use h1 for the main page heading, then organize the remaining headings by content importance.',
+   'A link can point to an external website or another page within your project.',
+   'Place the image in an images folder next to the HTML file, or use a direct image URL.',
+   'A class value can be reused across elements, but each id should be unique on the page.',
+   'In an HTML file, write the entity such as &amp;lt; to display the < symbol on the page.',
+   'Place the audio file in an audio folder and avoid autoplaying sound without user interaction.',
+   'Some websites block embedding in iframe, so not every external link will work.',
+   'Browser validation improves user experience but does not replace secure server-side validation.',
+   'This example requires a server to process the request. HTML alone does not save data to a database.',
+   'Use the W3C Markup Validator to check your HTML document.'
+  ],
+  titles: [
+   'What is HTML?','Create Your First HTML Page','Headings','Paragraphs and Text','Adding Links','Adding Images','Lists','Creating Tables','Forms','Semantic HTML',
+   'Element Attributes','Comments','HTML Entities','Text Formatting','Adding Audio','Adding Video','Embedding a Page with Iframe','Expandable Details','Image with a Caption','Responsive Images with Picture',
+   'Input Field Types','Form Validation','Dropdown List and Text Area','Grouping Form Fields with Fieldset','Organizing Tables Correctly','Merging Table Cells','Page Metadata and SEO','Adding a Favicon','File Paths','Opening Links in a New Tab',
+   'Download Links','Button Types','Progress and Meter Elements','Accessibility','Input Suggestions with Datalist','How Do Form Action and Method Work?','Global Attributes','Custom Data Attributes','Template Element','HTML Validation'
+  ],
+  descriptions: [
+   'HTML stands for HyperText Markup Language. It is used to build the structure of a web page and organize content such as headings, text, and images.',
+   'Create a file named index.html, then write the basic structure below. This is the starting template for most HTML pages.',
+   'HTML provides six heading levels, from h1, the largest and most important, to h6, the smallest.',
+   'The p element creates a paragraph. The br element adds a line break, while hr creates a horizontal divider.',
+   'Use the a element to create a link. The href attribute specifies where visitors go when they click it.',
+   'Use the img element to display an image. Set its file path with src and add a suitable description with alt.',
+   'ul creates an unordered list, while ol creates a numbered list. Place each item inside li.',
+   'A table consists of table, rows (tr), column headings (th), and cells (td).',
+   'Forms collect information from users, such as their name, email address, and password.',
+   'Semantic elements explain the purpose of page sections to browsers, search engines, and accessibility tools.',
+   'Attributes add information or settings to an element. They are usually written in the opening tag and consist of a name and a value.',
+   'Comments are notes in the code that are not displayed to visitors. They help explain and organize a project.',
+   'HTML entities display reserved characters and special symbols that have a meaning in HTML.',
+   'Text-formatting elements give text meaning or appearance, such as importance, emphasis, highlighting, or deleted text.',
+   'The audio element adds a sound file to a page. The controls attribute displays playback controls.',
+   'The video element displays a video. You can specify its source, dimensions, poster image, and playback controls.',
+   'The iframe element embeds another page or resource inside the current page.',
+   'The details and summary elements create content that users can expand and collapse without JavaScript.',
+   'Use figure to group an image or illustration with its caption, and figcaption to write the related description.',
+   'picture lets you provide different image files depending on screen size or supported image format.',
+   'The function of input changes according to its type value. Choose the type that matches the information you need.',
+   'HTML provides basic validation attributes for form inputs before submission, such as required, minlength, and max.',
+   'select lets users choose a value from a list, while textarea is suitable for messages or multi-line text.',
+   'fieldset groups related form fields, while legend adds a title to that group.',
+   'Divide a table into a header, body, and footer with thead, tbody, and tfoot. Add caption to describe it.',
+   'colspan merges a cell across multiple columns, while rowspan merges it across multiple rows.',
+   'Place meta elements inside head to define character encoding, page description, and viewport settings. The description may appear in search results.',
+   'The small icon shown beside a page title in the browser tab is called a favicon.',
+   'A path specifies the location of a file you want to link. A relative path starts from the HTML file, while an absolute path contains the full address.',
+   'target="_blank" opens a link in a new tab. Add rel="noopener noreferrer" for better security and privacy.',
+   'The download attribute can suggest downloading a linked file instead of navigating to it, depending on browser support and file origin.',
+   'In a form, submit sends data, reset restores the original field values, and button is a general button that does not submit automatically.',
+   'progress displays the progress of a task, while meter displays a value within a known range, such as a level or score.',
+   'Make pages easier to use with screen readers and keyboards. Associate labels with fields, describe important images, and do not rely on color alone.',
+   'datalist connects to an input field to provide suggestions while still allowing users to enter another value.',
+   'action specifies where form data is sent, while method specifies how it is sent. GET usually places data in the URL; POST sends it in the request body.',
+   'Some attributes work with most HTML elements, such as lang, dir, hidden, tabindex, and contenteditable.',
+   'data-* attributes store custom information on an element that can later be read with JavaScript.',
+   'template contains HTML that is not displayed when the page loads. JavaScript can clone and insert it when needed.',
+   'After writing a page, check for errors in tags, attributes, and element nesting. Validation helps you write more reliable HTML.'
+  ]
+ },
+ fr: {
+  badge: 'HTML • COURS POUR DÉBUTANTS',
+  introTitle: 'Apprendre HTML depuis zéro',
+  introDescription: 'Commencez à créer des pages web étape par étape. Découvrez chaque élément, essayez les exemples et copiez le code pour vous entraîner sur votre appareil.',
+  search: 'Rechercher un cours... ex. titres, images, liens', searchLabel: 'Rechercher dans les cours HTML',
+  copy: 'Copier le code', copied: 'Copié', copyManual: 'Copier manuellement',
+  noResults: 'Aucun cours ne correspond à votre recherche. Essayez un autre mot-clé.',
+  projectTitle: 'Votre premier projet',
+  projectDescription: 'Après avoir terminé les cours, créez une page personnelle simple avec un titre principal, un paragraphe de présentation, une image, un lien et une liste des compétences que vous apprenez. Ne passez pas au CSS avant de bien comprendre la structure HTML.',
+  tips: [
+   'À savoir : HTML n’est pas un langage de programmation, mais un langage de balisage.',
+   'Enregistrez le fichier avec l’extension .html, puis ouvrez-le dans votre navigateur pour voir le résultat.',
+   'Utilisez h1 pour le titre principal, puis organisez les autres titres selon l’importance du contenu.',
+   'Un lien peut pointer vers un site externe ou vers une autre page de votre projet.',
+   'Placez l’image dans un dossier images à côté du fichier HTML, ou utilisez une URL directe.',
+   'Une classe peut être réutilisée sur plusieurs éléments, mais chaque id doit être unique dans la page.',
+   'Dans un fichier HTML, écrivez l’entité comme &amp;lt; pour afficher le symbole < sur la page.',
+   'Placez le fichier audio dans un dossier audio et évitez le démarrage automatique sans interaction.',
+   'Certains sites interdisent l’intégration dans iframe ; tous les liens externes ne fonctionneront donc pas.',
+   'La validation dans le navigateur améliore l’expérience, mais ne remplace pas la validation sécurisée côté serveur.',
+   'Cet exemple nécessite un serveur pour traiter la requête. HTML seule ne sauvegarde pas les données dans une base de données.',
+   'Utilisez le W3C Markup Validator pour vérifier votre document HTML.'
+  ],
+  titles: [
+   'Qu’est-ce que HTML ?','Créer votre première page HTML','Les titres','Paragraphes et textes','Ajouter des liens','Ajouter des images','Les listes','Créer des tableaux','Les formulaires','HTML sémantique',
+   'Attributs des éléments','Les commentaires','Entités HTML','Mise en forme du texte','Ajouter de l’audio','Ajouter une vidéo','Intégrer une page avec Iframe','Détails dépliables','Image avec légende','Images adaptatives avec Picture',
+   'Types de champs Input','Validation du formulaire','Liste déroulante et zone de texte','Regrouper les champs avec Fieldset','Bien organiser les tableaux','Fusionner des cellules','Métadonnées de page et SEO','Ajouter un favicon','Chemins des fichiers','Ouvrir les liens dans un nouvel onglet',
+   'Liens de téléchargement','Types de boutons','Éléments Progress et Meter','Accessibilité','Suggestions de saisie avec Datalist','Fonctionnement de Form Action et Method','Attributs globaux','Attributs personnalisés Data','Élément Template','Validation du HTML'
+  ],
+  descriptions: [
+   'HTML signifie HyperText Markup Language. Ce langage sert à créer la structure d’une page web et à organiser les titres, les textes et les images.',
+   'Créez un fichier nommé index.html, puis écrivez la structure de base ci-dessous. C’est le modèle de départ de la plupart des pages HTML.',
+   'HTML propose six niveaux de titres, de h1, le plus grand et le plus important, à h6, le plus petit.',
+   'L’élément p crée un paragraphe. L’élément br ajoute un saut de ligne et hr crée une séparation horizontale.',
+   'Utilisez l’élément a pour créer un lien. L’attribut href indique la destination ouverte lorsque le visiteur clique.',
+   'L’élément img affiche une image. Indiquez son chemin avec src et ajoutez une description adaptée avec alt.',
+   'ul crée une liste non ordonnée et ol une liste numérotée. Placez chaque élément dans li.',
+   'Un tableau se compose de table, de lignes (tr), d’en-têtes de colonnes (th) et de cellules (td).',
+   'Les formulaires servent à recueillir des informations, comme le nom, l’adresse e-mail et le mot de passe.',
+   'Les éléments sémantiques précisent le rôle des parties de la page pour les navigateurs, les moteurs de recherche et les outils d’accessibilité.',
+   'Les attributs ajoutent des informations ou des réglages à un élément. Ils sont généralement écrits dans la balise ouvrante sous forme de nom et de valeur.',
+   'Les commentaires sont des notes dans le code qui ne s’affichent pas aux visiteurs. Ils aident à expliquer et organiser le projet.',
+   'Les entités HTML permettent d’afficher des caractères réservés et des symboles spéciaux.',
+   'Les éléments de mise en forme donnent au texte un sens ou une apparence particulière : importance, emphase, surbrillance ou suppression.',
+   'L’élément audio ajoute un fichier sonore à la page. L’attribut controls affiche les commandes de lecture.',
+   'L’élément video affiche une vidéo. Vous pouvez définir sa source, ses dimensions, son image d’aperçu et ses commandes.',
+   'L’élément iframe intègre une autre page ou ressource dans la page actuelle.',
+   'Les éléments details et summary créent un contenu que l’utilisateur peut ouvrir et fermer sans JavaScript.',
+   'Utilisez figure pour regrouper une image ou une illustration avec sa légende, et figcaption pour rédiger cette description.',
+   'picture permet de proposer différentes images selon la taille de l’écran ou le format pris en charge.',
+   'La fonction de input change selon la valeur de type. Choisissez le type adapté aux données à recueillir.',
+   'HTML propose des attributs de validation de base avant l’envoi du formulaire, comme required, minlength et max.',
+   'select permet de choisir une valeur dans une liste, tandis que textarea convient aux messages et aux textes multilignes.',
+   'fieldset regroupe des champs liés dans un formulaire, tandis que legend donne un titre à ce groupe.',
+   'Divisez un tableau en en-tête, contenu et pied avec thead, tbody et tfoot. Ajoutez caption pour le décrire.',
+   'colspan fusionne une cellule sur plusieurs colonnes, tandis que rowspan la fusionne sur plusieurs lignes.',
+   'Placez les éléments meta dans head pour définir l’encodage, la description et les paramètres d’affichage. La description peut apparaître dans les résultats de recherche.',
+   'La petite icône affichée à côté du titre dans l’onglet du navigateur s’appelle favicon.',
+   'Un chemin indique l’emplacement d’un fichier à relier. Le chemin relatif part du fichier HTML, tandis que le chemin absolu contient l’adresse complète.',
+   'target="_blank" ouvre un lien dans un nouvel onglet. Ajoutez rel="noopener noreferrer" pour renforcer la sécurité et la confidentialité.',
+   'L’attribut download peut proposer le téléchargement d’un fichier lié au lieu de l’ouvrir, selon le navigateur et l’origine du fichier.',
+   'Dans un formulaire, submit envoie les données, reset rétablit les valeurs initiales et button crée un bouton général qui n’envoie pas automatiquement le formulaire.',
+   'progress affiche l’avancement d’une tâche, tandis que meter affiche une valeur dans une plage connue, comme un niveau ou un score.',
+   'Facilitez l’utilisation avec les lecteurs d’écran et le clavier. Associez les labels aux champs, décrivez les images importantes et ne comptez pas uniquement sur la couleur.',
+   'datalist est associé à un champ input pour proposer des suggestions tout en permettant de saisir une autre valeur.',
+   'action indique où les données sont envoyées et method précise comment. GET place généralement les données dans l’URL ; POST les envoie dans le corps de la requête.',
+   'Certains attributs fonctionnent avec la plupart des éléments HTML, comme lang, dir, hidden, tabindex et contenteditable.',
+   'Les attributs data-* stockent des informations personnalisées sur un élément, qui peuvent ensuite être lues avec JavaScript.',
+   'template contient du HTML qui ne s’affiche pas au chargement. JavaScript peut le cloner et l’ajouter lorsque nécessaire.',
+   'Après avoir écrit la page, vérifiez les erreurs dans les balises, les attributs et l’imbrication des éléments. La validation aide à produire un HTML plus fiable.'
+  ]
+ }
+};
+
+const htmlCourseOriginals = (() => {
+ const intro = document.querySelector('.html-intro');
+ const search = document.getElementById('lessonSearch');
+ const project = document.querySelector('.html-project');
+ return {
+  badge: intro?.querySelector('.html-badge')?.innerHTML || '',
+  introTitle: intro?.querySelector('h2')?.innerHTML || '',
+  introDescription: intro?.querySelector('p')?.textContent || '',
+  search: search?.placeholder || '', searchLabel: search?.getAttribute('aria-label') || '',
+  titles: [...document.querySelectorAll('.html-topic h3')].map(el => el.textContent),
+  descriptions: [...document.querySelectorAll('.html-topic > p')].map(el => el.textContent),
+  tips: [...document.querySelectorAll('.html-tip')].map(el => el.textContent),
+  copy: [...document.querySelectorAll('.copy-code')].map(el => el.innerHTML),
+  noResults: document.getElementById('noLessons')?.textContent || '',
+  projectTitle: project?.querySelector('h3')?.innerHTML || '',
+  projectDescription: project?.querySelector('p')?.textContent || ''
+ };
+})();
+
+function applyHtmlCourseLanguage(language) {
+ if (language === 'ar') {
+  const intro = document.querySelector('.html-intro');
+  if (intro) { intro.querySelector('.html-badge').innerHTML = htmlCourseOriginals.badge; intro.querySelector('h2').innerHTML = htmlCourseOriginals.introTitle; intro.querySelector('p').textContent = htmlCourseOriginals.introDescription; }
+  const search = document.getElementById('lessonSearch');
+  if (search) { search.placeholder = htmlCourseOriginals.search; search.setAttribute('aria-label', htmlCourseOriginals.searchLabel); }
+  document.querySelectorAll('.html-topic h3').forEach((el,i) => el.textContent = htmlCourseOriginals.titles[i] || el.textContent);
+  document.querySelectorAll('.html-topic > p').forEach((el,i) => el.textContent = htmlCourseOriginals.descriptions[i] || el.textContent);
+  document.querySelectorAll('.html-tip').forEach((el,i) => el.textContent = htmlCourseOriginals.tips[i] || el.textContent);
+  document.querySelectorAll('.copy-code').forEach((el,i) => { el.innerHTML = htmlCourseOriginals.copy[i] || el.innerHTML; el.dataset.copyState = 'idle'; });
+  const noResults = document.getElementById('noLessons'); if (noResults) noResults.textContent = htmlCourseOriginals.noResults;
+  const project = document.querySelector('.html-project');
+  if (project) { project.querySelector('h3').innerHTML = htmlCourseOriginals.projectTitle; project.querySelector('p').textContent = htmlCourseOriginals.projectDescription; }
+  return;
+ }
+ const t = htmlCourseText[language];
+ if (!t) return;
+ const intro = document.querySelector('.html-intro');
+ if (intro) {
+  intro.querySelector('.html-badge').innerHTML = '<i class="fa-brands fa-html5"></i> ' + t.badge;
+  intro.querySelector('h2').innerHTML = t.introTitle.replace('HTML','<span>HTML</span>');
+  intro.querySelector('p').textContent = t.introDescription;
+ }
+ const search = document.getElementById('lessonSearch');
+ if (search) { search.placeholder = t.search; search.setAttribute('aria-label', t.searchLabel); }
+ const cards = document.querySelectorAll('.html-topic');
+ cards.forEach((card, i) => {
+  if (t.titles[i]) card.querySelector('h3').textContent = t.titles[i];
+  const paragraph = card.querySelector(':scope > p');
+  if (paragraph && t.descriptions[i]) paragraph.textContent = t.descriptions[i];
+ });
+ document.querySelectorAll('.html-tip').forEach((el,i) => { if (t.tips[i]) el.textContent = t.tips[i]; });
+ document.querySelectorAll('.copy-code').forEach(button => {
+  if (!button.dataset.copyState || button.dataset.copyState === 'idle') {
+   button.innerHTML = '<i class="fa-regular fa-copy"></i> ' + t.copy;
+   button.dataset.copyLabel = t.copy;
+  }
+ });
+ const noResults = document.getElementById('noLessons');
+ if (noResults) noResults.textContent = t.noResults;
+ const project = document.querySelector('.html-project');
+ if (project) { project.querySelector('h3').innerHTML = '<i class="fa-solid fa-laptop-code"></i> ' + t.projectTitle; project.querySelector('p').textContent = t.projectDescription; }
+}
+
 /* ================= LANGUAGE ================= */
 
 const languageSelect = document.getElementById("languageSelect");
@@ -1876,6 +2087,8 @@ function setLanguage(language) {
     });
 
     languageSelect.value = selected;
+
+    applyHtmlCourseLanguage(selected);
 
     try {
         localStorage.setItem("ma-language",selected);
@@ -2124,7 +2337,7 @@ document.querySelectorAll(".copy-code").forEach(button => {
         const original = button.innerHTML;
         try {
             await navigator.clipboard.writeText(code);
-            button.innerHTML = '<i class="fa-solid fa-check"></i> تم النسخ';
+            button.dataset.copyState = 'done'; button.innerHTML = '<i class="fa-solid fa-check"></i> ' + (htmlCourseText[document.documentElement.lang]?.copied || 'تم النسخ');
         } catch (error) {
             const area = document.createElement("textarea");
             area.value = code;
@@ -2134,9 +2347,9 @@ document.querySelectorAll(".copy-code").forEach(button => {
             area.select();
             const copied = document.execCommand("copy");
             area.remove();
-            button.innerHTML = copied ? '<i class="fa-solid fa-check"></i> تم النسخ' : 'انسخ يدويًا';
+            button.dataset.copyState = copied ? 'done' : 'idle'; button.innerHTML = copied ? '<i class="fa-solid fa-check"></i> ' + (htmlCourseText[document.documentElement.lang]?.copied || 'تم النسخ') : (htmlCourseText[document.documentElement.lang]?.copyManual || 'انسخ يدويًا');
         }
-        setTimeout(() => button.innerHTML = original, 1600);
+        setTimeout(() => { button.dataset.copyState = 'idle'; button.innerHTML = '<i class="fa-regular fa-copy"></i> ' + (htmlCourseText[document.documentElement.lang]?.copy || 'نسخ الكود'); }, 1600);
     });
 });
 
