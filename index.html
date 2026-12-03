@@ -520,6 +520,30 @@ section {
     transform: translateY(-6px) scale(1.1);
 }
 
+
+/* LANGUAGE LEARNING BUTTONS */
+.learn-language-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .3s, box-shadow .3s, filter .3s;
+}
+.learn-language-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+.learn-html-btn { background: #e34f26; box-shadow: 0 5px 18px rgba(227,79,38,.25); }
+.learn-css-btn { background: #1572b6; box-shadow: 0 5px 18px rgba(21,114,182,.25); }
+.learn-js-btn { background: #f7df1e; color: #171717; box-shadow: 0 5px 18px rgba(247,223,30,.22); }
+.learn-python-btn { background: #3776ab; box-shadow: 0 5px 18px rgba(55,118,171,.25); }
+
 .html-icon { color: #e34f26; }
 .css-icon { color: #1572b6; }
 .js-icon { color: #f7df1e; }
@@ -1176,6 +1200,7 @@ footer p {
             <p data-i18n="lesson2Description">
                 تعلم بناء صفحات الويب وإضافة العناوين والفقرات والصور والروابط.
             </p>
+            <a class="learn-language-btn learn-html-btn" href="html.html" data-i18n="learnHtmlButton">ابدأ تعلم HTML</a>
 
         </article>
 
@@ -1194,6 +1219,7 @@ footer p {
             <p data-i18n="lesson3Description">
                 تعلم الألوان والخطوط والتنسيقات والتصميم المتجاوب.
             </p>
+            <a class="learn-language-btn learn-css-btn" href="css.html" data-i18n="learnCssButton">ابدأ تعلم CSS</a>
 
         </article>
 
@@ -1212,6 +1238,7 @@ footer p {
             <p data-i18n="lesson4Description">
                 تعلم إضافة التفاعل إلى موقعك والتعامل مع الأزرار والأحداث.
             </p>
+            <a class="learn-language-btn learn-js-btn" href="js.html" data-i18n="learnJsButton">ابدأ تعلم JavaScript</a>
 
         </article>
 
@@ -1230,6 +1257,7 @@ footer p {
             <p data-i18n="lesson5Description">
                 تعلم أساسيات Python والمتغيرات والشروط والحلقات والدوال.
             </p>
+            <a class="learn-language-btn learn-python-btn" href="py.html" data-i18n="learnPythonButton">ابدأ تعلم Python</a>
 
         </article>
 
@@ -1356,6 +1384,11 @@ lesson4Description: "JavaScript تضيف التفاعل إلى موقعك. ست�
 lesson5Title: "تعلم Python",
 lesson5Description: "تعلم أساسيات Python والمتغيرات والشروط والحلقات والدوال، وابدأ بكتابة برامجك الخاصة.",
 
+learnHtmlButton: "ابدأ تعلم HTML",
+learnCssButton: "ابدأ تعلم CSS",
+learnJsButton: "ابدأ تعلم JavaScript",
+learnPythonButton: "ابدأ تعلم Python",
+
 servicesTitle: "ماذا نقدم لك؟",
 servicesIntro: "نوفر لك بداية منظمة في عالم تطوير الويب.",
 servicesHeading: "تعلم وابدأ مشروعك",
@@ -1400,6 +1433,11 @@ lesson4Description: "JavaScript adds interaction to your website. Learn buttons,
 lesson5Title: "Learn Python",
 lesson5Description: "Learn Python basics, variables, conditions, loops and functions, and start writing your own programs.",
 
+learnHtmlButton: "Start learning HTML",
+learnCssButton: "Start learning CSS",
+learnJsButton: "Start learning JavaScript",
+learnPythonButton: "Start learning Python",
+
 servicesTitle: "What Do We Offer?",
 servicesIntro: "We provide an organized starting point in web development.",
 servicesHeading: "Learn and Build Your Project",
@@ -1443,6 +1481,11 @@ lesson4Description: "JavaScript ajoute de l'interactivité à votre site. Appren
 
 lesson5Title: "Apprendre Python",
 lesson5Description: "Apprenez les bases de Python, les variables, les conditions, les boucles et les fonctions pour créer vos propres programmes.",
+
+learnHtmlButton: "Commencer à apprendre HTML",
+learnCssButton: "Commencer à apprendre CSS",
+learnJsButton: "Commencer à apprendre JavaScript",
+learnPythonButton: "Commencer à apprendre Python",
 
 servicesTitle: "Que proposons-nous ?",
 servicesIntro: "Nous vous proposons un début organisé dans le développement web.",
