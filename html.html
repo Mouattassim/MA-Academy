@@ -1059,6 +1059,26 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 .html-project p { color:var(--muted); line-height:2; }
 @media(max-width:700px) { .html-lessons-grid { grid-template-columns:1fr; gap:16px; } .html-topic { padding:19px; } .html-topic h3 { font-size:1.05rem; } .html-topic p,.html-topic li { font-size:.9rem; } .code-box pre { font-size:.78rem; padding:13px; } }
 
+
+/* ================= LESSON EXERCISES ================= */
+.simple-explain{margin-top:14px;padding:12px 15px;background:rgba(0,140,255,.07);border-right:3px solid var(--primary);border-radius:9px;color:var(--text);line-height:1.9;font-size:.93rem}
+html[dir="ltr"] .simple-explain{border-right:0;border-left:3px solid var(--primary)}
+.practice-box{margin-top:20px;padding:17px;background:var(--card2);border:1px solid var(--border);border-radius:14px}
+.practice-heading{display:flex;align-items:center;gap:9px;font-weight:900;margin-bottom:9px;color:var(--primary)}
+.practice-task{color:var(--muted);line-height:1.9;font-size:.92rem;margin-bottom:12px}
+.practice-editor{width:100%;min-height:145px;resize:vertical;direction:ltr;text-align:left;background:#080d16;color:#e2e8f0;border:1px solid rgba(0,140,255,.3);border-radius:10px;padding:13px;font: .86rem/1.8 'Inter',monospace;outline:none;tab-size:2}
+.practice-editor:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,140,255,.1)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.practice-check,.practice-clear{border:0;border-radius:9px;padding:10px 15px;font:700 .86rem 'Cairo','Inter',sans-serif;cursor:pointer;transition:.2s}
+.practice-check{background:linear-gradient(90deg,#0077ee,#00b4ff);color:white}
+.practice-clear{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.practice-check:hover,.practice-clear:hover{transform:translateY(-2px)}
+.practice-result{display:none;margin-top:12px;padding:11px 13px;border-radius:9px;line-height:1.8;font-size:.9rem}
+.practice-result.success{display:block;color:#16a34a;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25)}
+.practice-result.error{display:block;color:#ef4444;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25)}
+.practice-result small{display:block;margin-top:4px;opacity:.9}
+@media(max-width:700px){.practice-box{padding:13px}.practice-editor{min-height:125px;font-size:.78rem}.practice-check,.practice-clear{flex:1}}
+
 </style>
 </head>
 
@@ -1183,7 +1203,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
                 <div class="html-topic-head"><span class="html-topic-num">01</span><h3>ما هي HTML؟</h3></div>
                 <p>HTML اختصار لـ HyperText Markup Language، وهي لغة تُستخدم لبناء هيكل صفحة الويب وتنظيم محتواها مثل العناوين والنصوص والصور.</p>
                 <div class="html-tip">معلومة: HTML ليست لغة برمجة، بل لغة توصيف (Markup Language).</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> HTML هي الهيكل الذي يحدد ماذا يوجد في الصفحة، مثل العنوان والصورة والنص.</div>
+                <div class="practice-box" data-practice="0" data-checks='[&quot;tag:h1&quot;, &quot;tag:p&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ جزءًا تعريفيًا يحتوي على عنوان وفقرة تعرّف فيهما بنفسك. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="إنشاء ملف html البداية هيكل الصفحة doctype head body">
                 <div class="html-topic-head"><span class="html-topic-num">02</span><h3>إنشاء أول صفحة HTML</h3></div>
@@ -1200,7 +1232,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
                 <div class="html-tip">احفظ الملف بامتداد .html ثم افتحه في المتصفح لمشاهدة النتيجة.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> كل صفحة تبدأ بهيكل رئيسي، وداخل body نضع كل ما يظهر للزائر.</div>
+                <div class="practice-box" data-practice="1" data-checks='[&quot;tag:html&quot;, &quot;tag:head&quot;, &quot;tag:body&quot;, &quot;tag:title&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اكتب الهيكل الأساسي لصفحة HTML، واجعل عنوان الصفحة MA Academy. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="العناوين h1 h2 h3 h4 h5 h6 headings">
                 <div class="html-topic-head"><span class="html-topic-num">03</span><h3>العناوين Headings</h3></div>
@@ -1210,7 +1254,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;h3&gt;عنوان أصغر&lt;/h3&gt;
 &lt;h4&gt;عنوان المستوى الرابع&lt;/h4&gt;</code></pre></div>
                 <div class="html-tip">استخدم h1 للعنوان الرئيسي للصفحة، ورتّب بقية العناوين حسب أهمية المحتوى.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> العناوين ترتب المحتوى؛ h1 للعنوان الرئيسي ثم h2 وh3 للعناوين الفرعية.</div>
+                <div class="practice-box" data-practice="2" data-checks='[&quot;tag:h1&quot;, &quot;tag:h2&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اكتب عنوانًا رئيسيًا h1 وعنوانًا فرعيًا h2. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الفقرات النص paragraph p br hr نصوص">
                 <div class="html-topic-head"><span class="html-topic-num">04</span><h3>الفقرات والنصوص</h3></div>
@@ -1219,7 +1275,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;p&gt;أتعلم HTML خطوة بخطوة.&lt;/p&gt;
 &lt;p&gt;السطر الأول&lt;br&gt;السطر الثاني&lt;/p&gt;
 &lt;hr&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> p لكتابة فقرة، وbr للانتقال إلى سطر جديد، وhr لرسم فاصل.</div>
+                <div class="practice-box" data-practice="3" data-checks='[&quot;tag:p&quot;, &quot;tag:br&quot;, &quot;tag:hr&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اكتب فقرتين، ثم استخدم br وhr. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الروابط a href links موقع رابط خارجي">
                 <div class="html-topic-head"><span class="html-topic-num">05</span><h3>إضافة الروابط Links</h3></div>
@@ -1230,7 +1298,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 
 &lt;a href="about.html"&gt;من نحن&lt;/a&gt;</code></pre></div>
                 <div class="html-tip">يمكن أن يشير الرابط إلى موقع خارجي أو إلى صفحة أخرى داخل مشروعك.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> a يصنع رابطًا، وhref يحدد الصفحة أو الموقع الذي يفتحه الرابط.</div>
+                <div class="practice-box" data-practice="4" data-checks='[&quot;tag:a&quot;, &quot;attr:href&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ رابطًا ينقل الزائر إلى موقع Google. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الصور img src alt images صورة">
                 <div class="html-topic-head"><span class="html-topic-num">06</span><h3>إضافة الصور Images</h3></div>
@@ -1239,7 +1319,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
      alt="وصف الصورة"
      width="300"&gt;</code></pre></div>
                 <div class="html-tip">ضع الصورة داخل مجلد images بجانب ملف HTML، أو استخدم رابط صورة مباشر.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> img يعرض صورة، وsrc يحدد مكانها، وalt يصفها إذا لم تظهر.</div>
+                <div class="practice-box" data-practice="5" data-checks='[&quot;tag:img&quot;, &quot;attr:src&quot;, &quot;attr:alt&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف صورة مع src وalt مناسبين. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="القوائم ul ol li lists مرتبة غير مرتبة">
                 <div class="html-topic-head"><span class="html-topic-num">07</span><h3>القوائم Lists</h3></div>
@@ -1253,7 +1345,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
   &lt;li&gt;تعلم HTML&lt;/li&gt;
   &lt;li&gt;طبّق مثالاً&lt;/li&gt;
 &lt;/ol&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> القوائم تجمع العناصر؛ ul للنقاط وol للأرقام، وli لكل عنصر.</div>
+                <div class="practice-box" data-practice="6" data-checks='[&quot;tag:ul&quot;, &quot;tag:ol&quot;, &quot;tag:li&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ قائمة مهارات غير مرقمة وأخرى مرقمة. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الجداول table tr th td tables جدول صف عمود">
                 <div class="html-topic-head"><span class="html-topic-num">08</span><h3>إنشاء الجداول Tables</h3></div>
@@ -1264,11 +1368,23 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
     &lt;th&gt;العمر&lt;/th&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td&gt;أحمد&lt;/td&gt;
-    &lt;td&gt;20&lt;/td&gt;
+    &lt;td&gt;Mouattassim&lt;/td&gt;
+    &lt;td&gt;18&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> table ينشئ جدولًا، tr صفًا، th عنوانًا، وtd خلية بيانات.</div>
+                <div class="practice-box" data-practice="7" data-checks='[&quot;tag:table&quot;, &quot;tag:tr&quot;, &quot;tag:th&quot;, &quot;tag:td&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ جدولًا يحتوي على اسمك وعمرك. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="النماذج form input label button تسجيل دخول formulaire">
                 <div class="html-topic-head"><span class="html-topic-num">09</span><h3>النماذج Forms</h3></div>
@@ -1279,7 +1395,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
          placeholder="اكتب اسمك"&gt;
   &lt;button type="submit"&gt;إرسال&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> form يجمع معلومات المستخدم من خلال حقول مثل الاسم والبريد.</div>
+                <div class="practice-box" data-practice="8" data-checks='[&quot;tag:form&quot;, &quot;tag:label&quot;, &quot;tag:input&quot;, &quot;tag:button&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ نموذجًا يطلب اسمك وعمرك، ثم جرّب إدخال بياناتك. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="semantic html header nav main section article footer عناصر دلالية">
                 <div class="html-topic-head"><span class="html-topic-num">10</span><h3>العناصر الدلالية Semantic HTML</h3></div>
@@ -1291,7 +1419,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
   &lt;article&gt;مقال مستقل&lt;/article&gt;
 &lt;/main&gt;
 &lt;footer&gt;تذييل الصفحة&lt;/footer&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> العناصر الدلالية تعطي كل جزء اسمًا يوضح وظيفته، مثل header وmain وfooter.</div>
+                <div class="practice-box" data-practice="9" data-checks='[&quot;tag:header&quot;, &quot;tag:nav&quot;, &quot;tag:main&quot;, &quot;tag:footer&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ صفحة مقسمة إلى header وnav وmain وfooter. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <!-- ADVANCED HTML TOPICS -->
             <article class="html-topic" data-search="الخصائص attributes id class title style href src alt">
@@ -1306,7 +1446,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;img src="photo.jpg"
      alt="صورة للمنظر الطبيعي"&gt;</code></pre></div>
                 <div class="html-tip">يمكن تكرار class في عدة عناصر، لكن يُفضّل أن تكون قيمة id فريدة داخل الصفحة.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> الخصائص تضيف تفاصيل للعنصر، مثل id لتعريفه وclass لتصنيفه.</div>
+                <div class="practice-box" data-practice="10" data-checks='[&quot;attr:id&quot;, &quot;attr:class&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ فقرة لها id وclass. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="التعليقات comments comment ملاحظات كود">
                 <div class="html-topic-head"><span class="html-topic-num">12</span><h3>التعليقات Comments</h3></div>
@@ -1317,7 +1469,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 
 &lt;!-- قسم المعلومات الشخصية --&gt;
 &lt;p&gt;أنا أتعلم HTML.&lt;/p&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> التعليق ملاحظة للمطور داخل الكود، ولا يظهر في الصفحة.</div>
+                <div class="practice-box" data-practice="11" data-checks='[&quot;comment&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اكتب تعليقًا يوضح الغرض من الصفحة. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الكيانات entities الرموز الخاصة مسافة nbsp amp lt gt copyright">
                 <div class="html-topic-head"><span class="html-topic-num">13</span><h3>الرموز الخاصة HTML Entities</h3></div>
@@ -1328,7 +1492,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;p&gt;&amp;copy; 2026 MA Academy&lt;/p&gt;
 &lt;p&gt;سطر&nbsp;بمسافة&nbsp;غير&nbsp;قابلة&nbsp;للكسر&lt;/p&gt;</code></pre></div>
                 <div class="html-tip">داخل ملف HTML اكتب الكيان مثل &amp;amp;lt; لعرض الرمز &lt; على الصفحة.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> الكيانات تساعدنا على عرض الرموز التي لها معنى خاص في HTML.</div>
+                <div class="practice-box" data-practice="12" data-checks='[&quot;entity&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اعرض الرمزين أصغر من وأكبر من باستخدام HTML entities. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="تنسيق النص strong em mark small del ins sub sup bold italic">
                 <div class="html-topic-head"><span class="html-topic-num">14</span><h3>تنسيق النصوص Text Formatting</h3></div>
@@ -1341,7 +1517,19 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 &lt;ins&gt;سعر جديد&lt;/ins&gt;
 H&lt;sub&gt;2&lt;/sub&gt;O
 2&lt;sup&gt;3&lt;/sup&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> هذه العناصر تحدد معنى النص، مثل التأكيد أو التمييز أو كتابة الأسس.</div>
+                <div class="practice-box" data-practice="13" data-checks='[&quot;tag:strong&quot;, &quot;tag:em&quot;, &quot;tag:mark&quot;, &quot;tag:sub&quot;, &quot;tag:sup&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> نسّق نصًا باستخدام strong وem وmark، واكتب H2O باستخدام sub. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الصوت audio mp3 controls autoplay loop">
                 <div class="html-topic-head"><span class="html-topic-num">15</span><h3>إضافة الصوت Audio</h3></div>
@@ -1352,7 +1540,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   متصفحك لا يدعم تشغيل الصوت.
 &lt;/audio&gt;</code></pre></div>
                 <div class="html-tip">ضع ملف الصوت داخل مجلد audio، وتجنب تشغيل الصوت تلقائيًا دون تفاعل المستخدم.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> audio يضيف ملفًا صوتيًا، وcontrols تعرض أزرار التشغيل.</div>
+                <div class="practice-box" data-practice="14" data-checks='[&quot;tag:audio&quot;, &quot;attr:controls&quot;, &quot;tag:source&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف مشغل صوت باستخدام audio وcontrols وsource. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="الفيديو video mp4 controls poster source">
                 <div class="html-topic-head"><span class="html-topic-num">16</span><h3>إضافة الفيديو Video</h3></div>
@@ -1363,7 +1563,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
           type="video/mp4"&gt;
   متصفحك لا يدعم الفيديو.
 &lt;/video&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> video يعرض فيديو داخل الصفحة مع أدوات التحكم.</div>
+                <div class="practice-box" data-practice="15" data-checks='[&quot;tag:video&quot;, &quot;attr:controls&quot;, &quot;tag:source&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف مشغل فيديو باستخدام video وcontrols وsource. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="iframe تضمين موقع خريطة youtube embed">
                 <div class="html-topic-head"><span class="html-topic-num">17</span><h3>تضمين صفحة Iframe</h3></div>
@@ -1376,7 +1588,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   loading="lazy"&gt;
 &lt;/iframe&gt;</code></pre></div>
                 <div class="html-tip">بعض المواقع تمنع عرض صفحاتها داخل iframe، لذلك قد لا يعمل كل رابط خارجي.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> iframe يعرض صفحة أو محتوى خارجيًا داخل صفحتك.</div>
+                <div class="practice-box" data-practice="16" data-checks='[&quot;tag:iframe&quot;, &quot;attr:src&quot;, &quot;attr:title&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف iframe مع src وtitle. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="details summary إظهار إخفاء accordion تفاصيل">
                 <div class="html-topic-head"><span class="html-topic-num">18</span><h3>تفاصيل قابلة للفتح Details</h3></div>
@@ -1385,7 +1609,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;summary&gt;ما هي HTML؟&lt;/summary&gt;
   &lt;p&gt;لغة توصيف لبناء هيكل صفحات الويب.&lt;/p&gt;
 &lt;/details&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> details ينشئ صندوقًا قابلًا للفتح والإغلاق، وsummary هو عنوانه.</div>
+                <div class="practice-box" data-practice="17" data-checks='[&quot;tag:details&quot;, &quot;tag:summary&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ قسم details بعنوان summary ومحتوى داخله. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="figure figcaption صورة شرح caption">
                 <div class="html-topic-head"><span class="html-topic-num">19</span><h3>الصورة مع وصف Figure</h3></div>
@@ -1398,7 +1634,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
     شعار لغة HTML
   &lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> figure يجمع الصورة مع شرحها المكتوب داخل figcaption.</div>
+                <div class="practice-box" data-practice="18" data-checks='[&quot;tag:figure&quot;, &quot;tag:figcaption&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف صورة داخل figure واكتب وصفها باستخدام figcaption. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="picture source responsive image صور متجاوبة">
                 <div class="html-topic-head"><span class="html-topic-num">20</span><h3>الصور المتجاوبة Picture</h3></div>
@@ -1410,7 +1658,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;img src="images/desktop.jpg"
        alt="واجهة الموقع"&gt;
 &lt;/picture&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> picture يسمح للمتصفح باختيار صورة مناسبة حسب حجم الشاشة.</div>
+                <div class="practice-box" data-practice="19" data-checks='[&quot;tag:picture&quot;, &quot;tag:source&quot;, &quot;attr:srcset&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> استخدم picture وsource لتحديد صورة بديلة للشاشات الصغيرة. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="input types أنواع الحقول email password number date checkbox radio range file">
                 <div class="html-topic-head"><span class="html-topic-num">21</span><h3>أنواع حقول Input</h3></div>
@@ -1424,7 +1684,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
 &lt;input type="radio" name="level"&gt;
 &lt;input type="file"&gt;
 &lt;input type="range" min="0" max="10"&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> type يحدد نوع البيانات التي يستقبلها حقل input.</div>
+                <div class="practice-box" data-practice="20" data-checks='[&quot;tag:input&quot;, &quot;type:email&quot;, &quot;type:password&quot;, &quot;type:checkbox&quot;, &quot;type:radio&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ حقولًا للاسم والبريد وكلمة المرور وخيار checkbox. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="form validation required minlength maxlength min max pattern تحقق النموذج">
                 <div class="html-topic-head"><span class="html-topic-num">22</span><h3>التحقق من النموذج Validation</h3></div>
@@ -1441,7 +1713,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;button type="submit"&gt;تسجيل&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
                 <div class="html-tip">التحقق في المتصفح مفيد لتجربة المستخدم، لكنه لا يغني عن التحقق الآمن في الخادم.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> خصائص مثل required تمنع ترك الحقل فارغًا، وminlength تحدد أقل عدد من الأحرف.</div>
+                <div class="practice-box" data-practice="21" data-checks='[&quot;attr:required&quot;, &quot;attr:minlength&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ حقلًا مطلوبًا للاسم، واجعل أقل طول له 3 أحرف. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="select option textarea اختيار قائمة منسدلة نص طويل">
                 <div class="html-topic-head"><span class="html-topic-num">23</span><h3>القائمة المنسدلة ومربع النص</h3></div>
@@ -1454,7 +1738,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
 
 &lt;label for="message"&gt;رسالتك&lt;/label&gt;
 &lt;textarea id="message" rows="5"&gt;&lt;/textarea&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> select قائمة للاختيار، وtextarea مساحة لكتابة نص طويل.</div>
+                <div class="practice-box" data-practice="22" data-checks='[&quot;tag:select&quot;, &quot;tag:option&quot;, &quot;tag:textarea&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ قائمة select بها خياران، ومربع textarea للرسالة. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="fieldset legend تجميع حقول النموذج">
                 <div class="html-topic-head"><span class="html-topic-num">24</span><h3>تجميع حقول النموذج Fieldset</h3></div>
@@ -1466,7 +1762,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;input id="fullname" name="fullname"
          type="text"&gt;
 &lt;/fieldset&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> fieldset يجمع الحقول المرتبطة، وlegend يكتب عنوان المجموعة.</div>
+                <div class="practice-box" data-practice="23" data-checks='[&quot;tag:fieldset&quot;, &quot;tag:legend&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اجمع حقلي الاسم والعمر داخل fieldset وأضف legend. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="thead tbody tfoot caption جدول متقدم">
                 <div class="html-topic-head"><span class="html-topic-num">25</span><h3>تنظيم الجداول بشكل صحيح</h3></div>
@@ -1483,7 +1791,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
     &lt;tr&gt;&lt;td&gt;المعدل&lt;/td&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
   &lt;/tfoot&gt;
 &lt;/table&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> thead لرأس الجدول، tbody للمحتوى، وtfoot للتذييل.</div>
+                <div class="practice-box" data-practice="24" data-checks='[&quot;tag:table&quot;, &quot;tag:caption&quot;, &quot;tag:thead&quot;, &quot;tag:tbody&quot;, &quot;tag:tfoot&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ جدولًا منظمًا يحتوي على caption وthead وtbody وtfoot. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="colspan rowspan دمج الخلايا جدول">
                 <div class="html-topic-head"><span class="html-topic-num">26</span><h3>دمج خلايا الجدول</h3></div>
@@ -1493,14 +1813,26 @@ H&lt;sub&gt;2&lt;/sub&gt;O
     &lt;th colspan="2"&gt;معلومات الطالب&lt;/th&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td rowspan="2"&gt;أحمد&lt;/td&gt;
+    &lt;td rowspan="2"&gt;Mouattassim&lt;/td&gt;
     &lt;td&gt;السنة الأولى&lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td&gt;مخبر الصحة العمومية&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> colspan يدمج أعمدة، وrowspan يدمج صفوفًا.</div>
+                <div class="practice-box" data-practice="25" data-checks='[&quot;attr:colspan&quot;, &quot;attr:rowspan&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ جدولًا يستخدم colspan وrowspan. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="meta description keywords viewport SEO محركات البحث">
                 <div class="html-topic-head"><span class="html-topic-num">27</span><h3>معلومات الصفحة Meta وSEO</h3></div>
@@ -1513,7 +1845,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
         content="دروس HTML للمبتدئين"&gt;
   &lt;title&gt;تعلم HTML&lt;/title&gt;
 &lt;/head&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> meta تقدم معلومات عن الصفحة للمتصفح ومحركات البحث.</div>
+                <div class="practice-box" data-practice="26" data-checks='[&quot;tag:meta&quot;, &quot;attr:charset&quot;, &quot;attr:name&quot;, &quot;attr:content&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف meta للترميز والوصف وviewport داخل head. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="favicon أيقونة الموقع icon">
                 <div class="html-topic-head"><span class="html-topic-num">28</span><h3>إضافة أيقونة الموقع Favicon</h3></div>
@@ -1524,7 +1868,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
         href="images/favicon.png"
         type="image/png"&gt;
 &lt;/head&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> favicon هي الأيقونة الصغيرة التي تظهر في تبويب الموقع.</div>
+                <div class="practice-box" data-practice="27" data-checks='[&quot;tag:link&quot;, &quot;attr:rel&quot;, &quot;attr:href&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف favicon باستخدام عنصر link وخصائص rel وhref. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="مسارات الملفات paths relative absolute مجلدات">
                 <div class="html-topic-head"><span class="html-topic-num">29</span><h3>مسارات الملفات Paths</h3></div>
@@ -1537,7 +1893,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
 
 &lt;!-- رابط كامل --&gt;
 &lt;a href="https://example.com"&gt;زيارة الموقع&lt;/a&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> المسار يخبر المتصفح أين يجد الصورة أو الملف الذي نريد عرضه.</div>
+                <div class="practice-box" data-practice="28" data-checks='[&quot;path&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف صورة ورابطًا باستخدام مسارات ملفات نسبية. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="target blank rel noopener فتح رابط نافذة جديدة">
                 <div class="html-topic-head"><span class="html-topic-num">30</span><h3>فتح الروابط في تبويب جديد</h3></div>
@@ -1547,7 +1915,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
    rel="noopener noreferrer"&gt;
   افتح الموقع في تبويب جديد
 &lt;/a&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> target يحدد مكان فتح الرابط، وrel يضيف إعدادات أمان للرابط الجديد.</div>
+                <div class="practice-box" data-practice="29" data-checks='[&quot;attr:target&quot;, &quot;attr:rel&quot;, &quot;value:_blank&quot;, &quot;value:noopener&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ رابطًا يفتح في تبويب جديد مع rel مناسب. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="download تنزيل تحميل ملف رابط">
                 <div class="html-topic-head"><span class="html-topic-num">31</span><h3>رابط تنزيل Download</h3></div>
@@ -1556,7 +1936,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
    download="html-guide.pdf"&gt;
   تحميل الدليل
 &lt;/a&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> download يطلب من المتصفح تنزيل الملف المرتبط بدل فتحه.</div>
+                <div class="practice-box" data-practice="30" data-checks='[&quot;attr:download&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ رابط تنزيل لملف باسم guide.pdf. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="button type submit reset button أزرار">
                 <div class="html-topic-head"><span class="html-topic-num">32</span><h3>أنواع الأزرار Button</h3></div>
@@ -1566,7 +1958,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;button type="reset"&gt;مسح الحقول&lt;/button&gt;
   &lt;button type="button"&gt;زر عادي&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> submit يرسل النموذج، reset يعيد الحقول، وbutton زر عادي.</div>
+                <div class="practice-box" data-practice="31" data-checks='[&quot;value:submit&quot;, &quot;value:reset&quot;, &quot;value:button&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ ثلاثة أزرار بأنواع submit وreset وbutton. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="progress meter شريط تقدم قياس">
                 <div class="html-topic-head"><span class="html-topic-num">33</span><h3>عناصر القياس Progress وMeter</h3></div>
@@ -1578,7 +1982,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
 &lt;label for="score"&gt;النتيجة&lt;/label&gt;
 &lt;meter id="score" min="0" max="100"
        value="82"&gt;82 من 100&lt;/meter&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> progress يوضح تقدم مهمة، وmeter يوضح قيمة ضمن نطاق محدد.</div>
+                <div class="practice-box" data-practice="32" data-checks='[&quot;tag:progress&quot;, &quot;tag:meter&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف progress وmeter إلى الصفحة. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="aria accessibility الوصول ذوي الاحتياجات label alt">
                 <div class="html-topic-head"><span class="html-topic-num">34</span><h3>إمكانية الوصول Accessibility</h3></div>
@@ -1596,7 +2012,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
         aria-label="إغلاق القائمة"&gt;
   &amp;times;
 &lt;/button&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> إمكانية الوصول تجعل الموقع أسهل للجميع، بما في ذلك مستخدمو قارئات الشاشة.</div>
+                <div class="practice-box" data-practice="33" data-checks='[&quot;tag:label&quot;, &quot;attr:for&quot;, &quot;attr:alt&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ حقلًا مرتبطًا بـ label وصورة لها alt. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="data list datalist autocomplete اقتراحات">
                 <div class="html-topic-head"><span class="html-topic-num">35</span><h3>اقتراحات الإدخال Datalist</h3></div>
@@ -1610,7 +2038,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;option value="Firefox"&gt;
   &lt;option value="Safari"&gt;
 &lt;/datalist&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> datalist يقدم اقتراحات جاهزة أثناء الكتابة داخل input.</div>
+                <div class="practice-box" data-practice="34" data-checks='[&quot;tag:datalist&quot;, &quot;tag:option&quot;, &quot;attr:list&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ input مرتبطًا بقائمة datalist تحتوي على اقتراحين. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="form action method get post إرسال بيانات">
                 <div class="html-topic-head"><span class="html-topic-num">36</span><h3>كيف يعمل Form Action وMethod؟</h3></div>
@@ -1622,7 +2062,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   &lt;button type="submit"&gt;إنشاء الحساب&lt;/button&gt;
 &lt;/form&gt;</code></pre></div>
                 <div class="html-tip">هذا المثال يحتاج إلى خادم يعالج الطلب. HTML وحدها لا تحفظ البيانات في قاعدة بيانات.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> action يحدد أين ترسل البيانات، وmethod يحدد طريقة إرسالها.</div>
+                <div class="practice-box" data-practice="35" data-checks='[&quot;attr:action&quot;, &quot;attr:method&quot;, &quot;value:get&quot;, &quot;value:post&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ form يستخدم action وmethod. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="global attributes hidden tabindex contenteditable dir lang">
                 <div class="html-topic-head"><span class="html-topic-num">37</span><h3>خصائص عامة Global Attributes</h3></div>
@@ -1634,7 +2086,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
 &lt;/p&gt;
 
 &lt;p hidden&gt;هذا العنصر مخفي&lt;/p&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> الخصائص العامة يمكن استعمالها مع أنواع كثيرة من عناصر HTML.</div>
+                <div class="practice-box" data-practice="36" data-checks='[&quot;attr:lang&quot;, &quot;attr:dir&quot;, &quot;attr:hidden&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> استخدم lang وdir وhidden داخل عناصر HTML. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="custom data attributes data id dataset">
                 <div class="html-topic-head"><span class="html-topic-num">38</span><h3>الخصائص المخصصة Data Attributes</h3></div>
@@ -1644,7 +2108,19 @@ H&lt;sub&gt;2&lt;/sub&gt;O
   data-level="beginner"&gt;
   دورة HTML للمبتدئين
 &lt;/article&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> data-* تخزن معلومة إضافية داخل العنصر لاستخدامها لاحقًا في JavaScript.</div>
+                <div class="practice-box" data-practice="37" data-checks='[&quot;attr:data-&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أضف عنصرًا يحمل خاصية data-user وضع فيها قيمة من اختيارك. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="template عنصر template محتوى">
                 <div class="html-topic-head"><span class="html-topic-num">39</span><h3>عنصر Template</h3></div>
@@ -1655,14 +2131,38 @@ H&lt;sub&gt;2&lt;/sub&gt;O
     &lt;p&gt;وصف الدورة&lt;/p&gt;
   &lt;/article&gt;
 &lt;/template&gt;</code></pre></div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> template يخزن جزء HTML مخفيًا حتى نستخدمه لاحقًا بواسطة JavaScript.</div>
+                <div class="practice-box" data-practice="38" data-checks='[&quot;tag:template&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> أنشئ template يحتوي على فقرة تعريفية. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
 
             <article class="html-topic" data-search="HTML validation validator أخطاء التحقق صحة الكود">
                 <div class="html-topic-head"><span class="html-topic-num">40</span><h3>التحقق من صحة HTML</h3></div>
                 <p>بعد كتابة الصفحة، افحص الكود بحثًا عن أخطاء في الوسوم أو الخصائص أو ترتيب العناصر. التحقق يساعدك على كتابة HTML أكثر موثوقية.</p>
                 <ul><li>أغلق العناصر التي تحتاج إلى وسم إغلاق.</li><li>تأكد من تداخل العناصر بشكل صحيح.</li><li>استخدم قيمة id فريدة.</li><li>اكتب alt مناسبًا للصور المهمة.</li></ul>
                 <div class="html-tip">ابحث عن أداة W3C Markup Validator للتحقق من مستند HTML.</div>
-            </article>
+            
+                <div class="simple-explain"><strong>ببساطة:</strong> التحقق من HTML يساعد على اكتشاف أخطاء كتابة الوسوم وترتيبها.</div>
+                <div class="practice-box" data-practice="39" data-checks='[&quot;tag:html&quot;, &quot;tag:head&quot;, &quot;tag:body&quot;]'>
+                    <div class="practice-heading"><i class="fa-solid fa-code"></i> <span class="practice-title">تحدّي التطبيق</span></div>
+                    <p class="practice-task"><strong class="task-label">المطلوب:</strong> اكتب صفحة HTML أساسية منظمة وتأكد من إغلاق الوسوم. <span class="practice-hint">جرّب بياناتك الشخصية عند التطبيق.</span></p>
+                    <textarea class="practice-editor" spellcheck="false" aria-label="اكتب كود HTML هنا" placeholder="<!-- اكتب حلك هنا -->"></textarea>
+                    <div class="practice-actions">
+                        <button type="button" class="practice-check"><i class="fa-solid fa-circle-check"></i> تحقق من الكود</button>
+                        <button type="button" class="practice-clear"><i class="fa-solid fa-rotate-left"></i> مسح المحاولة</button>
+                    </div>
+                    <div class="practice-result" role="status" aria-live="polite"></div>
+                </div>
+</article>
             </article>
         </div>
         <div class="html-no-results" id="noLessons">لا توجد دروس مطابقة لبحثك. جرّب كلمة أخرى.</div>
@@ -2089,6 +2589,7 @@ function setLanguage(language) {
     languageSelect.value = selected;
 
     applyHtmlCourseLanguage(selected);
+    updatePracticeLanguage(selected);
 
     try {
         localStorage.setItem("ma-language",selected);
@@ -2351,6 +2852,115 @@ document.querySelectorAll(".copy-code").forEach(button => {
         }
         setTimeout(() => { button.dataset.copyState = 'idle'; button.innerHTML = '<i class="fa-regular fa-copy"></i> ' + (htmlCourseText[document.documentElement.lang]?.copy || 'نسخ الكود'); }, 1600);
     });
+});
+
+
+/* ================= INTERACTIVE HTML PRACTICE ================= */
+const practiceUI = {
+ ar:{title:"تحدّي التطبيق",task:"المطلوب:",hint:"جرّب بياناتك الشخصية عند التطبيق.",check:"تحقق من الكود",clear:"مسح المحاولة",empty:"اكتب الكود أولاً ثم اضغط تحقق.",success:"ممتاز! اجتازت المحاولة الفحوص المطلوبة.",syntax:"يوجد خطأ في ترتيب أو إغلاق الوسوم:",missing:"الكود لا يحقق كل متطلبات الدرس:",all:"تأكد من إضافة العناصر أو الخصائص التالية:",generic:"اكتب مثالًا عمليًا لهذا الدرس باستخدام العناصر المطلوبة، وجرّب بياناتك الخاصة عند الحاجة.",cleared:"تم مسح المحاولة."},
+ en:{title:"Practice challenge",task:"Your task:",hint:"Try your own personal details when practising.",check:"Check my code",clear:"Clear attempt",empty:"Write your code first, then check it.",success:"Great! Your code passed the required checks.",syntax:"There is a tag order or closing error:",missing:"Your code is missing lesson requirements:",all:"Make sure to include these elements or attributes:",generic:"Write a practical example for this lesson using the required elements and try your own details when needed.",cleared:"Your attempt has been cleared."},
+ fr:{title:"Défi pratique",task:"Consigne :",hint:"Utilisez vos propres informations personnelles pour vous entraîner.",check:"Vérifier mon code",clear:"Effacer l’essai",empty:"Écrivez d’abord votre code, puis vérifiez-le.",success:"Bravo ! Votre code a réussi les vérifications demandées.",syntax:"Erreur dans l’ordre ou la fermeture des balises :",missing:"Votre code ne respecte pas toutes les exigences :",all:"Vérifiez la présence des éléments ou attributs suivants :",generic:"Écrivez un exemple pratique pour cette leçon avec les éléments demandés et essayez vos propres informations si nécessaire.",cleared:"Votre essai a été effacé."}
+};
+function updatePracticeLanguage(language){
+ const ui=practiceUI[language]||practiceUI.ar;
+ document.querySelectorAll(".practice-box").forEach((box,i)=>{
+  box.querySelector(".practice-title").textContent=ui.title;
+  const simple=box.closest(".html-topic").querySelector(".simple-explain");
+  if(simple){
+   if(!simple.dataset.arabic) simple.dataset.arabic=simple.textContent;
+   const translated=language==="ar" ? simple.dataset.arabic : ((htmlCourseText[language]?.descriptions||[])[i]||simple.dataset.arabic);
+   simple.textContent=language==="ar" ? translated : (language==="fr" ? "En termes simples : "+translated : "In simple terms: "+translated);
+  }
+  box.querySelector(".task-label").textContent=ui.task;
+  box.querySelector(".practice-hint").textContent=ui.hint;
+  box.querySelector(".practice-check").innerHTML='<i class="fa-solid fa-circle-check"></i> '+ui.check;
+  box.querySelector(".practice-clear").innerHTML='<i class="fa-solid fa-rotate-left"></i> '+ui.clear;
+  const title=document.querySelectorAll(".html-topic h3")[i]?.textContent||"HTML";
+  const task=box.querySelector(".practice-task");
+  if(language==="ar"){
+   task.innerHTML='<strong class="task-label">'+ui.task+'</strong> '+task.dataset.original+' <span class="practice-hint">'+ui.hint+'</span>';
+  }else{
+   task.innerHTML='<strong class="task-label">'+ui.task+'</strong> '+ui.generic.replace("this lesson",title).replace("cette leçon",title)+' <span class="practice-hint">'+ui.hint+'</span>';
+  }
+ });
+}
+document.querySelectorAll(".practice-box").forEach((box,i)=>{
+ const task=box.querySelector(".practice-task");
+ task.dataset.original=task.innerHTML.replace(/<strong class="task-label">[\s\S]*?<\/strong>\s*/,"").replace(/<span class="practice-hint">[\s\S]*?<\/span>/,"").trim();
+});
+function inspectHtmlCode(code){
+ const voidTags=new Set(["area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"]);
+ const stack=[];
+ const optionalClosers={li:["li"],p:["p"],option:["option"],dt:["dt","dd"],dd:["dt","dd"],tr:["tr"],td:["td","th"],th:["td","th"],thead:["thead","tbody","tfoot"],tbody:["tbody","tfoot"],tfoot:["tfoot"]};
+ const tokens=code.replace(/<!--[\s\S]*?-->/g,"").match(/<\/?[a-zA-Z][\w:-]*\b[^>]*>/g)||[];
+ for(const token of tokens){
+  const closing=/^<\//.test(token);
+  const name=(token.match(/^<\/?\s*([a-zA-Z][\w:-]*)/)||[])[1]?.toLowerCase();
+  if(!name) continue;
+  if(!closing){
+   if(!voidTags.has(name)&&!/\/\s*>$/.test(token)) stack.push(name);
+  }else{
+   const last=stack.pop();
+   if(last!==name) return "Expected </"+(last||"…")+"> but found </"+name+">";
+  }
+ }
+ if(stack.length) return "Missing closing tag </"+stack[stack.length-1]+">";
+ return "";
+}
+function checkRequirement(code,requirement){
+ const lower=code.toLowerCase();
+ if(requirement.startsWith("tag:")) return new RegExp("<\\s*"+requirement.slice(4)+"\\b","i").test(code);
+ if(requirement.startsWith("attr:")){
+  const attr=requirement.slice(5);
+  if(attr==="data-") return /\bdata-[\w-]+\s*=/i.test(code);
+  return new RegExp("\\b"+attr+"\\s*(=|\\b)","i").test(code);
+ }
+ if(requirement.startsWith("type:")) return new RegExp("\\btype\\s*=\\s*['\"]?"+requirement.slice(5)+"\\b","i").test(code);
+ if(requirement.startsWith("value:")) return lower.includes(requirement.slice(6).toLowerCase());
+ if(requirement==="comment") return /<!--[\s\S]*?-->/.test(code);
+ if(requirement==="entity") return /&lt;/.test(code)&&/&gt;/.test(code);
+ if(requirement==="path") return /\b(src|href)\s*=\s*["'][^"']+["']/.test(code);
+ return true;
+}
+const requirementNames={ar:{},en:{},fr:{}};
+document.addEventListener("click",event=>{
+ const checkButton=event.target.closest(".practice-check");
+ const clearButton=event.target.closest(".practice-clear");
+ if(!checkButton&&!clearButton) return;
+ const box=event.target.closest(".practice-box");
+ const editor=box.querySelector(".practice-editor");
+ const result=box.querySelector(".practice-result");
+ const language=document.documentElement.lang||"ar";
+ const ui=practiceUI[language]||practiceUI.ar;
+ if(clearButton){
+  editor.value="";
+  result.className="practice-result";
+  result.textContent=ui.cleared;
+  result.style.display="block";
+  return;
+ }
+ const code=editor.value.trim();
+ result.style.display="block";
+ if(!code){
+  result.className="practice-result error";
+  result.textContent=ui.empty;
+  return;
+ }
+ const syntaxError=inspectHtmlCode(code);
+ if(syntaxError){
+  result.className="practice-result error";
+  result.textContent=ui.syntax+" "+syntaxError;
+  return;
+ }
+ const requirements=JSON.parse(box.dataset.checks||"[]");
+ const missing=requirements.filter(item=>!checkRequirement(code,item));
+ if(missing.length){
+  result.className="practice-result error";
+  result.textContent=ui.missing+" "+missing.join(", ")+". "+ui.all;
+  return;
+ }
+ result.className="practice-result success";
+ result.textContent=ui.success;
 });
 
 /* ================= INITIAL SETTINGS ================= */

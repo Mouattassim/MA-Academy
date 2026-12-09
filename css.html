@@ -3,12 +3,12 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<link rel="icon" href="images/logogdd.png" type="image/png">
+<link href="images/logogdd.png" rel="icon" type="image/png"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="تعلم تطوير الويب والبرمجة مع أكاديمية MA" name="description"/>
 <title>MA Academy | CSS Course</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Poppins:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
@@ -1056,8 +1056,30 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 .html-project p { color:var(--muted); line-height:2; }
 @media(max-width:700px) { .html-lessons-grid { grid-template-columns:1fr; gap:16px; } .html-topic { padding:19px; } .html-topic h3 { font-size:1.05rem; } .html-topic p,.html-topic li { font-size:.9rem; } .code-box pre { font-size:.78rem; padding:13px; } }
 
+
+/* ================= CSS LESSON EXPLANATIONS & PRACTICE ================= */
+.lesson-explanation{margin:15px 0 18px;padding:15px 17px;background:rgba(0,140,255,.075);border:1px solid rgba(0,140,255,.2);border-right:3px solid var(--primary);border-radius:11px}
+html[dir="ltr"] .lesson-explanation{border-right:1px solid rgba(0,140,255,.2);border-left:3px solid var(--primary)}
+.lesson-explanation strong{display:block;color:var(--primary);margin-bottom:7px;font-size:.92rem}
+.lesson-explanation p{color:var(--text);font-size:.93rem;line-height:2;margin:0}
+.css-practice{margin-top:20px;padding:17px;background:var(--card2);border:1px solid var(--border);border-radius:14px}
+.practice-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.practice-title{font-size:1rem;font-weight:900;color:var(--primary)}
+.practice-level{font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:4px 9px}
+.practice-task{color:var(--text);font-size:.9rem;line-height:1.9;margin-bottom:13px}
+.practice-label{display:block;color:var(--muted);font-size:.85rem;font-weight:700;margin-bottom:7px}
+.practice-input{display:block;width:100%;min-height:125px;resize:vertical;direction:ltr;text-align:left;background:#080d16;color:#e2e8f0;border:1px solid rgba(0,140,255,.3);border-radius:10px;padding:13px;font: .86rem/1.8 'Inter',monospace;outline:none}
+.practice-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,140,255,.12)}
+.practice-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.practice-actions button{border:1px solid rgba(0,140,255,.35);background:rgba(0,140,255,.12);color:var(--primary);border-radius:9px;padding:9px 13px;font:700 .82rem inherit;cursor:pointer;transition:.2s}
+.practice-actions button:hover{background:var(--primary);color:white}
+.practice-result{display:none;margin-top:11px;padding:10px 12px;border-radius:9px;font-size:.86rem;line-height:1.8}
+.practice-result.success{display:block;color:#16a34a;background:rgba(22,163,74,.1);border:1px solid rgba(22,163,74,.25)}
+.practice-result.error{display:block;color:#ef4444;background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.25)}
+@media(max-width:700px){.css-practice{padding:13px}.practice-input{font-size:.78rem}.practice-heading{align-items:flex-start}}
+
 </style>
-</head>
+</link></head>
 <body>
 <!-- SCROLL PROGRESS -->
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -1136,7 +1158,18 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 <i class="fa-solid fa-magnifying-glass"></i>
 <input aria-label="ابحث في دروس CSS" class="html-search" id="lessonSearch" placeholder="ابحث عن درس... مثل: الألوان، Flexbox، Grid، Responsive" type="search"/>
 </div>
-<div class="html-lessons-grid" id="htmlLessonsGrid"><article class="html-topic" data-search="ما هي CSS؟ CSS تنسيق تصميم ما هي css؟"><div class="html-topic-head"><span class="html-topic-num">01</span><h3>ما هي CSS؟</h3></div><p>CSS اختصار لـ Cascading Style Sheets، وهي اللغة المسؤولة عن تنسيق صفحات HTML والتحكم في الألوان والخطوط والمسافات والتخطيط.</p><div class="html-tip">معلومة: HTML تبني هيكل الصفحة، وCSS تمنحها الشكل والتصميم.</div></article><article class="html-topic" data-search="طرق إضافة CSS CSS تنسيق تصميم طرق إضافة css"><div class="html-topic-head"><span class="html-topic-num">02</span><h3>طرق إضافة CSS</h3></div><p>يمكن إضافة CSS بثلاث طرق: ملف خارجي، أو وسم style داخل head، أو خاصية style داخل العنصر. يُفضّل استخدام الملف الخارجي لتنظيم المشروع.</p><div class="code-box"><div class="code-top"><span>styles.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* داخل ملف styles.css */
+<div class="html-lessons-grid" id="htmlLessonsGrid"><article class="html-topic" data-search="ما هي CSS؟ CSS تنسيق تصميم ما هي css؟"><div class="html-topic-head"><span class="html-topic-num">01</span><h3>ما هي CSS؟</h3></div><p>CSS اختصار لـ Cascading Style Sheets، وهي اللغة المسؤولة عن تنسيق صفحات HTML والتحكم في الألوان والخطوط والمسافات والتخطيط.</p><div class="lesson-explanation" data-explain-ar="تخيّل صفحة لمقهى فيها عناوين وصور ونصوص، لكنها بلا ألوان أو ترتيب. HTML يبني المحتوى، أما CSS فتحدد مظهره: الألوان والخطوط والمسافات وأماكن العناصر."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>تخيّل صفحة لمقهى فيها عناوين وصور ونصوص، لكنها بلا ألوان أو ترتيب. HTML يبني المحتوى، أما CSS فتحدد مظهره: الألوان والخطوط والمسافات وأماكن العناصر.</p></div><div class="html-tip">معلومة: HTML تبني هيكل الصفحة، وCSS تمنحها الشكل والتصميم.</div>
+<div class="css-practice" data-require='["color"]' data-task-ar="اكتب قاعدة تغيّر لون عنوان في صفحة إلى لون تختاره.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب قاعدة تغيّر لون عنوان في صفحة إلى لون تختاره.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="طرق إضافة CSS CSS تنسيق تصميم طرق إضافة css"><div class="html-topic-head"><span class="html-topic-num">02</span><h3>طرق إضافة CSS</h3></div><p>يمكن إضافة CSS بثلاث طرق: ملف خارجي، أو وسم style داخل head، أو خاصية style داخل العنصر. يُفضّل استخدام الملف الخارجي لتنظيم المشروع.</p><div class="lesson-explanation" data-explain-ar="يمكنك كتابة CSS داخل العنصر، أو داخل style في الصفحة، أو في ملف خارجي. إذا كان لديك أكثر من صفحة، فالملف الخارجي أفضل لأنك تغيّر التنسيق مرة واحدة فينعكس على الصفحات المرتبطة به."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>يمكنك كتابة CSS داخل العنصر، أو داخل style في الصفحة، أو في ملف خارجي. إذا كان لديك أكثر من صفحة، فالملف الخارجي أفضل لأنك تغيّر التنسيق مرة واحدة فينعكس على الصفحات المرتبطة به.</p></div><div class="code-box"><div class="code-top"><span>styles.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* داخل ملف styles.css */
 h1 {
   color: blue;
 }
@@ -1149,7 +1182,18 @@ h1 {
 
 /* أو داخل العنصر:
 &lt;h1 style="color: blue;"&gt;مرحبا&lt;/h1&gt;
-*/</code></pre></div><div class="html-tip">الطريقة الخارجية تجعل التنسيق قابلًا لإعادة الاستخدام في صفحات متعددة.</div></article><article class="html-topic" data-search="ربط ملف CSS بصفحة HTML CSS تنسيق تصميم ربط ملف css بصفحة html"><div class="html-topic-head"><span class="html-topic-num">03</span><h3>ربط ملف CSS بصفحة HTML</h3></div><p>أنشئ ملفًا باسم style.css بجانب ملف HTML، ثم اربطه داخل عنصر head باستخدام link.</p><div class="code-box"><div class="code-top"><span>index.html + style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>&lt;!DOCTYPE html&gt;
+*/</code></pre></div><div class="html-tip">الطريقة الخارجية تجعل التنسيق قابلًا لإعادة الاستخدام في صفحات متعددة.</div>
+<div class="css-practice" data-require='["color"]' data-task-ar="اكتب قاعدة CSS في ملف خارجي، ثم اربط الملف بصفحة HTML.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب قاعدة CSS في ملف خارجي، ثم اربط الملف بصفحة HTML.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="ربط ملف CSS بصفحة HTML CSS تنسيق تصميم ربط ملف css بصفحة html"><div class="html-topic-head"><span class="html-topic-num">03</span><h3>ربط ملف CSS بصفحة HTML</h3></div><p>أنشئ ملفًا باسم style.css بجانب ملف HTML، ثم اربطه داخل عنصر head باستخدام link.</p><div class="lesson-explanation" data-explain-ar="ملف HTML للمحتوى وملف CSS للمظهر. اربطهما بوسم link داخل head. إذا لم يظهر التنسيق، افحص اسم الملف والمسار المكتوب في href؛ فالخطأ في المسار من أكثر أسباب عدم عمل CSS."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>ملف HTML للمحتوى وملف CSS للمظهر. اربطهما بوسم link داخل head. إذا لم يظهر التنسيق، افحص اسم الملف والمسار المكتوب في href؛ فالخطأ في المسار من أكثر أسباب عدم عمل CSS.</p></div><div class="code-box"><div class="code-top"><span>index.html + style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ar" dir="rtl"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -1159,10 +1203,32 @@ h1 {
 &lt;body&gt;
   &lt;h1&gt;أهلاً بك&lt;/h1&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre></div><div class="html-tip">تأكد من كتابة المسار الصحيح لملف CSS.</div></article><article class="html-topic" data-search="بنية قاعدة CSS CSS تنسيق تصميم بنية قاعدة css"><div class="html-topic-head"><span class="html-topic-num">04</span><h3>بنية قاعدة CSS</h3></div><p>تتكوّن قاعدة CSS من محدد selector، ثم أقواس تحتوي على خصائص properties وقيم values.</p><div class="code-box"><div class="code-top"><span>style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
+&lt;/html&gt;</code></pre></div><div class="html-tip">تأكد من كتابة المسار الصحيح لملف CSS.</div>
+<div class="css-practice" data-require='["color"]' data-task-ar="اكتب قاعدة لعنصر h1، ثم اربط style.css داخل head.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب قاعدة لعنصر h1، ثم اربط style.css داخل head.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="بنية قاعدة CSS CSS تنسيق تصميم بنية قاعدة css"><div class="html-topic-head"><span class="html-topic-num">04</span><h3>بنية قاعدة CSS</h3></div><p>تتكوّن قاعدة CSS من محدد selector، ثم أقواس تحتوي على خصائص properties وقيم values.</p><div class="lesson-explanation" data-explain-ar="قاعدة CSS تعطي المتصفح أمرًا: اختر عنصرًا ثم طبّق عليه خصائص. المحدد يحدد العنصر، والخاصية تحدد ما تريد تغييره، والقيمة تحدد الشكل المطلوب. مثال: h1 هو المحدد وcolor الخاصية وblue القيمة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>قاعدة CSS تعطي المتصفح أمرًا: اختر عنصرًا ثم طبّق عليه خصائص. المحدد يحدد العنصر، والخاصية تحدد ما تريد تغييره، والقيمة تحدد الشكل المطلوب. مثال: h1 هو المحدد وcolor الخاصية وblue القيمة.</p></div><div class="code-box"><div class="code-top"><span>style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
   color: blue;
   font-size: 32px;
-}</code></pre></div><div class="html-tip">كل تصريح ينتهي بفاصلة منقوطة ;</div></article><article class="html-topic" data-search="المحددات Selectors CSS تنسيق تصميم المحددات selectors"><div class="html-topic-head"><span class="html-topic-num">05</span><h3>المحددات Selectors</h3></div><p>تحدد المحددات عناصر HTML التي نريد تنسيقها. يمكن اختيار العنصر باسمه أو class أو id.</p><div class="code-box"><div class="code-top"><span>style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* محدد العنصر */
+}</code></pre></div><div class="html-tip">كل تصريح ينتهي بفاصلة منقوطة ;</div>
+<div class="css-practice" data-require='["color"]' data-task-ar="نسّق فقرة واجعل لونها أزرق وحجمها 18px.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">نسّق فقرة واجعل لونها أزرق وحجمها 18px.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="المحددات Selectors CSS تنسيق تصميم المحددات selectors"><div class="html-topic-head"><span class="html-topic-num">05</span><h3>المحددات Selectors</h3></div><p>تحدد المحددات عناصر HTML التي نريد تنسيقها. يمكن اختيار العنصر باسمه أو class أو id.</p><div class="lesson-explanation" data-explain-ar="المحددات تختار العناصر. اسم العنصر ينسّق كل العناصر من نوعه، وclass ينسّق مجموعة عناصر تشترك في الشكل، وid يستهدف عنصرًا محددًا. في متجر مثلًا يمكن إعطاء كل بطاقات المنتجات class واحدة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>المحددات تختار العناصر. اسم العنصر ينسّق كل العناصر من نوعه، وclass ينسّق مجموعة عناصر تشترك في الشكل، وid يستهدف عنصرًا محددًا. في متجر مثلًا يمكن إعطاء كل بطاقات المنتجات class واحدة.</p></div><div class="code-box"><div class="code-top"><span>style.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* محدد العنصر */
 p {
   color: #444;
 }
@@ -1175,20 +1241,53 @@ p {
 /* محدد id */
 #header {
   background: navy;
-}</code></pre></div><div class="html-tip">استخدم class عندما تريد تطبيق نفس التنسيق على عدة عناصر.</div></article><article class="html-topic" data-search="محددات متعددة ومتداخلة CSS تنسيق تصميم محددات متعددة ومتداخلة"><div class="html-topic-head"><span class="html-topic-num">06</span><h3>محددات متعددة ومتداخلة</h3></div><p>يمكن تنسيق عدة محددات معًا بالفاصلة، كما يمكن استهداف عنصر داخل عنصر آخر بترك مسافة بين المحددات.</p><div class="code-box"><div class="code-top"><span>selectors.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1, h2, h3 {
+}</code></pre></div><div class="html-tip">استخدم class عندما تريد تطبيق نفس التنسيق على عدة عناصر.</div>
+<div class="css-practice" data-require='["."]' data-task-ar="أنشئ class باسم card ونسّق خلفيتها، ثم نسّق id باسم header.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ class باسم card ونسّق خلفيتها، ثم نسّق id باسم header.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="محددات متعددة ومتداخلة CSS تنسيق تصميم محددات متعددة ومتداخلة"><div class="html-topic-head"><span class="html-topic-num">06</span><h3>محددات متعددة ومتداخلة</h3></div><p>يمكن تنسيق عدة محددات معًا بالفاصلة، كما يمكن استهداف عنصر داخل عنصر آخر بترك مسافة بين المحددات.</p><div class="lesson-explanation" data-explain-ar="الفاصلة بين المحددات تعني تطبيق القاعدة نفسها على أكثر من عنصر. أما المسافة فتعني عنصرًا داخل عنصر آخر؛ مثل تنسيق الفقرات داخل بطاقة فقط دون التأثير على بقية فقرات الموقع."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>الفاصلة بين المحددات تعني تطبيق القاعدة نفسها على أكثر من عنصر. أما المسافة فتعني عنصرًا داخل عنصر آخر؛ مثل تنسيق الفقرات داخل بطاقة فقط دون التأثير على بقية فقرات الموقع.</p></div><div class="code-box"><div class="code-top"><span>selectors.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1, h2, h3 {
   font-family: Arial, sans-serif;
 }
 
 .card p {
   color: #555;
-}</code></pre></div><div class="html-tip">الفاصلة تعني نفس التنسيق لكل المحددات، والمسافة تعني عنصرًا داخل عنصر.</div></article><article class="html-topic" data-search="الألوان Color CSS تنسيق تصميم الألوان color"><div class="html-topic-head"><span class="html-topic-num">07</span><h3>الألوان Color</h3></div><p>تقبل CSS أسماء الألوان، وHex، وRGB، وRGBA، وHSL. اختر صيغة تناسب نظام ألوان مشروعك.</p><div class="code-box"><div class="code-top"><span>colors.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
+}</code></pre></div><div class="html-tip">الفاصلة تعني نفس التنسيق لكل المحددات، والمسافة تعني عنصرًا داخل عنصر.</div>
+<div class="css-practice" data-require='["."]' data-task-ar="نسّق h1 وh2 معًا، ثم غيّر لون الفقرات داخل .card فقط.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">نسّق h1 وh2 معًا، ثم غيّر لون الفقرات داخل .card فقط.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الألوان Color CSS تنسيق تصميم الألوان color"><div class="html-topic-head"><span class="html-topic-num">07</span><h3>الألوان Color</h3></div><p>تقبل CSS أسماء الألوان، وHex، وRGB، وRGBA، وHSL. اختر صيغة تناسب نظام ألوان مشروعك.</p><div class="lesson-explanation" data-explain-ar="الألوان تعطي الموقع هوية وتساعد على توضيح الأجزاء المهمة. يمكنك استخدام اسم لون أو Hex أو RGB. انتبه إلى التباين بين النص والخلفية حتى يستطيع الزائر قراءة المحتوى بسهولة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>الألوان تعطي الموقع هوية وتساعد على توضيح الأجزاء المهمة. يمكنك استخدام اسم لون أو Hex أو RGB. انتبه إلى التباين بين النص والخلفية حتى يستطيع الزائر قراءة المحتوى بسهولة.</p></div><div class="code-box"><div class="code-top"><span>colors.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
   color: #0066ff;
 }
 
 .box {
   background-color: rgb(20, 80, 180);
   border-color: rgba(0, 0, 0, 0.2);
-}</code></pre></div><div class="html-tip">RGBA تسمح بتحديد درجة الشفافية.</div></article><article class="html-topic" data-search="الخلفيات Backgrounds CSS تنسيق تصميم الخلفيات backgrounds"><div class="html-topic-head"><span class="html-topic-num">08</span><h3>الخلفيات Backgrounds</h3></div><p>تستطيع التحكم في لون الخلفية أو وضع صورة وتحديد طريقة تكرارها وحجمها وموقعها.</p><div class="code-box"><div class="code-top"><span>background.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
+}</code></pre></div><div class="html-tip">RGBA تسمح بتحديد درجة الشفافية.</div>
+<div class="css-practice" data-require='["color"]' data-task-ar="اختر لونًا للنص والخلفية باستخدام Hex أو RGB مع تباين واضح.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اختر لونًا للنص والخلفية باستخدام Hex أو RGB مع تباين واضح.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الخلفيات Backgrounds CSS تنسيق تصميم الخلفيات backgrounds"><div class="html-topic-head"><span class="html-topic-num">08</span><h3>الخلفيات Backgrounds</h3></div><p>تستطيع التحكم في لون الخلفية أو وضع صورة وتحديد طريقة تكرارها وحجمها وموقعها.</p><div class="lesson-explanation" data-explain-ar="الخلفية قد تكون لونًا أو صورة. في صفحة مطعم يمكن وضع صورة للأطباق خلف القسم الرئيسي. cover يملأ المساحة لكنه قد يقص جزءًا من الصورة، لذا جرّب موضع الصورة أيضًا."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>الخلفية قد تكون لونًا أو صورة. في صفحة مطعم يمكن وضع صورة للأطباق خلف القسم الرئيسي. cover يملأ المساحة لكنه قد يقص جزءًا من الصورة، لذا جرّب موضع الصورة أيضًا.</p></div><div class="code-box"><div class="code-top"><span>background.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
   background-color: #f4f7ff;
 }
 
@@ -1197,13 +1296,35 @@ p {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-}</code></pre></div><div class="html-tip">استخدم cover عندما تريد أن تغطي الصورة مساحة العنصر كاملة.</div></article><article class="html-topic" data-search="الخطوط Font Family CSS تنسيق تصميم الخطوط font family"><div class="html-topic-head"><span class="html-topic-num">09</span><h3>الخطوط Font Family</h3></div><p>تحدد font-family نوع الخط. اكتب أكثر من خيار احتياطي، حتى ينتقل المتصفح إلى الخط التالي إذا لم يتوفر الأول.</p><div class="code-box"><div class="code-top"><span>fonts.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
+}</code></pre></div><div class="html-tip">استخدم cover عندما تريد أن تغطي الصورة مساحة العنصر كاملة.</div>
+<div class="css-practice" data-require='["background"]' data-task-ar="أنشئ خلفية لصندوق وحدد background-size وbackground-position.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ خلفية لصندوق وحدد background-size وbackground-position.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الخطوط Font Family CSS تنسيق تصميم الخطوط font family"><div class="html-topic-head"><span class="html-topic-num">09</span><h3>الخطوط Font Family</h3></div><p>تحدد font-family نوع الخط. اكتب أكثر من خيار احتياطي، حتى ينتقل المتصفح إلى الخط التالي إذا لم يتوفر الأول.</p><div class="lesson-explanation" data-explain-ar="font-family تختار شكل الحروف. اكتب أكثر من خط احتياطي لأن الخط الأول قد لا يكون متوفرًا على جهاز الزائر. عند تصميم صفحة عربية، تأكد أن الخط يدعم الحروف العربية."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>font-family تختار شكل الحروف. اكتب أكثر من خط احتياطي لأن الخط الأول قد لا يكون متوفرًا على جهاز الزائر. عند تصميم صفحة عربية، تأكد أن الخط يدعم الحروف العربية.</p></div><div class="code-box"><div class="code-top"><span>fonts.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
 h1 {
   font-family: Georgia, serif;
-}</code></pre></div><div class="html-tip">ضع نوعًا عامًا مثل sans-serif في نهاية القائمة.</div></article><article class="html-topic" data-search="حجم ووزن النص CSS تنسيق تصميم حجم ووزن النص"><div class="html-topic-head"><span class="html-topic-num">10</span><h3>حجم ووزن النص</h3></div><p>تتحكم font-size في حجم النص، وfont-weight في سماكته، وfont-style في نمطه.</p><div class="code-box"><div class="code-top"><span>text.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
+}</code></pre></div><div class="html-tip">ضع نوعًا عامًا مثل sans-serif في نهاية القائمة.</div>
+<div class="css-practice" data-require='["font-family"]' data-task-ar="اختر خطًا للصفحة وأضف خيارًا احتياطيًا من sans-serif.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اختر خطًا للصفحة وأضف خيارًا احتياطيًا من sans-serif.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="حجم ووزن النص CSS تنسيق تصميم حجم ووزن النص"><div class="html-topic-head"><span class="html-topic-num">10</span><h3>حجم ووزن النص</h3></div><p>تتحكم font-size في حجم النص، وfont-weight في سماكته، وfont-style في نمطه.</p><div class="lesson-explanation" data-explain-ar="font-size تغيّر حجم النص، وfont-weight تغيّر سماكته. اجعل العنوان أكبر من الفقرة، واجعل النص داخل الأزرار واضحًا. لا تجعل كل النصوص عريضة؛ استخدم السماكة لإبراز المهم."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>font-size تغيّر حجم النص، وfont-weight تغيّر سماكته. اجعل العنوان أكبر من الفقرة، واجعل النص داخل الأزرار واضحًا. لا تجعل كل النصوص عريضة؛ استخدم السماكة لإبراز المهم.</p></div><div class="code-box"><div class="code-top"><span>text.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>h1 {
   font-size: 36px;
   font-weight: 700;
 }
@@ -1211,7 +1332,18 @@ h1 {
 p {
   font-size: 16px;
   font-style: normal;
-}</code></pre></div><div class="html-tip">يمكن استعمال قيم مثل 400 للعادي و700 للعريض.</div></article><article class="html-topic" data-search="محاذاة النص وارتفاع السطر CSS تنسيق تصميم محاذاة النص وارتفاع السطر"><div class="html-topic-head"><span class="html-topic-num">11</span><h3>محاذاة النص وارتفاع السطر</h3></div><p>تستخدم text-align للمحاذاة، وline-height للمسافة الرأسية بين الأسطر، وletter-spacing للمسافة بين الحروف.</p><div class="code-box"><div class="code-top"><span>text-align.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>p {
+}</code></pre></div><div class="html-tip">يمكن استعمال قيم مثل 400 للعادي و700 للعريض.</div>
+<div class="css-practice" data-require='["font-size", "font-weight"]' data-task-ar="اجعل العنوان 32px وبوزن 700 والفقرة 16px.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل العنوان 32px وبوزن 700 والفقرة 16px.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="محاذاة النص وارتفاع السطر CSS تنسيق تصميم محاذاة النص وارتفاع السطر"><div class="html-topic-head"><span class="html-topic-num">11</span><h3>محاذاة النص وارتفاع السطر</h3></div><p>تستخدم text-align للمحاذاة، وline-height للمسافة الرأسية بين الأسطر، وletter-spacing للمسافة بين الحروف.</p><div class="lesson-explanation" data-explain-ar="text-align تحدد محاذاة النص، وline-height المسافة بين سطور الفقرة. إذا كانت الفقرة مزدحمة، زد ارتفاع السطر قليلًا لتصبح القراءة أسهل، خاصة على شاشة الهاتف."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>text-align تحدد محاذاة النص، وline-height المسافة بين سطور الفقرة. إذا كانت الفقرة مزدحمة، زد ارتفاع السطر قليلًا لتصبح القراءة أسهل، خاصة على شاشة الهاتف.</p></div><div class="code-box"><div class="code-top"><span>text-align.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>p {
   text-align: right;
   line-height: 1.8;
   letter-spacing: 0;
@@ -1219,7 +1351,18 @@ p {
 
 .center {
   text-align: center;
-}</code></pre></div><div class="html-tip">للقراءة المريحة، لا تجعل ارتفاع السطر ضيقًا جدًا.</div></article><article class="html-topic" data-search="الوحدات Units CSS تنسيق تصميم الوحدات units"><div class="html-topic-head"><span class="html-topic-num">12</span><h3>الوحدات Units</h3></div><p>من الوحدات الشائعة px و% وem وrem وvw وvh. بعضها ثابت وبعضها نسبي لحجم الخط أو الشاشة أو العنصر الأب.</p><div class="code-box"><div class="code-top"><span>units.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>html {
+}</code></pre></div><div class="html-tip">للقراءة المريحة، لا تجعل ارتفاع السطر ضيقًا جدًا.</div>
+<div class="css-practice" data-require='["text-align", "line-height"]' data-task-ar="وسّط عنوانًا واجعل line-height للفقرة 1.8.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">وسّط عنوانًا واجعل line-height للفقرة 1.8.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الوحدات Units CSS تنسيق تصميم الوحدات units"><div class="html-topic-head"><span class="html-topic-num">12</span><h3>الوحدات Units</h3></div><p>من الوحدات الشائعة px و% وem وrem وvw وvh. بعضها ثابت وبعضها نسبي لحجم الخط أو الشاشة أو العنصر الأب.</p><div class="lesson-explanation" data-explain-ar="px وحدة مباشرة، و% تعتمد على العنصر الأب، وrem تعتمد على حجم الخط الأساسي، وvw وvh ترتبطان بأبعاد الشاشة. الوحدات النسبية تساعد التصميم على التكيف مع أحجام مختلفة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>px وحدة مباشرة، و% تعتمد على العنصر الأب، وrem تعتمد على حجم الخط الأساسي، وvw وvh ترتبطان بأبعاد الشاشة. الوحدات النسبية تساعد التصميم على التكيف مع أحجام مختلفة.</p></div><div class="code-box"><div class="code-top"><span>units.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>html {
   font-size: 16px;
 }
 
@@ -1227,12 +1370,34 @@ p {
   width: 80%;
   padding: 1rem;
   min-height: 50vh;
-}</code></pre></div><div class="html-tip">rem يعتمد على حجم الخط الأساسي في الصفحة، وغالبًا يسهل توحيد المقاسات به.</div></article><article class="html-topic" data-search="العرض والارتفاع CSS تنسيق تصميم العرض والارتفاع"><div class="html-topic-head"><span class="html-topic-num">13</span><h3>العرض والارتفاع</h3></div><p>تحدد width وheight أبعاد العنصر، ويمكن استخدام min-width وmax-width وmin-height وmax-height لوضع حدود مرنة.</p><div class="code-box"><div class="code-top"><span>sizing.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.container {
+}</code></pre></div><div class="html-tip">rem يعتمد على حجم الخط الأساسي في الصفحة، وغالبًا يسهل توحيد المقاسات به.</div>
+<div class="css-practice" data-require='["rem"]' data-task-ar="اجعل عرض صندوق 80% وحشوه 1rem وارتفاعه الأدنى 40vh.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل عرض صندوق 80% وحشوه 1rem وارتفاعه الأدنى 40vh.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="العرض والارتفاع CSS تنسيق تصميم العرض والارتفاع"><div class="html-topic-head"><span class="html-topic-num">13</span><h3>العرض والارتفاع</h3></div><p>تحدد width وheight أبعاد العنصر، ويمكن استخدام min-width وmax-width وmin-height وmax-height لوضع حدود مرنة.</p><div class="lesson-explanation" data-explain-ar="width وheight يحددان أبعاد العنصر. العرض الثابت الكبير قد يخرج عن شاشة الهاتف؛ لذلك استخدم max-width لتحديد أقصى عرض وmin-height لضمان ارتفاع أدنى دون فرض حجم ثابت على كل الأجهزة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>width وheight يحددان أبعاد العنصر. العرض الثابت الكبير قد يخرج عن شاشة الهاتف؛ لذلك استخدم max-width لتحديد أقصى عرض وmin-height لضمان ارتفاع أدنى دون فرض حجم ثابت على كل الأجهزة.</p></div><div class="code-box"><div class="code-top"><span>sizing.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.container {
   width: 90%;
   max-width: 1100px;
   min-height: 300px;
   margin: auto;
-}</code></pre></div><div class="html-tip">max-width مفيد لمنع المحتوى من التمدد أكثر من اللازم.</div></article><article class="html-topic" data-search="نموذج الصندوق Box Model CSS تنسيق تصميم نموذج الصندوق box model"><div class="html-topic-head"><span class="html-topic-num">14</span><h3>نموذج الصندوق Box Model</h3></div><p>كل عنصر يتكون من content ثم padding ثم border ثم margin. فهم هذه الطبقات ضروري للتحكم في المسافات والأبعاد.</p><div class="code-box"><div class="code-top"><span>box-model.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>* {
+}</code></pre></div><div class="html-tip">max-width مفيد لمنع المحتوى من التمدد أكثر من اللازم.</div>
+<div class="css-practice" data-require='["max-width"]' data-task-ar="أنشئ صندوقًا بعرض 90% ولا يتجاوز 1000px.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ صندوقًا بعرض 90% ولا يتجاوز 1000px.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="نموذج الصندوق Box Model CSS تنسيق تصميم نموذج الصندوق box model"><div class="html-topic-head"><span class="html-topic-num">14</span><h3>نموذج الصندوق Box Model</h3></div><p>كل عنصر يتكون من content ثم padding ثم border ثم margin. فهم هذه الطبقات ضروري للتحكم في المسافات والأبعاد.</p><div class="lesson-explanation" data-explain-ar="تخيّل العنصر صندوقًا: content هو المحتوى، وpadding المسافة الداخلية، وborder الإطار، وmargin المسافة الخارجية. عندما تكون البطاقة أكبر مما توقعت، راجع هذه الطبقات الأربع."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>تخيّل العنصر صندوقًا: content هو المحتوى، وpadding المسافة الداخلية، وborder الإطار، وmargin المسافة الخارجية. عندما تكون البطاقة أكبر مما توقعت، راجع هذه الطبقات الأربع.</p></div><div class="code-box"><div class="code-top"><span>box-model.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>* {
   box-sizing: border-box;
 }
 
@@ -1241,7 +1406,18 @@ p {
   padding: 20px;
   border: 2px solid #ddd;
   margin: 16px;
-}</code></pre></div><div class="html-tip">استخدم box-sizing: border-box لتصبح حسابات العرض أسهل.</div></article><article class="html-topic" data-search="الهوامش Margin CSS تنسيق تصميم الهوامش margin"><div class="html-topic-head"><span class="html-topic-num">15</span><h3>الهوامش Margin</h3></div><p>تضيف margin مساحة خارج حدود العنصر، ويمكن تحديدها لكل جهة أو استخدام قيمة auto لتوسيط عنصر ذي عرض محدد.</p><div class="code-box"><div class="code-top"><span>margin.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.container {
+}</code></pre></div><div class="html-tip">استخدم box-sizing: border-box لتصبح حسابات العرض أسهل.</div>
+<div class="css-practice" data-require='["box-sizing", "padding"]' data-task-ar="أنشئ بطاقة مع content وpadding وborder وmargin واستخدم box-sizing.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ بطاقة مع content وpadding وborder وmargin واستخدم box-sizing.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الهوامش Margin CSS تنسيق تصميم الهوامش margin"><div class="html-topic-head"><span class="html-topic-num">15</span><h3>الهوامش Margin</h3></div><p>تضيف margin مساحة خارج حدود العنصر، ويمكن تحديدها لكل جهة أو استخدام قيمة auto لتوسيط عنصر ذي عرض محدد.</p><div class="lesson-explanation" data-explain-ar="margin هي المسافة خارج حدود العنصر. استخدمها للفصل بين بطاقتين، أو margin: 0 auto لتوسيط عنصر له عرض محدد. لا تخلط بينها وبين padding التي تضيف مساحة داخل العنصر."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>margin هي المسافة خارج حدود العنصر. استخدمها للفصل بين بطاقتين، أو margin: 0 auto لتوسيط عنصر له عرض محدد. لا تخلط بينها وبين padding التي تضيف مساحة داخل العنصر.</p></div><div class="code-box"><div class="code-top"><span>margin.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.container {
   width: 80%;
   margin: 0 auto;
 }
@@ -1249,7 +1425,18 @@ p {
 .card {
   margin-top: 20px;
   margin-bottom: 12px;
-}</code></pre></div><div class="html-tip">margin لا تضيف مساحة داخل العنصر؛ هذه وظيفة padding.</div></article><article class="html-topic" data-search="الحشو Padding CSS تنسيق تصميم الحشو padding"><div class="html-topic-head"><span class="html-topic-num">16</span><h3>الحشو Padding</h3></div><p>تضيف padding مساحة بين المحتوى وحدود العنصر. يمكن ضبط الجهات الأربع بقيمة واحدة أو بقيم منفصلة.</p><div class="code-box"><div class="code-top"><span>padding.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.button {
+}</code></pre></div><div class="html-tip">margin لا تضيف مساحة داخل العنصر؛ هذه وظيفة padding.</div>
+<div class="css-practice" data-require='["margin"]' data-task-ar="وسّط حاوية بعرض 80% وأضف مسافة علوية لبطاقة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">وسّط حاوية بعرض 80% وأضف مسافة علوية لبطاقة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الحشو Padding CSS تنسيق تصميم الحشو padding"><div class="html-topic-head"><span class="html-topic-num">16</span><h3>الحشو Padding</h3></div><p>تضيف padding مساحة بين المحتوى وحدود العنصر. يمكن ضبط الجهات الأربع بقيمة واحدة أو بقيم منفصلة.</p><div class="lesson-explanation" data-explain-ar="padding هي المسافة بين المحتوى وحدود العنصر. إذا كان النص ملاصقًا لحافة الزر، زد padding ليصبح الزر مريحًا للقراءة والضغط."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>padding هي المسافة بين المحتوى وحدود العنصر. إذا كان النص ملاصقًا لحافة الزر، زد padding ليصبح الزر مريحًا للقراءة والضغط.</p></div><div class="code-box"><div class="code-top"><span>padding.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.button {
   padding: 12px 24px;
 }
 
@@ -1258,10 +1445,32 @@ p {
   padding-right: 16px;
   padding-bottom: 20px;
   padding-left: 16px;
-}</code></pre></div><div class="html-tip">زيادة padding تجعل المساحة الداخلية أكبر.</div></article><article class="html-topic" data-search="الحدود Border CSS تنسيق تصميم الحدود border"><div class="html-topic-head"><span class="html-topic-num">17</span><h3>الحدود Border</h3></div><p>تتحكم border في سمك الحد ونمطه ولونه، ويمكن تخصيص كل جهة على حدة.</p><div class="code-box"><div class="code-top"><span>border.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.card {
+}</code></pre></div><div class="html-tip">زيادة padding تجعل المساحة الداخلية أكبر.</div>
+<div class="css-practice" data-require='["padding"]' data-task-ar="أنشئ زرًا بحشو 12px 24px وبطاقة لها padding من الجهات الأربع.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ زرًا بحشو 12px 24px وبطاقة لها padding من الجهات الأربع.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الحدود Border CSS تنسيق تصميم الحدود border"><div class="html-topic-head"><span class="html-topic-num">17</span><h3>الحدود Border</h3></div><p>تتحكم border في سمك الحد ونمطه ولونه، ويمكن تخصيص كل جهة على حدة.</p><div class="lesson-explanation" data-explain-ar="border يرسم إطارًا حول العنصر ويمكنك تحديد السمك والنمط واللون. استخدمه لفصل بطاقة عن الخلفية أو لإظهار حقل إدخال، وتجنب الإطارات القوية حول كل شيء."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>border يرسم إطارًا حول العنصر ويمكنك تحديد السمك والنمط واللون. استخدمه لفصل بطاقة عن الخلفية أو لإظهار حقل إدخال، وتجنب الإطارات القوية حول كل شيء.</p></div><div class="code-box"><div class="code-top"><span>border.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.card {
   border: 1px solid #dbe3f0;
   border-top: 4px solid #087cff;
-}</code></pre></div><div class="html-tip">من الأنماط الشائعة solid وdashed وdotted وnone.</div></article><article class="html-topic" data-search="الزوايا الدائرية Border Radius CSS تنسيق تصميم الزوايا الدائرية border radius"><div class="html-topic-head"><span class="html-topic-num">18</span><h3>الزوايا الدائرية Border Radius</h3></div><p>تستخدم border-radius لتدوير زوايا العناصر. يمكن تطبيقها على جميع الزوايا أو تخصيص كل زاوية.</p><div class="code-box"><div class="code-top"><span>radius.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button {
+}</code></pre></div><div class="html-tip">من الأنماط الشائعة solid وdashed وdotted وnone.</div>
+<div class="css-practice" data-require='["border"]' data-task-ar="ضع حدًا متصلًا أزرق حول بطاقة وحدًا علويًا أكثر سماكة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">ضع حدًا متصلًا أزرق حول بطاقة وحدًا علويًا أكثر سماكة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الزوايا الدائرية Border Radius CSS تنسيق تصميم الزوايا الدائرية border radius"><div class="html-topic-head"><span class="html-topic-num">18</span><h3>الزوايا الدائرية Border Radius</h3></div><p>تستخدم border-radius لتدوير زوايا العناصر. يمكن تطبيقها على جميع الزوايا أو تخصيص كل زاوية.</p><div class="lesson-explanation" data-explain-ar="border-radius تدوّر زوايا البطاقات والأزرار والصور. قيمة صغيرة تعطي تدويرًا بسيطًا، وقيمة أكبر تجعل الشكل أكثر استدارة. ومع مربع متساوي العرض والارتفاع و50% تحصل على دائرة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>border-radius تدوّر زوايا البطاقات والأزرار والصور. قيمة صغيرة تعطي تدويرًا بسيطًا، وقيمة أكبر تجعل الشكل أكثر استدارة. ومع مربع متساوي العرض والارتفاع و50% تحصل على دائرة.</p></div><div class="code-box"><div class="code-top"><span>radius.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button {
   border-radius: 12px;
 }
 
@@ -1269,15 +1478,48 @@ p {
   width: 80px;
   height: 80px;
   border-radius: 50%;
-}</code></pre></div><div class="html-tip">القيمة 50% تجعل العنصر مربعًا دائريًا إذا تساوى العرض والارتفاع.</div></article><article class="html-topic" data-search="الظلال Box Shadow CSS تنسيق تصميم الظلال box shadow"><div class="html-topic-head"><span class="html-topic-num">19</span><h3>الظلال Box Shadow</h3></div><p>تضيف box-shadow ظلًا حول العنصر، وتحدد الإزاحة الأفقية والرأسية والتمويه والانتشار واللون.</p><div class="code-box"><div class="code-top"><span>shadow.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.card {
+}</code></pre></div><div class="html-tip">القيمة 50% تجعل العنصر مربعًا دائريًا إذا تساوى العرض والارتفاع.</div>
+<div class="css-practice" data-require='["border-radius"]' data-task-ar="اجعل زوايا بطاقة 12px واجعل صورة حساب دائرية.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل زوايا بطاقة 12px واجعل صورة حساب دائرية.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الظلال Box Shadow CSS تنسيق تصميم الظلال box shadow"><div class="html-topic-head"><span class="html-topic-num">19</span><h3>الظلال Box Shadow</h3></div><p>تضيف box-shadow ظلًا حول العنصر، وتحدد الإزاحة الأفقية والرأسية والتمويه والانتشار واللون.</p><div class="lesson-explanation" data-explain-ar="box-shadow يضيف ظلًا يجعل البطاقة تبدو مرتفعة قليلًا عن الخلفية. استخدم ظلًا خفيفًا لبطاقة منتج؛ الظل القوي قد يجعل التصميم مزدحمًا."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>box-shadow يضيف ظلًا يجعل البطاقة تبدو مرتفعة قليلًا عن الخلفية. استخدم ظلًا خفيفًا لبطاقة منتج؛ الظل القوي قد يجعل التصميم مزدحمًا.</p></div><div class="code-box"><div class="code-top"><span>shadow.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.card {
   box-shadow: 0 8px 24px rgba(0, 40, 100, 0.12);
-}</code></pre></div><div class="html-tip">اجعل الظل خفيفًا حتى لا يشتت الانتباه عن المحتوى.</div></article><article class="html-topic" data-search="الشفافية Opacity CSS تنسيق تصميم الشفافية opacity"><div class="html-topic-head"><span class="html-topic-num">20</span><h3>الشفافية Opacity</h3></div><p>تحدد opacity شفافية العنصر كاملًا، من 0 غير مرئي إلى 1 معتم بالكامل.</p><div class="code-box"><div class="code-top"><span>opacity.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .muted {
+}</code></pre></div><div class="html-tip">اجعل الظل خفيفًا حتى لا يشتت الانتباه عن المحتوى.</div>
+<div class="css-practice" data-require='["box-shadow"]' data-task-ar="أضف ظلًا خفيفًا إلى بطاقة باستخدام box-shadow.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أضف ظلًا خفيفًا إلى بطاقة باستخدام box-shadow.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الشفافية Opacity CSS تنسيق تصميم الشفافية opacity"><div class="html-topic-head"><span class="html-topic-num">20</span><h3>الشفافية Opacity</h3></div><p>تحدد opacity شفافية العنصر كاملًا، من 0 غير مرئي إلى 1 معتم بالكامل.</p><div class="lesson-explanation" data-explain-ar="opacity تحدد شفافية العنصر كله من 0 إلى 1. إذا قللتها على بطاقة فسيصبح النص والصورة شفافين أيضًا. إذا أردت خلفية شفافة فقط فاستخدم لونًا بصيغة rgba."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>opacity تحدد شفافية العنصر كله من 0 إلى 1. إذا قللتها على بطاقة فسيصبح النص والصورة شفافين أيضًا. إذا أردت خلفية شفافة فقط فاستخدم لونًا بصيغة rgba.</p></div><div class="code-box"><div class="code-top"><span>opacity.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .muted {
   opacity: 0.6;
 }
 
 .overlay {
   background: rgba(0, 0, 0, 0.45);
-}</code></pre></div><div class="html-tip">إذا أردت شفافية الخلفية فقط دون النص، استخدم لونًا بصيغة rgba.</div></article><article class="html-topic" data-search="العرض inline وblock CSS تنسيق تصميم العرض inline وblock"><div class="html-topic-head"><span class="html-topic-num">21</span><h3>العرض inline وblock</h3></div><p>العنصر block يبدأ عادة بسطر جديد ويأخذ العرض المتاح، بينما inline يبقى ضمن السطر. inline-block يجمع بعض خصائص الاثنين.</p><div class="code-box"><div class="code-top"><span>display.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.block {
+}</code></pre></div><div class="html-tip">إذا أردت شفافية الخلفية فقط دون النص، استخدم لونًا بصيغة rgba.</div>
+<div class="css-practice" data-require='["opacity"]' data-task-ar="اجعل عنصرًا شفافًا بنسبة 0.6، ثم جرّب rgba للخلفية.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل عنصرًا شفافًا بنسبة 0.6، ثم جرّب rgba للخلفية.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="العرض inline وblock CSS تنسيق تصميم العرض inline وblock"><div class="html-topic-head"><span class="html-topic-num">21</span><h3>العرض inline وblock</h3></div><p>العنصر block يبدأ عادة بسطر جديد ويأخذ العرض المتاح، بينما inline يبقى ضمن السطر. inline-block يجمع بعض خصائص الاثنين.</p><div class="lesson-explanation" data-explain-ar="block يبدأ عادة بسطر جديد ويأخذ العرض المتاح، مثل div. inline يبقى داخل السطر مثل span. inline-block يبقى بجانب العناصر مع السماح بضبط أبعاده، وهو مفيد للشارات والأزرار."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>block يبدأ عادة بسطر جديد ويأخذ العرض المتاح، مثل div. inline يبقى داخل السطر مثل span. inline-block يبقى بجانب العناصر مع السماح بضبط أبعاده، وهو مفيد للشارات والأزرار.</p></div><div class="code-box"><div class="code-top"><span>display.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.block {
   display: block;
 }
 
@@ -1287,13 +1529,35 @@ p {
 
 .inline-box {
   display: inline-block;
-}</code></pre></div><div class="html-tip">يمكن تغيير سلوك العرض باستخدام display.</div></article><article class="html-topic" data-search="إخفاء العناصر CSS تنسيق تصميم إخفاء العناصر"><div class="html-topic-head"><span class="html-topic-num">22</span><h3>إخفاء العناصر</h3></div><p>يمكن إخفاء عنصر باستخدام display: none أو visibility: hidden. الأول يزيل مكانه من التخطيط، والثاني يخفيه مع بقاء المساحة.</p><div class="code-box"><div class="code-top"><span>visibility.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.hidden-completely {
+}</code></pre></div><div class="html-tip">يمكن تغيير سلوك العرض باستخدام display.</div>
+<div class="css-practice" data-require='["display"]' data-task-ar="اجعل عنصرًا block وآخر inline وثالثًا inline-block.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل عنصرًا block وآخر inline وثالثًا inline-block.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="إخفاء العناصر CSS تنسيق تصميم إخفاء العناصر"><div class="html-topic-head"><span class="html-topic-num">22</span><h3>إخفاء العناصر</h3></div><p>يمكن إخفاء عنصر باستخدام display: none أو visibility: hidden. الأول يزيل مكانه من التخطيط، والثاني يخفيه مع بقاء المساحة.</p><div class="lesson-explanation" data-explain-ar="display: none يخفي العنصر ويزيل المساحة التي كان يشغلها. visibility: hidden يخفيه مع بقاء المساحة. اختر الطريقة حسب ما إذا كنت تريد أن تتحرك العناصر الأخرى لتملأ الفراغ."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>display: none يخفي العنصر ويزيل المساحة التي كان يشغلها. visibility: hidden يخفيه مع بقاء المساحة. اختر الطريقة حسب ما إذا كنت تريد أن تتحرك العناصر الأخرى لتملأ الفراغ.</p></div><div class="code-box"><div class="code-top"><span>visibility.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.hidden-completely {
   display: none;
 }
 
 .hidden-but-space-remains {
   visibility: hidden;
-}</code></pre></div><div class="html-tip">اختر الطريقة حسب ما إذا كنت تريد الاحتفاظ بمكان العنصر أم لا.</div></article><article class="html-topic" data-search="التموضع Position CSS تنسيق تصميم التموضع position"><div class="html-topic-head"><span class="html-topic-num">23</span><h3>التموضع Position</h3></div><p>تحدد position طريقة تموضع العنصر: static أو relative أو absolute أو fixed أو sticky. ويمكن تحريكه باستخدام top وright وbottom وleft.</p><div class="code-box"><div class="code-top"><span>position.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .parent {
+}</code></pre></div><div class="html-tip">اختر الطريقة حسب ما إذا كنت تريد الاحتفاظ بمكان العنصر أم لا.</div>
+<div class="css-practice" data-require='["visibility"]' data-task-ar="اكتب قاعدة display:none وأخرى visibility:hidden.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب قاعدة display:none وأخرى visibility:hidden.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="التموضع Position CSS تنسيق تصميم التموضع position"><div class="html-topic-head"><span class="html-topic-num">23</span><h3>التموضع Position</h3></div><p>تحدد position طريقة تموضع العنصر: static أو relative أو absolute أو fixed أو sticky. ويمكن تحريكه باستخدام top وright وbottom وleft.</p><div class="lesson-explanation" data-explain-ar="position تحدد طريقة وضع العنصر. relative يحافظ على مكانه الأصلي، absolute يضعه نسبةً إلى أقرب أب مموضع، fixed يثبته على الشاشة، وsticky يجعله يلتصق عند التمرير. مثال: شريط أعلى الصفحة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>position تحدد طريقة وضع العنصر. relative يحافظ على مكانه الأصلي، absolute يضعه نسبةً إلى أقرب أب مموضع، fixed يثبته على الشاشة، وsticky يجعله يلتصق عند التمرير. مثال: شريط أعلى الصفحة.</p></div><div class="code-box"><div class="code-top"><span>position.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .parent {
   position: relative;
 }
 
@@ -1306,7 +1570,18 @@ p {
 .navbar {
   position: sticky;
   top: 0;
-}</code></pre></div><div class="html-tip">absolute يتموضع نسبةً إلى أقرب سلف له position غير static.</div></article><article class="html-topic" data-search="ترتيب الطبقات z-index CSS تنسيق تصميم ترتيب الطبقات z-index"><div class="html-topic-head"><span class="html-topic-num">24</span><h3>ترتيب الطبقات z-index</h3></div><p>تتحكم z-index في ترتيب العناصر المتداخلة؛ القيمة الأعلى تظهر عادة فوق القيمة الأقل ضمن سياق التكديس نفسه.</p><div class="code-box"><div class="code-top"><span>z-index.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .menu {
+}</code></pre></div><div class="html-tip">absolute يتموضع نسبةً إلى أقرب سلف له position غير static.</div>
+<div class="css-practice" data-require='["position"]' data-task-ar="أنشئ أبًا relative وشارة داخله absolute في إحدى الزوايا.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ أبًا relative وشارة داخله absolute في إحدى الزوايا.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="ترتيب الطبقات z-index CSS تنسيق تصميم ترتيب الطبقات z-index"><div class="html-topic-head"><span class="html-topic-num">24</span><h3>ترتيب الطبقات z-index</h3></div><p>تتحكم z-index في ترتيب العناصر المتداخلة؛ القيمة الأعلى تظهر عادة فوق القيمة الأقل ضمن سياق التكديس نفسه.</p><div class="lesson-explanation" data-explain-ar="z-index يحدد أي عنصر يظهر فوق الآخر عند التداخل، مثل قائمة منسدلة فوق المحتوى. رفع الرقم وحده لا يحل كل الحالات؛ يجب فهم position وسياق التكديس."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>z-index يحدد أي عنصر يظهر فوق الآخر عند التداخل، مثل قائمة منسدلة فوق المحتوى. رفع الرقم وحده لا يحل كل الحالات؛ يجب فهم position وسياق التكديس.</p></div><div class="code-box"><div class="code-top"><span>z-index.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .menu {
   position: relative;
   z-index: 10;
 }
@@ -1315,16 +1590,49 @@ p {
   position: fixed;
   inset: 0;
   z-index: 5;
-}</code></pre></div><div class="html-tip">z-index لا يعمل كما تتوقع دون فهم position وسياقات التكديس.</div></article><article class="html-topic" data-search="Flexbox: البداية CSS تنسيق تصميم flexbox: البداية"><div class="html-topic-head"><span class="html-topic-num">25</span><h3>Flexbox: البداية</h3></div><p>Flexbox نظام تخطيط أحادي البعد لترتيب العناصر في صف أو عمود. فعّل display: flex على العنصر الأب.</p><div class="code-box"><div class="code-top"><span>flex.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
+}</code></pre></div><div class="html-tip">z-index لا يعمل كما تتوقع دون فهم position وسياقات التكديس.</div>
+<div class="css-practice" data-require='["z-index"]' data-task-ar="أنشئ طبقتين متداخلتين واجعل القائمة فوق الخلفية باستخدام z-index.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ طبقتين متداخلتين واجعل القائمة فوق الخلفية باستخدام z-index.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Flexbox: البداية CSS تنسيق تصميم flexbox: البداية"><div class="html-topic-head"><span class="html-topic-num">25</span><h3>Flexbox: البداية</h3></div><p>Flexbox نظام تخطيط أحادي البعد لترتيب العناصر في صف أو عمود. فعّل display: flex على العنصر الأب.</p><div class="lesson-explanation" data-explain-ar="Flexbox يرتب العناصر في صف أو عمود. تخيل شريط موقع فيه شعار وروابط وزر؛ اجعل الحاوية display:flex لتضع العناصر بجانب بعضها وتتحكم في المسافات."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>Flexbox يرتب العناصر في صف أو عمود. تخيل شريط موقع فيه شعار وروابط وزر؛ اجعل الحاوية display:flex لتضع العناصر بجانب بعضها وتتحكم في المسافات.</p></div><div class="code-box"><div class="code-top"><span>flex.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
   display: flex;
   flex-direction: row;
   gap: 16px;
-}</code></pre></div><div class="html-tip">العنصر الذي يحمل display:flex يسمى flex container.</div></article><article class="html-topic" data-search="Flexbox: المحاذاة والتوزيع CSS تنسيق تصميم flexbox: المحاذاة والتوزيع"><div class="html-topic-head"><span class="html-topic-num">26</span><h3>Flexbox: المحاذاة والتوزيع</h3></div><p>تستخدم justify-content لتوزيع العناصر على المحور الرئيسي، وalign-items لمحاذاتها على المحور العرضي.</p><div class="code-box"><div class="code-top"><span>flex-align.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
+}</code></pre></div><div class="html-tip">العنصر الذي يحمل display:flex يسمى flex container.</div>
+<div class="css-practice" data-require='["display", "flex"]' data-task-ar="رتّب ثلاثة أزرار في صف باستخدام display:flex وgap.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">رتّب ثلاثة أزرار في صف باستخدام display:flex وgap.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Flexbox: المحاذاة والتوزيع CSS تنسيق تصميم flexbox: المحاذاة والتوزيع"><div class="html-topic-head"><span class="html-topic-num">26</span><h3>Flexbox: المحاذاة والتوزيع</h3></div><p>تستخدم justify-content لتوزيع العناصر على المحور الرئيسي، وalign-items لمحاذاتها على المحور العرضي.</p><div class="lesson-explanation" data-explain-ar="justify-content توزع العناصر على المحور الرئيسي، وalign-items تحاذيها على المحور الآخر. يمكنك مثلًا وضع الشعار في جهة والروابط في الجهة الأخرى مع محاذاتها عموديًا."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>justify-content توزع العناصر على المحور الرئيسي، وalign-items تحاذيها على المحور الآخر. يمكنك مثلًا وضع الشعار في جهة والروابط في الجهة الأخرى مع محاذاتها عموديًا.</p></div><div class="code-box"><div class="code-top"><span>flex-align.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   min-height: 200px;
-}</code></pre></div><div class="html-tip">غيّر flex-direction لتعرف كيف يتغير المحور الرئيسي.</div></article><article class="html-topic" data-search="Flexbox: الالتفاف والنمو CSS تنسيق تصميم flexbox: الالتفاف والنمو"><div class="html-topic-head"><span class="html-topic-num">27</span><h3>Flexbox: الالتفاف والنمو</h3></div><p>تسمح flex-wrap بانتقال العناصر إلى سطر جديد، وتتحكم flex-grow وflex-shrink وflex-basis في أحجام العناصر المرنة.</p><div class="code-box"><div class="code-top"><span>flex-wrap.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
+}</code></pre></div><div class="html-tip">غيّر flex-direction لتعرف كيف يتغير المحور الرئيسي.</div>
+<div class="css-practice" data-require='["justify-content", "align-items"]' data-task-ar="وسّط عناصر Flexbox باستخدام justify-content وalign-items.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">وسّط عناصر Flexbox باستخدام justify-content وalign-items.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Flexbox: الالتفاف والنمو CSS تنسيق تصميم flexbox: الالتفاف والنمو"><div class="html-topic-head"><span class="html-topic-num">27</span><h3>Flexbox: الالتفاف والنمو</h3></div><p>تسمح flex-wrap بانتقال العناصر إلى سطر جديد، وتتحكم flex-grow وflex-shrink وflex-basis في أحجام العناصر المرنة.</p><div class="lesson-explanation" data-explain-ar="flex-wrap يسمح للعناصر بالانتقال إلى سطر جديد عندما لا تكفي المساحة. flex-grow يسمح بالتمدد، وflex-shrink بالانكماش، وflex-basis يحدد الحجم الأساسي. هذا مفيد لبطاقات المنتجات."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>flex-wrap يسمح للعناصر بالانتقال إلى سطر جديد عندما لا تكفي المساحة. flex-grow يسمح بالتمدد، وflex-shrink بالانكماش، وflex-basis يحدد الحجم الأساسي. هذا مفيد لبطاقات المنتجات.</p></div><div class="code-box"><div class="code-top"><span>flex-wrap.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1332,16 +1640,49 @@ p {
 
 .item {
   flex: 1 1 220px;
-}</code></pre></div><div class="html-tip">gap يضيف مسافة منتظمة بين العناصر دون الحاجة إلى margins.</div></article><article class="html-topic" data-search="CSS Grid: البداية CSS تنسيق تصميم css grid: البداية"><div class="html-topic-head"><span class="html-topic-num">28</span><h3>CSS Grid: البداية</h3></div><p>CSS Grid نظام تخطيط ثنائي الأبعاد يتيح التحكم في الصفوف والأعمدة معًا. فعّل display: grid على الحاوية.</p><div class="code-box"><div class="code-top"><span>grid.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .grid {
+}</code></pre></div><div class="html-tip">gap يضيف مسافة منتظمة بين العناصر دون الحاجة إلى margins.</div>
+<div class="css-practice" data-require='["flex-wrap"]' data-task-ar="اسمح لبطاقات المنتجات بالالتفاف واجعلها تتمدد عند توفر مساحة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اسمح لبطاقات المنتجات بالالتفاف واجعلها تتمدد عند توفر مساحة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="CSS Grid: البداية CSS تنسيق تصميم css grid: البداية"><div class="html-topic-head"><span class="html-topic-num">28</span><h3>CSS Grid: البداية</h3></div><p>CSS Grid نظام تخطيط ثنائي الأبعاد يتيح التحكم في الصفوف والأعمدة معًا. فعّل display: grid على الحاوية.</p><div class="lesson-explanation" data-explain-ar="Grid ينظم العناصر في صفوف وأعمدة معًا، مثل معرض صور أو شبكة منتجات. فعّل display:grid على الحاوية ثم حدد الأعمدة والصفوف والمسافات."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>Grid ينظم العناصر في صفوف وأعمدة معًا، مثل معرض صور أو شبكة منتجات. فعّل display:grid على الحاوية ثم حدد الأعمدة والصفوف والمسافات.</p></div><div class="code-box"><div class="code-top"><span>grid.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 20px;
-}</code></pre></div><div class="html-tip">Grid مناسب لتخطيطات البطاقات والأقسام متعددة الأعمدة.</div></article><article class="html-topic" data-search="Grid: أعمدة مرنة CSS تنسيق تصميم grid: أعمدة مرنة"><div class="html-topic-head"><span class="html-topic-num">29</span><h3>Grid: أعمدة مرنة</h3></div><p>يمكن استخدام repeat وminmax لإنشاء أعمدة تتكيف مع المساحة المتاحة بدل تثبيت عدد الأعمدة يدويًا.</p><div class="code-box"><div class="code-top"><span>grid-responsive.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .cards {
+}</code></pre></div><div class="html-tip">Grid مناسب لتخطيطات البطاقات والأقسام متعددة الأعمدة.</div>
+<div class="css-practice" data-require='["display", "grid"]' data-task-ar="أنشئ شبكة من ثلاثة أعمدة باستخدام CSS Grid.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ شبكة من ثلاثة أعمدة باستخدام CSS Grid.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Grid: أعمدة مرنة CSS تنسيق تصميم grid: أعمدة مرنة"><div class="html-topic-head"><span class="html-topic-num">29</span><h3>Grid: أعمدة مرنة</h3></div><p>يمكن استخدام repeat وminmax لإنشاء أعمدة تتكيف مع المساحة المتاحة بدل تثبيت عدد الأعمدة يدويًا.</p><div class="lesson-explanation" data-explain-ar="repeat وminmax ينشئان أعمدة تتكيف مع المساحة بدل تثبيت أحجامها. بهذه الطريقة قد تظهر عدة بطاقات على شاشة واسعة وتقل على شاشة ضيقة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>repeat وminmax ينشئان أعمدة تتكيف مع المساحة بدل تثبيت أحجامها. بهذه الطريقة قد تظهر عدة بطاقات على شاشة واسعة وتقل على شاشة ضيقة.</p></div><div class="code-box"><div class="code-top"><span>grid-responsive.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .cards {
   display: grid;
   grid-template-columns:
     repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
-}</code></pre></div><div class="html-tip">auto-fit مع minmax مفيد لشبكات البطاقات المتجاوبة.</div></article><article class="html-topic" data-search="التصميم المتجاوب Responsive Design CSS تنسيق تصميم التصميم المتجاوب responsive design"><div class="html-topic-head"><span class="html-topic-num">30</span><h3>التصميم المتجاوب Responsive Design</h3></div><p>يجعل التصميم المتجاوب الصفحة مناسبة للهواتف والأجهزة اللوحية والشاشات الكبيرة باستخدام وحدات مرنة وصور مناسبة وMedia Queries.</p><div class="code-box"><div class="code-top"><span>responsive.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>img {
+}</code></pre></div><div class="html-tip">auto-fit مع minmax مفيد لشبكات البطاقات المتجاوبة.</div>
+<div class="css-practice" data-require='["minmax"]' data-task-ar="أنشئ أعمدة مرنة باستخدام repeat وminmax.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ أعمدة مرنة باستخدام repeat وminmax.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="التصميم المتجاوب Responsive Design CSS تنسيق تصميم التصميم المتجاوب responsive design"><div class="html-topic-head"><span class="html-topic-num">30</span><h3>التصميم المتجاوب Responsive Design</h3></div><p>يجعل التصميم المتجاوب الصفحة مناسبة للهواتف والأجهزة اللوحية والشاشات الكبيرة باستخدام وحدات مرنة وصور مناسبة وMedia Queries.</p><div class="lesson-explanation" data-explain-ar="التصميم المتجاوب يجعل الموقع مناسبًا للهاتف واللوحي والحاسوب. لا تصغّر كل شيء فقط؛ أعد ترتيب العناصر، واجعل الصور مرنة، وتأكد أن الأزرار والنصوص لا تتجاوز الشاشة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>التصميم المتجاوب يجعل الموقع مناسبًا للهاتف واللوحي والحاسوب. لا تصغّر كل شيء فقط؛ أعد ترتيب العناصر، واجعل الصور مرنة، وتأكد أن الأزرار والنصوص لا تتجاوز الشاشة.</p></div><div class="code-box"><div class="code-top"><span>responsive.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>img {
   max-width: 100%;
   height: auto;
 }
@@ -1349,7 +1690,18 @@ p {
 .container {
   width: min(92%, 1100px);
   margin-inline: auto;
-}</code></pre></div><div class="html-tip">ابدأ بتصميم بسيط للشاشات الصغيرة ثم وسّعه للشاشات الأكبر عند الحاجة.</div></article><article class="html-topic" data-search="Media Queries CSS تنسيق تصميم media queries"><div class="html-topic-head"><span class="html-topic-num">31</span><h3>Media Queries</h3></div><p>تسمح @media بتطبيق قواعد CSS عند تحقق شرط مثل عرض الشاشة. تُستخدم كثيرًا لتغيير الأعمدة وحجم الخط والقوائم.</p><div class="code-box"><div class="code-top"><span>media.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* على الشاشات الصغيرة */
+}</code></pre></div><div class="html-tip">ابدأ بتصميم بسيط للشاشات الصغيرة ثم وسّعه للشاشات الأكبر عند الحاجة.</div>
+<div class="css-practice" data-require='["@media"]' data-task-ar="اجعل الحاوية مرنة وتأكد أن البطاقات لا تتجاوز شاشة الهاتف.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل الحاوية مرنة وتأكد أن البطاقات لا تتجاوز شاشة الهاتف.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Media Queries CSS تنسيق تصميم media queries"><div class="html-topic-head"><span class="html-topic-num">31</span><h3>Media Queries</h3></div><p>تسمح @media بتطبيق قواعد CSS عند تحقق شرط مثل عرض الشاشة. تُستخدم كثيرًا لتغيير الأعمدة وحجم الخط والقوائم.</p><div class="lesson-explanation" data-explain-ar="Media Queries تغيّر التنسيق عند تحقق شرط مثل عرض الشاشة. يمكنك تحويل شبكة المنتجات إلى عمود واحد على الهاتف أو تغيير حجم العنوان عندما تصغر الشاشة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>Media Queries تغيّر التنسيق عند تحقق شرط مثل عرض الشاشة. يمكنك تحويل شبكة المنتجات إلى عمود واحد على الهاتف أو تغيير حجم العنوان عندما تصغر الشاشة.</p></div><div class="code-box"><div class="code-top"><span>media.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* على الشاشات الصغيرة */
 @media (max-width: 700px) {
   .cards {
     grid-template-columns: 1fr;
@@ -1358,7 +1710,18 @@ p {
   h1 {
     font-size: 28px;
   }
-}</code></pre></div><div class="html-tip">نقطة التوقف ليست رقمًا سحريًا؛ اخترها عندما يحتاج التصميم إلى التغيير.</div></article><article class="html-topic" data-search="الحالات Hover وFocus وActive CSS تنسيق تصميم الحالات hover وfocus وactive"><div class="html-topic-head"><span class="html-topic-num">32</span><h3>الحالات Hover وFocus وActive</h3></div><p>تسمح pseudo-classes بتنسيق العنصر حسب حالته، مثل hover عند مرور المؤشر وfocus عند التركيز وactive أثناء الضغط.</p><div class="code-box"><div class="code-top"><span>states.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button:hover {
+}</code></pre></div><div class="html-tip">نقطة التوقف ليست رقمًا سحريًا؛ اخترها عندما يحتاج التصميم إلى التغيير.</div>
+<div class="css-practice" data-require='["@media"]' data-task-ar="اكتب media query تجعل البطاقات عمودًا واحدًا على الشاشة الصغيرة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب media query تجعل البطاقات عمودًا واحدًا على الشاشة الصغيرة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الحالات Hover وFocus وActive CSS تنسيق تصميم الحالات hover وfocus وactive"><div class="html-topic-head"><span class="html-topic-num">32</span><h3>الحالات Hover وFocus وActive</h3></div><p>تسمح pseudo-classes بتنسيق العنصر حسب حالته، مثل hover عند مرور المؤشر وfocus عند التركيز وactive أثناء الضغط.</p><div class="lesson-explanation" data-explain-ar=":hover تعمل عند مرور المؤشر، و:focus عند وصول التركيز إلى العنصر، و:active أثناء الضغط. استعملها لتوضيح أن الزر تفاعلي، ولا تعتمد على hover وحدها لأن الهاتف لا يملك مؤشر فأرة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>:hover تعمل عند مرور المؤشر، و:focus عند وصول التركيز إلى العنصر، و:active أثناء الضغط. استعملها لتوضيح أن الزر تفاعلي، ولا تعتمد على hover وحدها لأن الهاتف لا يملك مؤشر فأرة.</p></div><div class="code-box"><div class="code-top"><span>states.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button:hover {
   background: #005bd1;
 }
 
@@ -1368,14 +1731,36 @@ input:focus {
 
 button:active {
   transform: scale(0.98);
-}</code></pre></div><div class="html-tip">لا تعتمد على hover وحده؛ يجب أن تكون الواجهة قابلة للاستخدام بلوحة المفاتيح أيضًا.</div></article><article class="html-topic" data-search="العناصر الزائفة Before وAfter CSS تنسيق تصميم العناصر الزائفة before وafter"><div class="html-topic-head"><span class="html-topic-num">33</span><h3>العناصر الزائفة Before وAfter</h3></div><p>تضيف ::before و::after محتوى زخرفيًا قبل محتوى العنصر أو بعده. غالبًا تحتاج إلى خاصية content.</p><div class="code-box"><div class="code-top"><span>pseudo-elements.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.title::after {
+}</code></pre></div><div class="html-tip">لا تعتمد على hover وحده؛ يجب أن تكون الواجهة قابلة للاستخدام بلوحة المفاتيح أيضًا.</div>
+<div class="css-practice" data-require='["hover"]' data-task-ar="غيّر لون زر عند hover وأظهر إطارًا واضحًا عند focus.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">غيّر لون زر عند hover وأظهر إطارًا واضحًا عند focus.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="العناصر الزائفة Before وAfter CSS تنسيق تصميم العناصر الزائفة before وafter"><div class="html-topic-head"><span class="html-topic-num">33</span><h3>العناصر الزائفة Before وAfter</h3></div><p>تضيف ::before و::after محتوى زخرفيًا قبل محتوى العنصر أو بعده. غالبًا تحتاج إلى خاصية content.</p><div class="lesson-explanation" data-explain-ar="::before و::after تضيفان عناصر زخرفية قبل المحتوى أو بعده دون إضافة عنصر HTML جديد. تحتاجان غالبًا إلى content، ويمكن استخدامهما لخط أو رمز بجانب العنوان."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>::before و::after تضيفان عناصر زخرفية قبل المحتوى أو بعده دون إضافة عنصر HTML جديد. تحتاجان غالبًا إلى content، ويمكن استخدامهما لخط أو رمز بجانب العنوان.</p></div><div class="code-box"><div class="code-top"><span>pseudo-elements.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>.title::after {
   content: "";
   display: block;
   width: 60px;
   height: 4px;
   margin-top: 8px;
   background: #087cff;
-}</code></pre></div><div class="html-tip">استخدمها للزخرفة والمؤشرات، وليس للمعلومات الأساسية التي يجب أن يقرأها الجميع.</div></article><article class="html-topic" data-search="الانتقالات Transitions CSS تنسيق تصميم الانتقالات transitions"><div class="html-topic-head"><span class="html-topic-num">34</span><h3>الانتقالات Transitions</h3></div><p>تجعل transition تغيرات الخصائص أكثر سلاسة، مثل تغير اللون أو الحجم عند hover.</p><div class="code-box"><div class="code-top"><span>transition.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button {
+}</code></pre></div><div class="html-tip">استخدمها للزخرفة والمؤشرات، وليس للمعلومات الأساسية التي يجب أن يقرأها الجميع.</div>
+<div class="css-practice" data-require='["::before", "content"]' data-task-ar="أضف خطًا زخرفيًا قبل عنوان باستخدام ::before وcontent.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أضف خطًا زخرفيًا قبل عنوان باستخدام ::before وcontent.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الانتقالات Transitions CSS تنسيق تصميم الانتقالات transitions"><div class="html-topic-head"><span class="html-topic-num">34</span><h3>الانتقالات Transitions</h3></div><p>تجعل transition تغيرات الخصائص أكثر سلاسة، مثل تغير اللون أو الحجم عند hover.</p><div class="lesson-explanation" data-explain-ar="transition تجعل تغيّر اللون أو الحجم تدريجيًا بدل أن يحدث فجأة. حدد الخاصية والمدة المناسبة؛ الانتقال القصير والهادئ يجعل التفاعل لطيفًا ولا يبطئ المستخدم."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>transition تجعل تغيّر اللون أو الحجم تدريجيًا بدل أن يحدث فجأة. حدد الخاصية والمدة المناسبة؛ الانتقال القصير والهادئ يجعل التفاعل لطيفًا ولا يبطئ المستخدم.</p></div><div class="code-box"><div class="code-top"><span>transition.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>button {
   background: #087cff;
   transition: background 0.25s ease,
               transform 0.25s ease;
@@ -1384,13 +1769,35 @@ button:active {
 button:hover {
   background: #005bd1;
   transform: translateY(-2px);
-}</code></pre></div><div class="html-tip">حدد الخصائص التي تريد انتقالها بدل استخدام all دون حاجة.</div></article><article class="html-topic" data-search="التحويلات Transforms CSS تنسيق تصميم التحويلات transforms"><div class="html-topic-head"><span class="html-topic-num">35</span><h3>التحويلات Transforms</h3></div><p>تسمح transform بتحريك العنصر أو تدويره أو تكبيره أو إمالته دون تغيير تدفق الصفحة.</p><div class="code-box"><div class="code-top"><span>transform.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .card:hover {
+}</code></pre></div><div class="html-tip">حدد الخصائص التي تريد انتقالها بدل استخدام all دون حاجة.</div>
+<div class="css-practice" data-require='["transition"]' data-task-ar="اجعل لون الزر ينتقل بسلاسة خلال 0.3 ثانية.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل لون الزر ينتقل بسلاسة خلال 0.3 ثانية.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="التحويلات Transforms CSS تنسيق تصميم التحويلات transforms"><div class="html-topic-head"><span class="html-topic-num">35</span><h3>التحويلات Transforms</h3></div><p>تسمح transform بتحريك العنصر أو تدويره أو تكبيره أو إمالته دون تغيير تدفق الصفحة.</p><div class="lesson-explanation" data-explain-ar="transform تحرك العنصر أو تدوّره أو تكبّره أو تميله. مثلًا تكبير بطاقة قليلًا عند المرور عليها. التغيير بصري ولا يعيد ترتيب العناصر في تدفق الصفحة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>transform تحرك العنصر أو تدوّره أو تكبّره أو تميله. مثلًا تكبير بطاقة قليلًا عند المرور عليها. التغيير بصري ولا يعيد ترتيب العناصر في تدفق الصفحة.</p></div><div class="code-box"><div class="code-top"><span>transform.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .card:hover {
   transform: translateY(-6px) scale(1.02);
 }
 
 .icon {
   transform: rotate(15deg);
-}</code></pre></div><div class="html-tip">يمكن جمع أكثر من تحويل في الخاصية نفسها.</div></article><article class="html-topic" data-search="Animations و Keyframes CSS تنسيق تصميم animations و keyframes"><div class="html-topic-head"><span class="html-topic-num">36</span><h3>Animations و Keyframes</h3></div><p>تستخدم @keyframes لتعريف مراحل الحركة، ثم animation لتشغيلها وتحديد مدتها وتكرارها.</p><div class="code-box"><div class="code-top"><span>animation.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>@keyframes appear {
+}</code></pre></div><div class="html-tip">يمكن جمع أكثر من تحويل في الخاصية نفسها.</div>
+<div class="css-practice" data-require='["transform"]' data-task-ar="كبّر بطاقة قليلًا وحرّكها باستخدام transform.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">كبّر بطاقة قليلًا وحرّكها باستخدام transform.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Animations و Keyframes CSS تنسيق تصميم animations و keyframes"><div class="html-topic-head"><span class="html-topic-num">36</span><h3>Animations و Keyframes</h3></div><p>تستخدم @keyframes لتعريف مراحل الحركة، ثم animation لتشغيلها وتحديد مدتها وتكرارها.</p><div class="lesson-explanation" data-explain-ar="@keyframes تحدد مراحل الحركة، وanimation تشغّلها. يمكن تحريك أيقونة أو إظهار عنصر تدريجيًا. لا تكثر الحركات، واحترم تفضيل المستخدم لتقليل الحركة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>@keyframes تحدد مراحل الحركة، وanimation تشغّلها. يمكن تحريك أيقونة أو إظهار عنصر تدريجيًا. لا تكثر الحركات، واحترم تفضيل المستخدم لتقليل الحركة.</p></div><div class="code-box"><div class="code-top"><span>animation.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>@keyframes appear {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -1403,7 +1810,18 @@ button:hover {
 
 .card {
   animation: appear 0.6s ease both;
-}</code></pre></div><div class="html-tip">استعمل الحركة باعتدال، وراعِ إعداد prefers-reduced-motion للمستخدمين الذين يفضلون تقليل الحركة.</div></article><article class="html-topic" data-search="المتغيرات CSS Variables CSS تنسيق تصميم المتغيرات css variables"><div class="html-topic-head"><span class="html-topic-num">37</span><h3>المتغيرات CSS Variables</h3></div><p>تُعرّف المتغيرات باستخدام --name وتُستدعى عبر var(). غالبًا توضع في :root لتكون متاحة على مستوى الصفحة.</p><div class="code-box"><div class="code-top"><span>variables.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> :root {
+}</code></pre></div><div class="html-tip">استعمل الحركة باعتدال، وراعِ إعداد prefers-reduced-motion للمستخدمين الذين يفضلون تقليل الحركة.</div>
+<div class="css-practice" data-require='["@keyframes", "animation"]' data-task-ar="أنشئ حركة باستخدام @keyframes ثم شغّلها باستخدام animation.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ حركة باستخدام @keyframes ثم شغّلها باستخدام animation.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="المتغيرات CSS Variables CSS تنسيق تصميم المتغيرات css variables"><div class="html-topic-head"><span class="html-topic-num">37</span><h3>المتغيرات CSS Variables</h3></div><p>تُعرّف المتغيرات باستخدام --name وتُستدعى عبر var(). غالبًا توضع في :root لتكون متاحة على مستوى الصفحة.</p><div class="lesson-explanation" data-explain-ar="متغيرات CSS تحفظ القيم المتكررة مثل اللون الأساسي. عرّفها في :root واستدعها عبر var(). إذا أردت تغيير لون الأزرار في الموقع كله، تعدّل قيمة واحدة فقط."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>متغيرات CSS تحفظ القيم المتكررة مثل اللون الأساسي. عرّفها في :root واستدعها عبر var(). إذا أردت تغيير لون الأزرار في الموقع كله، تعدّل قيمة واحدة فقط.</p></div><div class="code-box"><div class="code-top"><span>variables.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> :root {
   --primary: #087cff;
   --text: #172033;
   --radius: 14px;
@@ -1412,7 +1830,18 @@ button:hover {
 button {
   background: var(--primary);
   border-radius: var(--radius);
-}</code></pre></div><div class="html-tip">المتغيرات تسهّل تغيير ألوان الموقع وأحجامه من مكان واحد.</div></article><article class="html-topic" data-search="الدوال calc و min و max و clamp CSS تنسيق تصميم الدوال calc و min و max و clamp"><div class="html-topic-head"><span class="html-topic-num">38</span><h3>الدوال calc و min و max و clamp</h3></div><p>تساعد دوال CSS على حساب الأحجام بمرونة. calc تنفذ عملية حسابية، وmin وmax تختاران قيمة، وclamp تحدد حدًا أدنى ومرنًا وأقصى.</p><div class="code-box"><div class="code-top"><span>functions.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
+}</code></pre></div><div class="html-tip">المتغيرات تسهّل تغيير ألوان الموقع وأحجامه من مكان واحد.</div>
+<div class="css-practice" data-require='["--"]' data-task-ar="عرّف متغيرًا للون الأساسي في :root واستخدمه في زر.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">عرّف متغيرًا للون الأساسي في :root واستخدمه في زر.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الدوال calc و min و max و clamp CSS تنسيق تصميم الدوال calc و min و max و clamp"><div class="html-topic-head"><span class="html-topic-num">38</span><h3>الدوال calc و min و max و clamp</h3></div><p>تساعد دوال CSS على حساب الأحجام بمرونة. calc تنفذ عملية حسابية، وmin وmax تختاران قيمة، وclamp تحدد حدًا أدنى ومرنًا وأقصى.</p><div class="lesson-explanation" data-explain-ar="calc تنفذ عملية حسابية، وmin وmax تختاران قيمة، وclamp تحدد حدًا أدنى وقيمة مرنة وحدًا أقصى. هذه الدوال تجعل أحجام العناصر تتكيف مع الشاشة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>calc تنفذ عملية حسابية، وmin وmax تختاران قيمة، وclamp تحدد حدًا أدنى وقيمة مرنة وحدًا أقصى. هذه الدوال تجعل أحجام العناصر تتكيف مع الشاشة.</p></div><div class="code-box"><div class="code-top"><span>functions.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .container {
   width: min(92%, 1200px);
 }
 
@@ -1422,7 +1851,18 @@ h1 {
 
 .panel {
   width: calc(100% - 32px);
-}</code></pre></div><div class="html-tip">clamp ممتازة لحجم الخط المتجاوب دون عدد كبير من Media Queries.</div></article><article class="html-topic" data-search="القوائم والجداول CSS تنسيق تصميم القوائم والجداول"><div class="html-topic-head"><span class="html-topic-num">39</span><h3>القوائم والجداول</h3></div><p>يمكن تنسيق القوائم باستخدام list-style، والجداول باستخدام border-collapse وpadding وحدود الخلايا.</p><div class="code-box"><div class="code-top"><span>lists-tables.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>ul {
+}</code></pre></div><div class="html-tip">clamp ممتازة لحجم الخط المتجاوب دون عدد كبير من Media Queries.</div>
+<div class="css-practice" data-require='["clamp"]' data-task-ar="استخدم clamp لتحديد حجم عنوان يتغير مع عرض الشاشة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">استخدم clamp لتحديد حجم عنوان يتغير مع عرض الشاشة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="القوائم والجداول CSS تنسيق تصميم القوائم والجداول"><div class="html-topic-head"><span class="html-topic-num">39</span><h3>القوائم والجداول</h3></div><p>يمكن تنسيق القوائم باستخدام list-style، والجداول باستخدام border-collapse وpadding وحدود الخلايا.</p><div class="lesson-explanation" data-explain-ar="يمكن تغيير شكل نقاط القوائم عبر list-style وتنسيق الجداول بالحدود والحشو وborder-collapse. في جدول أسعار، اجعل العناوين واضحة واترك مساحة داخل الخلايا لتسهيل القراءة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>يمكن تغيير شكل نقاط القوائم عبر list-style وتنسيق الجداول بالحدود والحشو وborder-collapse. في جدول أسعار، اجعل العناوين واضحة واترك مساحة داخل الخلايا لتسهيل القراءة.</p></div><div class="code-box"><div class="code-top"><span>lists-tables.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>ul {
   list-style: square;
   padding-inline-start: 24px;
 }
@@ -1435,12 +1875,34 @@ table {
 th, td {
   padding: 12px;
   border: 1px solid #ddd;
-}</code></pre></div><div class="html-tip">احرص على وضوح تباين النص والخلفية في الجداول.</div></article><article class="html-topic" data-search="تنسيق الصور والفيديو CSS تنسيق تصميم تنسيق الصور والفيديو"><div class="html-topic-head"><span class="html-topic-num">40</span><h3>تنسيق الصور والفيديو</h3></div><p>استخدم object-fit للتحكم في كيفية ملء الصورة أو الفيديو للمساحة، وobject-position لتحديد الجزء الظاهر.</p><div class="code-box"><div class="code-top"><span>media-elements.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .thumbnail {
+}</code></pre></div><div class="html-tip">احرص على وضوح تباين النص والخلفية في الجداول.</div>
+<div class="css-practice" data-require='["list-style"]' data-task-ar="نسّق قائمة وجدولًا باستخدام list-style والحدود والحشو.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">نسّق قائمة وجدولًا باستخدام list-style والحدود والحشو.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="تنسيق الصور والفيديو CSS تنسيق تصميم تنسيق الصور والفيديو"><div class="html-topic-head"><span class="html-topic-num">40</span><h3>تنسيق الصور والفيديو</h3></div><p>استخدم object-fit للتحكم في كيفية ملء الصورة أو الفيديو للمساحة، وobject-position لتحديد الجزء الظاهر.</p><div class="lesson-explanation" data-explain-ar="object-fit يتحكم في كيفية وضع الصورة أو الفيديو داخل المساحة. cover يملأها وقد يقص جزءًا، بينما contain يعرض المحتوى كاملًا وقد يترك فراغًا. object-position يحدد الجزء الظاهر."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>object-fit يتحكم في كيفية وضع الصورة أو الفيديو داخل المساحة. cover يملأها وقد يقص جزءًا، بينما contain يعرض المحتوى كاملًا وقد يترك فراغًا. object-position يحدد الجزء الظاهر.</p></div><div class="code-box"><div class="code-top"><span>media-elements.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .thumbnail {
   width: 100%;
   height: 220px;
   object-fit: cover;
   object-position: center;
-}</code></pre></div><div class="html-tip">cover يملأ المساحة وقد يقص جزءًا من الصورة، بينما contain يعرض الصورة كاملة.</div></article><article class="html-topic" data-search="تنسيق النماذج Forms CSS تنسيق تصميم تنسيق النماذج forms"><div class="html-topic-head"><span class="html-topic-num">41</span><h3>تنسيق النماذج Forms</h3></div><p>يمكن تنسيق input وtextarea وselect وbutton مثل بقية العناصر، مع الاهتمام بحالة focus وحجم مساحة اللمس.</p><div class="code-box"><div class="code-top"><span>forms.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>input, textarea, select {
+}</code></pre></div><div class="html-tip">cover يملأ المساحة وقد يقص جزءًا من الصورة، بينما contain يعرض الصورة كاملة.</div>
+<div class="css-practice" data-require='["object-fit"]' data-task-ar="اجعل صورة تملأ صندوقًا باستخدام object-fit:cover.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل صورة تملأ صندوقًا باستخدام object-fit:cover.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="تنسيق النماذج Forms CSS تنسيق تصميم تنسيق النماذج forms"><div class="html-topic-head"><span class="html-topic-num">41</span><h3>تنسيق النماذج Forms</h3></div><p>يمكن تنسيق input وtextarea وselect وbutton مثل بقية العناصر، مع الاهتمام بحالة focus وحجم مساحة اللمس.</p><div class="lesson-explanation" data-explain-ar="النماذج هي المكان الذي يكتب فيه الزائر بياناته أو يختار منها. نسّق input وtextarea وselect والأزرار بأحجام مريحة، وأظهر حالة focus ليعرف المستخدم أي حقل يحرر."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>النماذج هي المكان الذي يكتب فيه الزائر بياناته أو يختار منها. نسّق input وtextarea وselect والأزرار بأحجام مريحة، وأظهر حالة focus ليعرف المستخدم أي حقل يحرر.</p></div><div class="code-box"><div class="code-top"><span>forms.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>input, textarea, select {
   width: 100%;
   padding: 12px;
   border: 1px solid #ccd5e2;
@@ -1450,13 +1912,35 @@ th, td {
 
 input:focus {
   outline: 2px solid #087cff;
-}</code></pre></div><div class="html-tip">لا تحذف outline دون توفير مؤشر تركيز بديل واضح.</div></article><article class="html-topic" data-search="الطبقات الشفافة والتدرجات CSS تنسيق تصميم الطبقات الشفافة والتدرجات"><div class="html-topic-head"><span class="html-topic-num">42</span><h3>الطبقات الشفافة والتدرجات</h3></div><p>تسمح linear-gradient وradial-gradient بإنشاء خلفيات متدرجة، ويمكن دمج التدرج مع صورة خلفية لصنع طبقة لونية.</p><div class="code-box"><div class="code-top"><span>gradients.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .hero {
+}</code></pre></div><div class="html-tip">لا تحذف outline دون توفير مؤشر تركيز بديل واضح.</div>
+<div class="css-practice" data-require='["focus"]' data-task-ar="نسّق input وbutton وأضف حالة focus لحقل الإدخال.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">نسّق input وbutton وأضف حالة focus لحقل الإدخال.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الطبقات الشفافة والتدرجات CSS تنسيق تصميم الطبقات الشفافة والتدرجات"><div class="html-topic-head"><span class="html-topic-num">42</span><h3>الطبقات الشفافة والتدرجات</h3></div><p>تسمح linear-gradient وradial-gradient بإنشاء خلفيات متدرجة، ويمكن دمج التدرج مع صورة خلفية لصنع طبقة لونية.</p><div class="lesson-explanation" data-explain-ar="linear-gradient يصنع تدرجًا خطيًا وradial-gradient تدرجًا دائريًا. يمكنك استخدامها لخلفية زر أو قسم رئيسي، مع اختيار ألوان متناسقة تحافظ على وضوح النص."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>linear-gradient يصنع تدرجًا خطيًا وradial-gradient تدرجًا دائريًا. يمكنك استخدامها لخلفية زر أو قسم رئيسي، مع اختيار ألوان متناسقة تحافظ على وضوح النص.</p></div><div class="code-box"><div class="code-top"><span>gradients.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code> .hero {
   background:
     linear-gradient(120deg,
       rgba(0, 60, 180, 0.9),
       rgba(0, 160, 255, 0.55)),
     url("cover.jpg") center/cover;
-}</code></pre></div><div class="html-tip">يمكن استخدام التدرج بدل صورة خلفية بسيطة في كثير من الواجهات.</div></article><article class="html-topic" data-search="تنظيم CSS وأفضل الممارسات CSS تنسيق تصميم تنظيم css وأفضل الممارسات"><div class="html-topic-head"><span class="html-topic-num">43</span><h3>تنظيم CSS وأفضل الممارسات</h3></div><p>قسّم التنسيقات إلى أقسام واضحة، واستخدم أسماء classes مفهومة، وتجنب تكرار القواعد ورفع specificity دون حاجة.</p><div class="code-box"><div class="code-top"><span>organized.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* 1. إعدادات عامة */
+}</code></pre></div><div class="html-tip">يمكن استخدام التدرج بدل صورة خلفية بسيطة في كثير من الواجهات.</div>
+<div class="css-practice" data-require='["gradient"]' data-task-ar="أنشئ خلفية linear-gradient بلونين متناسقين.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أنشئ خلفية linear-gradient بلونين متناسقين.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="تنظيم CSS وأفضل الممارسات CSS تنسيق تصميم تنظيم css وأفضل الممارسات"><div class="html-topic-head"><span class="html-topic-num">43</span><h3>تنظيم CSS وأفضل الممارسات</h3></div><p>قسّم التنسيقات إلى أقسام واضحة، واستخدم أسماء classes مفهومة، وتجنب تكرار القواعد ورفع specificity دون حاجة.</p><div class="lesson-explanation" data-explain-ar="قسّم ملف CSS إلى أقسام واضحة مثل header وcards وfooter، واستخدم أسماء classes مفهومة. التنظيم يوفر وقتك عندما تعود إلى المشروع أو تضيف صفحات جديدة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>قسّم ملف CSS إلى أقسام واضحة مثل header وcards وfooter، واستخدم أسماء classes مفهومة. التنظيم يوفر وقتك عندما تعود إلى المشروع أو تضيف صفحات جديدة.</p></div><div class="code-box"><div class="code-top"><span>organized.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>/* 1. إعدادات عامة */
 * {
   box-sizing: border-box;
 }
@@ -1476,7 +1960,18 @@ body {
   .card {
     padding: 0.75rem;
   }
-}</code></pre></div><div class="html-tip">التنسيق الجيد يسهل صيانة المشروع وتطويره لاحقًا.</div></article><article class="html-topic" data-search="Specificity وأولوية القواعد CSS تنسيق تصميم specificity وأولوية القواعد"><div class="html-topic-head"><span class="html-topic-num">44</span><h3>Specificity وأولوية القواعد</h3></div><p>عند تعارض القواعد، تؤثر أولوية المحددات ومصدر القاعدة وترتيبها و!important. تجنب استعمال !important كحل دائم.</p><div class="code-box"><div class="code-top"><span>specificity.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>p {
+}</code></pre></div><div class="html-tip">التنسيق الجيد يسهل صيانة المشروع وتطويره لاحقًا.</div>
+<div class="css-practice" data-require='["."]' data-task-ar="قسّم CSS إلى أقسام وتعليقات واستخدم اسم class واضحًا.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">قسّم CSS إلى أقسام وتعليقات واستخدم اسم class واضحًا.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="Specificity وأولوية القواعد CSS تنسيق تصميم specificity وأولوية القواعد"><div class="html-topic-head"><span class="html-topic-num">44</span><h3>Specificity وأولوية القواعد</h3></div><p>عند تعارض القواعد، تؤثر أولوية المحددات ومصدر القاعدة وترتيبها و!important. تجنب استعمال !important كحل دائم.</p><div class="lesson-explanation" data-explain-ar="عند تعارض قواعد CSS، تؤثر specificity ومصدر القاعدة وترتيبها. لا تستخدم !important كحل دائم؛ افحص المحدد واكتب قاعدة واضحة يسهل تعديلها لاحقًا."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>عند تعارض قواعد CSS، تؤثر specificity ومصدر القاعدة وترتيبها. لا تستخدم !important كحل دائم؛ افحص المحدد واكتب قاعدة واضحة يسهل تعديلها لاحقًا.</p></div><div class="code-box"><div class="code-top"><span>specificity.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>p {
   color: gray;
 }
 
@@ -1488,7 +1983,18 @@ body {
   color: red;
 }
 
-/* تجنب الإكثار من !important */</code></pre></div><div class="html-tip">المحدد id أعلى specificity من class، ومحدد العنصر أقل منهما.</div></article><article class="html-topic" data-search="الوراثة والقيم الافتراضية CSS تنسيق تصميم الوراثة والقيم الافتراضية"><div class="html-topic-head"><span class="html-topic-num">45</span><h3>الوراثة والقيم الافتراضية</h3></div><p>بعض خصائص CSS مثل color وfont-family تُورّث غالبًا من العنصر الأب، بينما خصائص مثل margin لا تُورّث عادة.</p><div class="code-box"><div class="code-top"><span>inheritance.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
+/* تجنب الإكثار من !important */</code></pre></div><div class="html-tip">المحدد id أعلى specificity من class، ومحدد العنصر أقل منهما.</div>
+<div class="css-practice" data-require='["!important"]' data-task-ar="اكتب قاعدتين تستهدفان العنصر نفسه ولاحظ تأثير specificity.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب قاعدتين تستهدفان العنصر نفسه ولاحظ تأثير specificity.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الوراثة والقيم الافتراضية CSS تنسيق تصميم الوراثة والقيم الافتراضية"><div class="html-topic-head"><span class="html-topic-num">45</span><h3>الوراثة والقيم الافتراضية</h3></div><p>بعض خصائص CSS مثل color وfont-family تُورّث غالبًا من العنصر الأب، بينما خصائص مثل margin لا تُورّث عادة.</p><div class="lesson-explanation" data-explain-ar="بعض الخصائص مثل color وfont-family تُورّث غالبًا من الأب، بينما margin لا تُورّث عادة. inherit يأخذ قيمة الأب، وinitial يعيد الخاصية إلى قيمتها الابتدائية."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>بعض الخصائص مثل color وfont-family تُورّث غالبًا من الأب، بينما margin لا تُورّث عادة. inherit يأخذ قيمة الأب، وinitial يعيد الخاصية إلى قيمتها الابتدائية.</p></div><div class="code-box"><div class="code-top"><span>inheritance.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>body {
   color: #202938;
   font-family: Arial, sans-serif;
 }
@@ -1496,7 +2002,18 @@ body {
 button {
   font: inherit;
   color: inherit;
-}</code></pre></div><div class="html-tip">يمكن استعمال inherit أو initial أو unset للتحكم في قيمة الخاصية.</div></article><article class="html-topic" data-search="الطباعة Print Styles CSS تنسيق تصميم الطباعة print styles"><div class="html-topic-head"><span class="html-topic-num">46</span><h3>الطباعة Print Styles</h3></div><p>تتيح @media print تجهيز الصفحة للطباعة، مثل إخفاء الأزرار والقوائم وتغيير الألوان والخلفيات.</p><div class="code-box"><div class="code-top"><span>print.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>@media print {
+}</code></pre></div><div class="html-tip">يمكن استعمال inherit أو initial أو unset للتحكم في قيمة الخاصية.</div>
+<div class="css-practice" data-require='["inherit"]' data-task-ar="اجعل فقرة ترث نوع الخط من العنصر الأب باستخدام inherit.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اجعل فقرة ترث نوع الخط من العنصر الأب باستخدام inherit.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="الطباعة Print Styles CSS تنسيق تصميم الطباعة print styles"><div class="html-topic-head"><span class="html-topic-num">46</span><h3>الطباعة Print Styles</h3></div><p>تتيح @media print تجهيز الصفحة للطباعة، مثل إخفاء الأزرار والقوائم وتغيير الألوان والخلفيات.</p><div class="lesson-explanation" data-explain-ar="@media print تجهز الصفحة للطباعة. يمكنك إخفاء أزرار التنقل والإعلانات وتغيير الخلفية إلى الأبيض والنص إلى الداكن حتى تكون الورقة واضحة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>@media print تجهز الصفحة للطباعة. يمكنك إخفاء أزرار التنقل والإعلانات وتغيير الخلفية إلى الأبيض والنص إلى الداكن حتى تكون الورقة واضحة.</p></div><div class="code-box"><div class="code-top"><span>print.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>@media print {
   nav, button, .no-print {
     display: none;
   }
@@ -1505,7 +2022,18 @@ button {
     color: #000;
     background: #fff;
   }
-}</code></pre></div><div class="html-tip">اختبر معاينة الطباعة للتأكد من أن المحتوى المهم ظاهر.</div></article><article class="html-topic" data-search="إتاحة الوصول وتقليل الحركة CSS تنسيق تصميم إتاحة الوصول وتقليل الحركة"><div class="html-topic-head"><span class="html-topic-num">47</span><h3>إتاحة الوصول وتقليل الحركة</h3></div><p>اجعل التباين واضحًا، وأظهر مؤشر التركيز، ولا تستخدم اللون وحده لنقل المعنى. احترم تفضيل تقليل الحركة.</p><div class="code-box"><div class="code-top"><span>accessibility.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>:focus-visible {
+}</code></pre></div><div class="html-tip">اختبر معاينة الطباعة للتأكد من أن المحتوى المهم ظاهر.</div>
+<div class="css-practice" data-require='["@media", "print"]' data-task-ar="اكتب @media print لإخفاء عنصر navigation.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">اكتب @media print لإخفاء عنصر navigation.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="إتاحة الوصول وتقليل الحركة CSS تنسيق تصميم إتاحة الوصول وتقليل الحركة"><div class="html-topic-head"><span class="html-topic-num">47</span><h3>إتاحة الوصول وتقليل الحركة</h3></div><p>اجعل التباين واضحًا، وأظهر مؤشر التركيز، ولا تستخدم اللون وحده لنقل المعنى. احترم تفضيل تقليل الحركة.</p><div class="lesson-explanation" data-explain-ar="إتاحة الوصول تعني أن الموقع سهل الاستخدام لأكبر عدد ممكن من الناس. حافظ على تباين جيد، ولا تزل إطار focus، ولا تعتمد على اللون وحده لتوضيح الخطأ، وقلل الحركة عند الحاجة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>إتاحة الوصول تعني أن الموقع سهل الاستخدام لأكبر عدد ممكن من الناس. حافظ على تباين جيد، ولا تزل إطار focus، ولا تعتمد على اللون وحده لتوضيح الخطأ، وقلل الحركة عند الحاجة.</p></div><div class="code-box"><div class="code-top"><span>accessibility.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>:focus-visible {
   outline: 3px solid #087cff;
   outline-offset: 3px;
 }
@@ -1517,7 +2045,18 @@ button {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}</code></pre></div><div class="html-tip">التصميم الجيد يجب أن يكون مفهومًا وقابلًا للاستخدام بطرق مختلفة.</div></article><article class="html-topic" data-search="مشروع تطبيقي: بطاقة شخصية CSS تنسيق تصميم مشروع تطبيقي: بطاقة شخصية"><div class="html-topic-head"><span class="html-topic-num">48</span><h3>مشروع تطبيقي: بطاقة شخصية</h3></div><p>اجمع ما تعلمته لإنشاء بطاقة شخصية تحتوي على صورة واسم ووصف وزر. ابدأ ببنية HTML ثم اربط ملف CSS.</p><div class="code-box"><div class="code-top"><span>profile-card.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>* {
+}</code></pre></div><div class="html-tip">التصميم الجيد يجب أن يكون مفهومًا وقابلًا للاستخدام بطرق مختلفة.</div>
+<div class="css-practice" data-require='["focus"]' data-task-ar="أظهر focus واضحًا واختر ألوانًا ذات تباين جيد وقلّل الحركة.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">أظهر focus واضحًا واختر ألوانًا ذات تباين جيد وقلّل الحركة.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article><article class="html-topic" data-search="مشروع تطبيقي: بطاقة شخصية CSS تنسيق تصميم مشروع تطبيقي: بطاقة شخصية"><div class="html-topic-head"><span class="html-topic-num">48</span><h3>مشروع تطبيقي: بطاقة شخصية</h3></div><p>اجمع ما تعلمته لإنشاء بطاقة شخصية تحتوي على صورة واسم ووصف وزر. ابدأ ببنية HTML ثم اربط ملف CSS.</p><div class="lesson-explanation" data-explain-ar="في المشروع النهائي ستصمم بطاقة تعريف فيها صورة وعنوان ووصف وزر. اجمع الألوان والمسافات والحدود والظلال والتجاوب، وابدأ بتصميم بسيط ثم حسّنه خطوة خطوة."><strong class="explain-heading" data-ar="ببساطة" data-en="In simple terms" data-fr="En pratique">ببساطة</strong><p>في المشروع النهائي ستصمم بطاقة تعريف فيها صورة وعنوان ووصف وزر. اجمع الألوان والمسافات والحدود والظلال والتجاوب، وابدأ بتصميم بسيط ثم حسّنه خطوة خطوة.</p></div><div class="code-box"><div class="code-top"><span>profile-card.css</span><button class="copy-code" type="button"><i class="fa-regular fa-copy"></i> نسخ الكود</button></div><pre><code>* {
   box-sizing: border-box;
 }
 
@@ -1552,7 +2091,18 @@ body {
   background: #087cff;
   border: 0;
   border-radius: 8px;
-}</code></pre></div><div class="html-tip">جرّب تغيير الألوان والمسافات والزوايا بنفسك.</div></article></div>
+}</code></pre></div><div class="html-tip">جرّب تغيير الألوان والمسافات والزوايا بنفسك.</div>
+<div class="css-practice" data-require='["profile-card"]' data-task-ar="صمّم بطاقة profile-card فيها صورة وعنوان ووصف وزر.">
+<div class="practice-heading"><strong class="practice-title" data-ar="جرّب بنفسك" data-en="Try it yourself" data-fr="À vous de jouer">جرّب بنفسك</strong><span class="practice-level" data-ar="تطبيق عملي" data-en="Practical exercise" data-fr="Exercice pratique">تطبيق عملي</span></div>
+<p class="practice-task">صمّم بطاقة profile-card فيها صورة وعنوان ووصف وزر.</p>
+<label class="practice-label" data-ar="اكتب كود CSS هنا:" data-en="Write your CSS code here:" data-fr="Écrivez votre code CSS ici :">اكتب كود CSS هنا:</label>
+<textarea class="practice-input" placeholder="/* اكتب CSS هنا */" rows="5" spellcheck="false"></textarea>
+<div class="practice-actions">
+<button class="check-css" type="button"><i class="fa-solid fa-circle-check"></i> <span data-ar="تحقق من الكود" data-en="Check code" data-fr="Vérifier le code">تحقق من الكود</span></button>
+<button class="clear-css" type="button"><i class="fa-solid fa-eraser"></i> <span data-ar="مسح" data-en="Clear" data-fr="Effacer">مسح</span></button>
+</div>
+<p aria-live="polite" class="practice-result"></p>
+</div></article></div>
 <div class="html-no-results" id="noLessons">لا توجد دروس مطابقة لبحثك.</div>
 <div class="html-project">
 <h3><i class="fa-solid fa-laptop-code"></i> مشروعك الأول</h3>
@@ -2169,5 +2719,71 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 </script>
+
+<script>
+/* ================= CSS PRACTICE CHECKER ================= */
+(function(){
+ const langNames = {
+  ar:{empty:"اكتب بعض كود CSS أولًا.", good:"يبدو الكود سليمًا من ناحية البنية، ويتضمن متطلبات هذا الدرس. جرّبه في ملف CSS لترى النتيجة.", bad:"هناك مشكلة تحتاج إلى مراجعة: ", braces:"تأكد من إغلاق الأقواس { } بشكل صحيح.", rule:"اكتب محددًا يتبعه { }، ثم خاصية وقيمة مثل color: blue;.", missing:"الكود لا يحتوي بعد على متطلبات هذا الدرس: "},
+  fr:{empty:"Écrivez d’abord du code CSS.", good:"La structure semble correcte et les éléments demandés pour cette leçon sont présents. Testez-le dans un fichier CSS.", bad:"Un point doit être corrigé : ", braces:"Vérifiez la fermeture des accolades { }.", rule:"Écrivez un sélecteur suivi de { }, puis une propriété et une valeur, par exemple color: blue;.", missing:"Il manque les éléments requis pour cette leçon : "},
+  en:{empty:"Write some CSS code first.", good:"The structure looks valid and includes this lesson’s requirements. Test it in a CSS file to see the result.", bad:"Please review this issue: ", braces:"Check that all { } braces are properly closed.", rule:"Write a selector followed by { }, then a property and value such as color: blue;.", missing:"The code is still missing this lesson’s requirements: "}
+ };
+ function updateLanguage(lang){
+  document.querySelectorAll('.lesson-explanation').forEach((box,i)=>{
+   const p=box.querySelector('p');
+   if(lang==='ar'){p.textContent=box.dataset.explainAr;}
+   else{
+    const translated=(typeof cssCourseText !== 'undefined' && cssCourseText[lang] && cssCourseText[lang].descriptions[i]) || p.textContent;
+    const tip=(typeof cssCourseText !== 'undefined' && cssCourseText[lang] && cssCourseText[lang].tips[i]) || "";
+    p.textContent=translated + (tip ? " " + tip : "");
+   }
+  });
+  document.querySelectorAll('.css-practice').forEach((box,i)=>{
+   const t=(typeof cssCourseText !== 'undefined' && cssCourseText[lang]) || null;
+   const task=box.querySelector('.practice-task');
+   if(lang==='ar') task.textContent=box.dataset.taskAr;
+   else if(t) task.textContent=(lang==='fr' ? "Exercice : " : "Try this: ") + (t.tips[i] || t.descriptions[i] || "");
+   box.querySelector('.practice-input').placeholder=lang==='ar'?'/* اكتب CSS هنا */':lang==='fr'?'/* Écrivez CSS ici */':'/* Write CSS here */';
+  });
+  document.querySelectorAll('[data-ar][data-fr][data-en]').forEach(el=>{
+   const value=el.dataset[lang];
+   if(value!==undefined) el.textContent=value;
+  });
+ }
+ function check(code,required,lang){
+  const msg=langNames[lang]||langNames.ar;
+  if(!code.trim()) return {ok:false,text:msg.empty};
+  const clean=code.replace(/\/\*[\s\S]*?\*\//g,'').trim();
+  let depth=0;
+  for(const ch of clean){if(ch==='{')depth++; if(ch==='}')depth--; if(depth<0)return {ok:false,text:msg.braces};}
+  if(depth!==0) return {ok:false,text:msg.braces};
+  const hasBlock=/[^{}]+\{[^{}]*\}/s.test(clean);
+  const hasDeclaration=/--[\w-]+\s*:\s*[^;{}]+|[\w-]+\s*:\s*[^;{}]+/.test(clean);
+  if(!hasBlock || !hasDeclaration) return {ok:false,text:msg.rule};
+  const absent=required.filter(token=>!clean.toLowerCase().includes(token.toLowerCase()));
+  if(absent.length) return {ok:false,text:msg.missing+absent.join(', ')};
+  return {ok:true,text:msg.good};
+ }
+ document.querySelectorAll('.css-practice').forEach(box=>{
+  const input=box.querySelector('.practice-input');
+  const result=box.querySelector('.practice-result');
+  box.querySelector('.check-css').addEventListener('click',()=>{
+   let required=[];
+   try{required=JSON.parse(box.dataset.require||'[]')}catch(e){}
+   const lang=document.documentElement.lang||'ar';
+   const verdict=check(input.value,required,lang);
+   result.textContent=verdict.text;
+   result.className='practice-result '+(verdict.ok?'success':'error');
+  });
+  box.querySelector('.clear-css').addEventListener('click',()=>{
+   input.value='';result.textContent='';result.className='practice-result';
+  });
+ });
+ const selector=document.getElementById('languageSelect');
+ if(selector) selector.addEventListener('change',()=>updateLanguage(selector.value));
+ updateLanguage(document.documentElement.lang||'ar');
+})();
+</script>
+
 </body>
 </html>
