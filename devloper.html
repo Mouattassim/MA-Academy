@@ -1083,6 +1083,7 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 @media(max-width:600px) { .our-services-page { padding-inline: 18px; } .services-page-intro { margin: 0 auto 38px; } .services-page-intro p { font-size: .95rem; } .web-services-grid { grid-template-columns: 1fr; gap: 15px; } .web-service-card { padding: 22px; } .web-service-card h2 { font-size: 1.08rem; } .web-service-card p { font-size: .9rem; } .start-project-panel { margin-top: 42px; padding: 35px 20px; } .start-project-panel p { font-size: .92rem; } }
 
 </style>
+  <link rel="stylesheet" href="ma-system.css">
 </head>
 <body>
 <!-- SCROLL PROGRESS -->
@@ -1103,6 +1104,10 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 </button>
 <button aria-label="Open menu" class="menu-btn" id="menuBtn">
 <i class="fa-solid fa-bars"></i>
+</button>
+
+<button class="theme-btn ma-account-btn" id="maAccountBtn" type="button" aria-label="Student account" title="Student account">
+  <i class="fa-regular fa-user"></i>
 </button>
 </div>
 </header>
@@ -1821,5 +1826,7 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 </script>
+  <script type="module" src="ma-learning.js"></script>
+  <script type="module" src="ma-system.js"></script>
 </body>
 </html>

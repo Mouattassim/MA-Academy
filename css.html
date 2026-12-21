@@ -1079,7 +1079,8 @@ html[dir="ltr"] .lesson-explanation{border-right:1px solid rgba(0,140,255,.2);bo
 @media(max-width:700px){.css-practice{padding:13px}.practice-input{font-size:.78rem}.practice-heading{align-items:flex-start}}
 
 </style>
-</link></head>
+</link>  <link rel="stylesheet" href="ma-system.css">
+</head>
 <body>
 <!-- SCROLL PROGRESS -->
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -1099,6 +1100,10 @@ html[dir="ltr"] .lesson-explanation{border-right:1px solid rgba(0,140,255,.2);bo
 </button>
 <button aria-label="Open menu" class="menu-btn" id="menuBtn">
 <i class="fa-solid fa-bars"></i>
+</button>
+
+<button class="theme-btn ma-account-btn" id="maAccountBtn" type="button" aria-label="Student account" title="Student account">
+  <i class="fa-regular fa-user"></i>
 </button>
 </div>
 </header>
@@ -2785,5 +2790,7 @@ document.getElementById("year").textContent =
 })();
 </script>
 
+  <script type="module" src="ma-learning.js"></script>
+  <script type="module" src="ma-system.js"></script>
 </body>
 </html>

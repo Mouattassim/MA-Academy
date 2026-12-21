@@ -1078,6 +1078,7 @@ html[dir="ltr"] .py-practice { text-align:left; }
 @media(max-width:700px) { .py-practice { padding:13px; } .py-code-editor { min-height:120px; font-size:.82rem; } .py-practice-check-hint { font-size:.75rem; } }
 
 </style>
+  <link rel="stylesheet" href="ma-system.css">
 </head>
 <body>
 <!-- SCROLL PROGRESS -->
@@ -1098,6 +1099,10 @@ html[dir="ltr"] .py-practice { text-align:left; }
 </button>
 <button aria-label="Open menu" class="menu-btn" id="menuBtn">
 <i class="fa-solid fa-bars"></i>
+</button>
+
+<button class="theme-btn ma-account-btn" id="maAccountBtn" type="button" aria-label="Student account" title="Student account">
+  <i class="fa-regular fa-user"></i>
 </button>
 </div>
 </header>
@@ -2583,5 +2588,7 @@ document.getElementById("year").textContent =
 
 
 </script>
+  <script type="module" src="ma-learning.js"></script>
+  <script type="module" src="ma-system.js"></script>
 </body>
 </html>

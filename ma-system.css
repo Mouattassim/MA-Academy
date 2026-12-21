@@ -1,0 +1,43 @@
+/* MA Academy 2.0 — additive styles only; existing page design remains unchanged. */
+.ma-account-btn { flex: 0 0 auto; }
+.ma-system-overlay {
+  position: fixed; inset: 0; z-index: 5000; display: none; align-items: center;
+  justify-content: center; padding: 18px; background: rgba(0,0,0,.76);
+  backdrop-filter: blur(8px);
+}
+.ma-system-overlay.open { display: flex; }
+.ma-system-panel {
+  width: min(560px, 100%); max-height: min(88vh, 820px); overflow: auto;
+  background: var(--card, #101010); color: var(--text, #fff);
+  border: 1px solid var(--border, rgba(255,255,255,.1)); border-radius: 20px;
+  padding: 24px; box-shadow: 0 25px 80px rgba(0,0,0,.45);
+}
+.ma-system-panel h2 { margin: 0 0 8px; font-weight: 900; }
+.ma-system-muted { color: var(--muted, #a1a1aa); line-height: 1.8; }
+.ma-system-field { display: grid; gap: 7px; margin: 13px 0; }
+.ma-system-field input {
+  width: 100%; padding: 12px 14px; border-radius: 10px;
+  color: var(--text, #fff); background: var(--bg, #050505);
+  border: 1px solid var(--border, rgba(255,255,255,.15)); font: inherit;
+}
+.ma-system-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
+.ma-system-btn {
+  border: 0; border-radius: 10px; padding: 11px 15px; cursor: pointer;
+  color: #fff; font: 800 .9rem inherit; background: linear-gradient(90deg,#0077ee,#00b4ff);
+}
+.ma-system-btn.secondary { color: var(--text); background: var(--card2, #171717); border: 1px solid var(--border); }
+.ma-system-close { float: left; background: transparent; color: var(--text); border: 0; font-size: 24px; cursor: pointer; }
+.ma-system-status { min-height: 24px; margin-top: 12px; font-weight: 700; line-height: 1.7; }
+.ma-system-status.error { color: #ef4444; } .ma-system-status.success { color: #22c55e; }
+.ma-progress-track { height: 9px; border-radius: 20px; overflow: hidden; background: var(--card2,#171717); margin: 8px 0 15px; }
+.ma-progress-track span { display: block; height: 100%; background: linear-gradient(90deg,#0077ee,#00b4ff); width: 0; }
+.ma-complete-btn { margin-top: 13px; border: 1px solid rgba(0,140,255,.4); color: var(--primary,#008cff);
+  background: rgba(0,140,255,.1); border-radius: 9px; padding: 9px 12px; cursor: pointer; font: 700 .85rem inherit; }
+.ma-complete-btn.done { color: #22c55e; border-color: #22c55e; background: rgba(34,197,94,.1); }
+.ma-quiz { margin: 28px 0; padding: 22px; border: 1px solid rgba(0,140,255,.3); border-radius: 16px; background: var(--card); }
+.ma-quiz h3 { margin-bottom: 10px; } .ma-quiz-question { margin: 16px 0; padding: 13px; border: 1px solid var(--border); border-radius: 12px; }
+.ma-quiz-question label { display: block; margin: 8px 0; color: var(--muted); cursor: pointer; }
+.ma-quiz-question input { accent-color: var(--primary,#008cff); margin-inline-end: 7px; }
+.ma-dashboard-stat { padding: 13px; background: var(--card2,#171717); border-radius: 12px; flex: 1; min-width: 120px; }
+.ma-dashboard-row { display:flex; gap:10px; flex-wrap:wrap; margin:15px 0; }
+@media(max-width:520px){ .ma-system-panel{padding:18px;} }

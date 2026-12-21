@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إعداد MA Academy 2.0</title>
+<style>
+body{font-family:Cairo,Arial,sans-serif;background:#080808;color:#eee;max-width:900px;margin:35px auto;padding:20px;line-height:2}
+section{background:#151515;padding:18px;border-radius:12px;margin:15px 0}
+code{direction:ltr;display:inline-block;background:#222;padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+a{color:#55baff}
+</style></head><body>
+<h1>إعداد MA Academy 2.0</h1>
+<p>هذه النسخة تحافظ على صفحات الأكاديمية وتصميمها، وتضيف حساب الطالب والاختبارات وحفظ التقدم ولوحة الإدارة.</p>
+<section><h2>1. إعداد Firebase</h2>
+<ol>
+<li>هذه النسخة مربوطة بإعدادات Firebase Web App للمشروع <code>ma-store-2e958</code>.</li>
+<li>من Firebase Console افتح Authentication ثم Sign-in method، وتأكد من تفعيل Email/Password وGoogle.</li>
+<li>في Authentication → Settings → Authorized domains تأكد من وجود <code>mouattassim.github.io</code>.</li>
+<li>افتح Firestore Database → Rules، واستبدل القواعد القديمة بالكامل بمحتوى الملف <code>firestore.rules</code> الموجود في هذه الحزمة، ثم اضغط Publish.</li>
+</ol></section>
+<section><h2>2. نشر الملفات على GitHub Pages</h2>
+<ol><li>فك ضغط الحزمة.</li><li>ارفع جميع الملفات الموجودة داخل المجلد إلى جذر مستودع <code>MA-Academy</code> في GitHub، مع استبدال الملفات ذات الأسماء نفسها.</li><li>تأكد أن الملفات التالية موجودة في جذر المستودع: <code>index.html</code> و<code>html.html</code> و<code>css.html</code> و<code>js.html</code> و<code>py.html</code> و<code>devloper.html</code>، وكذلك ملفات JavaScript وCSS وFirebase.</li><li>انتظر انتهاء GitHub Pages ثم افتح الموقع وحدّث الصفحة تحديثًا كاملًا.</li></ol></section>
+<section><h2>3. حساب الطالب</h2>
+<ul><li>يمكن إنشاء حساب بالبريد وكلمة المرور أو الدخول باستخدام Google.</li><li>يمكن استعادة كلمة المرور من نافذة تسجيل الدخول.</li><li>يُحفظ تقدم الدروس ونتائج الاختبارات وXP والشارات في Firestore.</li><li>توجد اختبارات أولية لدورات HTML وCSS وJavaScript وPython.</li><li>تظهر الشهادة القابلة للطباعة بعد اجتياز الاختبارات الأربعة.</li></ul></section>
+<section><h2>4. تفعيل حساب المدير</h2>
+<ol>
+<li>افتح الموقع وأنشئ حسابك الشخصي وسجّل الدخول مرة واحدة.</li>
+<li>من Firebase Console → Authentication → Users انسخ UID لحسابك.</li>
+<li>افتح الملف <code>firebase-config.js</code> وأضف UID داخل مصفوفة <code>ADMIN_UIDS</code> بدل التعليق التجريبي.</li>
+<li>في Firestore أنشئ Collection باسم <code>admins</code> ثم Document ID يساوي UID نفسه. اترك محتوى المستند فارغًا أو أضف حقلًا بسيطًا مثل <code>enabled: true</code>.</li>
+<li>ارفع ملف <code>firebase-config.js</code> المعدّل إلى GitHub، ثم افتح <code>admin.html</code> وأنت مسجل الدخول.</li>
+</ol></section>
+<section><h2>5. ملاحظات مهمة</h2>
+<p>إعدادات Firebase Web App الموجودة في <code>firebase-config.js</code> مخصصة للواجهة وليست Service Account private key. لا تضع كلمة مرور أو مفتاح Service Account في ملفات الموقع.</p>
+<p>هذه نسخة تعليمية أولية: حفظ XP والنتائج يتم من المتصفح، لذلك يمكن لمستخدم متقدم العبث بالقيم. لا تعتمد عليها في مسابقة أو شهادات رسمية قبل نقل احتساب النتائج والصلاحيات إلى Backend موثوق مثل Cloud Functions، وإضافة App Check.</p>
+<p>إذا ظهرت رسالة خطأ، انسخ نصها كما هو وأرسله؛ لا ترسل كلمة المرور أو أي بيانات دخول.</p>
+</section></body></html>
