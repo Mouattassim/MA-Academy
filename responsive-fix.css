@@ -1,0 +1,36 @@
+/* MA Academy responsive repair — appended after page styles */
+html, body { width:100%; max-width:100%; }
+body { min-width:0; overflow-x:clip; }
+img, video, canvas, svg { max-width:100%; }
+.topbar { width:100%; max-width:100vw; min-width:0; }
+.topbar .logo { flex:0 1 auto; min-width:0; max-width:42%; }
+.topbar .logo img { display:block; width:clamp(76px,22vw,150px) !important; height:auto; max-width:100%; object-fit:contain; }
+.header-controls { flex:0 0 auto; min-width:0; }
+.hero { width:100%; max-width:100%; min-width:0; overflow:hidden; }
+.hero-content { width:min(100%,850px); min-width:0; margin-inline:auto; }
+.hero-title { max-width:100%; min-width:0; }
+.hero-title img { display:block; width:min(300px,78vw) !important; height:auto; max-width:100%; margin-inline:auto; object-fit:contain; }
+section, main, article, .container, .html-learning, .our-services-page { min-width:0; max-width:100%; }
+pre, code, table { max-width:100%; }
+pre { overflow-x:auto; }
+@media (max-width:700px) {
+ .topbar { padding:8px 10px !important; gap:6px !important; justify-content:space-between; }
+ .topbar .logo { flex:0 1 88px; width:88px; max-width:88px; overflow:hidden; }
+ .topbar .logo img { width:88px !important; max-width:88px; }
+ .header-controls { gap:5px !important; }
+ .header-controls select { width:auto; max-width:88px !important; min-width:0; padding:7px 4px !important; font-size:11px !important; }
+ .topbar .theme-btn, .topbar .menu-btn { flex:0 0 34px; width:34px !important; min-width:34px !important; height:34px !important; font-size:13px !important; }
+ .hero { min-height:0 !important; padding:68px 16px 76px !important; }
+ .hero-title img { width:min(300px,76vw) !important; }
+ .hero h2, .hero p, .section-description, .lesson p { overflow-wrap:anywhere; }
+ section { padding-inline:16px !important; }
+ .timeline { max-width:100%; padding-inline:0; }
+ .lesson { min-width:0; max-width:calc(100% - 42px); }
+}
+@media (max-width:380px) {
+ .topbar { padding-inline:7px !important; gap:4px !important; }
+ .topbar .logo, .topbar .logo img { width:72px !important; max-width:72px !important; }
+ .header-controls { gap:4px !important; }
+ .header-controls select { max-width:78px !important; font-size:10px !important; }
+ .topbar .theme-btn, .topbar .menu-btn { flex-basis:32px; width:32px !important; min-width:32px !important; height:32px !important; }
+}
