@@ -1071,7 +1071,7 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 .js-result.success{color:#22c55e}.js-result.error{color:#ef4444}.js-result.info{color:var(--muted)}
 @media(max-width:700px){.js-practice{padding:13px}.js-code-input{font-size:.8rem;min-height:115px}}
 </style>
-</link>  <link rel="stylesheet" href="ma-system.css">
+  <link rel="stylesheet" href="ma-system.css">
 </head>
 <body>
 <!-- SCROLL PROGRESS -->
@@ -1090,12 +1090,12 @@ html[dir="ltr"] .html-tip { border-right:0; border-left:3px solid var(--primary)
 <button aria-label="Change theme" class="theme-btn" id="themeBtn">
 <i class="fa-solid fa-moon"></i>
 </button>
-<button aria-label="Open menu" class="menu-btn" id="menuBtn">
-<i class="fa-solid fa-bars"></i>
-</button>
-
 <button class="theme-btn ma-account-btn" id="maAccountBtn" type="button" aria-label="Student account" title="Student account">
-  <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-user"></i>
+        </button>
+
+        <button aria-label="Open menu" class="menu-btn" id="menuBtn">
+<i class="fa-solid fa-bars"></i>
 </button>
 </div>
 </header>
@@ -2168,7 +2168,6 @@ document.querySelectorAll(".js-practice").forEach(box=>{
  });
 });
 </script>
-  <script type="module" src="ma-learning.js"></script>
   <script type="module" src="ma-system.js"></script>
 </body>
 </html>

@@ -3,14 +3,11 @@ import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
   signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, signOut, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig, ADMIN_UIDS } from "./firebase-config.js";
 
 const ready = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_")
   && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith("YOUR_");
-let auth = null, db = null, currentUser = null, studentData = {};
+let auth = null, currentUser = null;
 const appRoot = document.createElement("div");
 appRoot.className = "ma-system-overlay";
 appRoot.id = "maSystemOverlay";
@@ -51,26 +48,35 @@ appRoot.addEventListener("click", e => { if (e.target === appRoot) closePanel();
 
 if (ready) {
  const app = initializeApp(firebaseConfig);
- auth = getAuth(app); db = getFirestore(app);
- onAuthStateChanged(auth, async user => {
+ auth = getAuth(app);
+ onAuthStateChanged(auth, user => {
   currentUser = user;
-  studentData = {};
-  if (user) {
-   const ref = doc(db, "students", user.uid);
-   const snap = await getDoc(ref);
-   if (!snap.exists()) {
-    await setDoc(ref, { displayName: user.displayName || "", email: user.email || "", createdAt: serverTimestamp(), progress: {}, quizResults: {}, xp: 0, badges: [] });
-   } else studentData = snap.data() || {};
-   updateAccountIcon();
-   if (appRoot.classList.contains("open")) render();
-  } else { updateAccountIcon(); if (appRoot.classList.contains("open")) render(); }
+  updateAccountIcon();
+  if (appRoot.classList.contains("open")) render();
  });
 } else {
  updateAccountIcon();
 }
 function updateAccountIcon() {
  const btn = document.querySelector("#maAccountBtn");
- if (btn) { btn.innerHTML = currentUser ? '<i class="fa-solid fa-user-check"></i>' : '<i class="fa-regular fa-user"></i>'; btn.title = currentUser ? (currentUser.displayName || currentUser.email) : labels.signIn; }
+ if (!btn) return;
+ const photo = currentUser?.photoURL || currentUser?.providerData?.find(p => p.providerId === "google.com")?.photoURL || "";
+ btn.replaceChildren();
+ btn.title = currentUser ? (currentUser.displayName || currentUser.email || labels.dashboard) : labels.signIn;
+ btn.setAttribute("aria-label", btn.title);
+ if (currentUser && photo) {
+  const img = document.createElement("img");
+  img.className = "ma-account-avatar";
+  img.src = photo;
+  img.alt = currentUser.displayName ? `صورة ${currentUser.displayName}` : "Google profile photo";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => { img.remove(); const icon = document.createElement("i"); icon.className = "fa-regular fa-user"; btn.appendChild(icon); };
+  btn.appendChild(img);
+ } else {
+  const icon = document.createElement("i");
+  icon.className = "fa-regular fa-user";
+  btn.appendChild(icon);
+ }
 }
 function render() {
  status.textContent = "";
@@ -104,12 +110,8 @@ function render() {
  }
  title.textContent = labels.dashboard;
  intro.textContent = `${currentUser.displayName || currentUser.email}`;
- const progress = studentData.progress || {};
- const total = Object.values(progress).filter(Boolean).length;
- const xp = studentData.xp || 0;
  body.innerHTML = `
-  <div class="ma-dashboard-row"><div class="ma-dashboard-stat"><strong>${total}</strong><div class="ma-system-muted">${tr("دروس مكتملة","Leçons terminées","Lessons completed")}</div></div><div class="ma-dashboard-stat"><strong>${xp} XP</strong><div class="ma-system-muted">${tr("النقاط","Points","Points")}</div></div></div>
-  <h3>${labels.progress}</h3><div class="ma-system-muted">${tr("تُحفظ إنجازاتك في حسابك.","Vos progrès sont enregistrés dans votre compte.","Your progress is saved to your account.")}</div>
+  <div class="ma-system-muted">${currentUser.email || ""}</div>
   <div class="ma-system-actions"><button class="ma-system-btn secondary" id="maLogout">${labels.logout}</button>${ADMIN_UIDS.includes(currentUser.uid)?'<button class="ma-system-btn" id="maAdmin">Admin</button>':''}</div>`;
  document.querySelector("#maLogout").onclick = async () => { await signOut(auth); say(tr("تم تسجيل الخروج.","Déconnecté.","Signed out."),"success"); render(); };
  document.querySelector("#maAdmin")?.addEventListener("click",()=>location.href="admin.html");
@@ -139,12 +141,6 @@ async function markLesson(key, button) {
   say(tr("تم حفظ تقدمك (+10 XP).","Progression enregistrée (+10 XP).","Progress saved (+10 XP)."),"success");
  } catch(e){say(authError(e),"error");}
 }
-if (course !== "home") document.querySelectorAll(".html-topic, .lesson").forEach((card,index)=>{
- const key=card.dataset.lessonId || card.querySelector(".html-topic-num,.lesson-number")?.textContent?.trim() || String(index+1);
- if (!card.querySelector(".ma-complete-btn")) {
-  const btn=document.createElement("button"); btn.type="button"; btn.className="ma-complete-btn"; btn.textContent=labels.done;
-  btn.addEventListener("click",()=>markLesson(key,btn)); card.appendChild(btn);
- }
-});
+
 
 // Admin page is intentionally UID-gated in the client and must also be protected by Firestore Rules.
