@@ -2157,6 +2157,13 @@ function checkJsPractice(box){
  }
  result.textContent=labels.success;
  result.classList.add("success");
+ if(window.MAAcademy?.awardPracticeXP){
+  const lessonIndex=Array.from(document.querySelectorAll('.js-practice')).indexOf(box);
+  window.MAAcademy.awardPracticeXP(lessonIndex).then(outcome=>{
+   if(outcome?.awarded) result.textContent += " (+10 XP)";
+   else if(outcome?.reason!=="signin" && outcome?.reason!=="error") result.textContent += " — "+(language==="fr"?"XP déjà obtenu":language==="en"?"XP already earned":"سبق الحصول على XP لهذا الدرس");
+  });
+ }
 }
 document.querySelectorAll(".js-practice").forEach(box=>{
  const check=box.querySelector(".js-check");

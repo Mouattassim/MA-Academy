@@ -2260,6 +2260,12 @@ document.querySelectorAll(".py-practice").forEach((panel)=>{
     const required=pythonPracticeTasks[index].required;
     if(!required.every(token=>code.includes(token))){show(t.missing,false);return;}
     show(t.success,true);
+    if(window.MAAcademy?.awardPracticeXP){
+      window.MAAcademy.awardPracticeXP(index).then(outcome=>{
+        if(outcome?.awarded) show(t.success+" (+10 XP)",true);
+        else if(outcome?.reason!=="signin" && outcome?.reason!=="error") show(t.success+" — "+(language==="fr"?"XP déjà obtenu":language==="en"?"XP already earned":"سبق الحصول على XP لهذا الدرس"),true);
+      });
+    }
   });
   clear.addEventListener("click",()=>{
     editor.value="";

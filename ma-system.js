@@ -4,7 +4,7 @@ import {
   signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail, signOut, updateProfile
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp
+  getFirestore, doc, getDoc, setDoc, updateDoc, runTransaction, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { firebaseConfig, ADMIN_UIDS } from "./firebase-config.js";
 
@@ -40,11 +40,15 @@ const languages = [
 ];
 function say(message, kind="") { status.textContent = message; status.className = "ma-system-status " + kind; }
 function openPanel() { appRoot.classList.add("open"); render(); }
-function closePanel() { appRoot.classList.remove("open"); }
+function closePanel() {
+ // The login screen is mandatory until Firebase confirms an authenticated user.
+ if (ready && !currentUser) return;
+ appRoot.classList.remove("open");
+ }
 document.querySelector("#maAccountBtn")?.addEventListener("click", openPanel);
 document.querySelector("#maSystemClose").addEventListener("click", closePanel);
-appRoot.addEventListener("click", e => { if (e.target === appRoot) closePanel(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+appRoot.addEventListener("click", e => { if (e.target === appRoot && (!ready || currentUser)) closePanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && (!ready || currentUser)) closePanel(); });
 
 if (ready) {
  const app = initializeApp(firebaseConfig);
@@ -53,7 +57,16 @@ if (ready) {
   currentUser = user;
   if (user) await ensureStudentRecord(user);
   updateAccountIcon();
-  if (appRoot.classList.contains("open")) render();
+  if (!user) {
+   // Ask visitors to sign in as soon as they enter any page using this shared script.
+   openPanel();
+   const closeButton = document.querySelector("#maSystemClose");
+   if (closeButton) closeButton.hidden = true;
+  } else {
+   const closeButton = document.querySelector("#maSystemClose");
+   if (closeButton) closeButton.hidden = false;
+   if (appRoot.classList.contains("open")) render();
+  }
  });
 } else updateAccountIcon();
 
@@ -84,7 +97,7 @@ function render() {
  status.textContent = "";
  if (!ready) { title.textContent = labels.signIn; intro.textContent = labels.setup; body.innerHTML = `<p class="ma-system-muted">${labels.setup}</p>`; return; }
  if (!currentUser) {
-  title.textContent = labels.signIn; intro.textContent = tr("الدروس متاحة للجميع. سجّل الدخول لحفظ إنجازاتك.","Les cours sont ouverts à tous. Connectez-vous pour enregistrer vos progrès.","Lessons are open to everyone. Sign in to save your progress.");
+  title.textContent = labels.signIn; intro.textContent = tr("يرجى تسجيل الدخول أو إنشاء حساب للمتابعة إلى MA Academy.","Connectez-vous ou créez un compte pour accéder à MA Academy.","Please sign in or create an account to continue to MA Academy.");
   body.innerHTML = `
    <div class="ma-system-field"><label>${labels.email}</label><input id="maEmail" type="email" autocomplete="email"></div>
    <div class="ma-system-field"><label>${labels.password}</label><input id="maPassword" type="password" autocomplete="current-password"></div>
@@ -146,4 +159,40 @@ async function markLesson(key, button) {
   say(tr("تم حفظ تقدمك (+10 XP).","Progression enregistrée (+10 XP).","Progress saved (+10 XP)."),"success");
  } catch(e) { say(authError(e),"error"); }
 }
-window.MAAcademy = { refreshStudentData };
+
+// Award XP only once for each successfully checked practice in each course.
+async function awardPracticeXP(lessonIndex) {
+ if (!ready || !currentUser || !db) {
+  openPanel();
+  if (ready) say(tr("سجّل الدخول أولاً حتى تحفظ نقاطك.","Connectez-vous pour enregistrer vos points.","Sign in first to save your XP."), "error");
+  return { awarded:false, reason:"signin" };
+ }
+ const path = location.pathname.toLowerCase();
+ const course = path.includes("html.html") ? "html" : path.includes("css.html") ? "css" : path.includes("js.html") ? "javascript" : path.includes("py.html") ? "python" : "course";
+ const key = `practice_${course}_${String(lessonIndex).replace(/[^a-zA-Z0-9_-]/g,"_")}`;
+ const ref = doc(db, "students", currentUser.uid);
+ try {
+  const outcome = await runTransaction(db, async transaction => {
+   const snap = await transaction.get(ref);
+   const data = snap.exists() ? (snap.data() || {}) : {};
+   const progress = data.progress || {};
+   if (progress[key]) return { awarded:false, xp:Number(data.xp)||0 };
+   const xp = (Number(data.xp)||0) + 10;
+   transaction.set(ref, { progress:{...progress, [key]:true}, xp }, { merge:true });
+   return { awarded:true, xp };
+  });
+  await refreshStudentData();
+  if (outcome.awarded) {
+   say(tr("ممتاز! حصلت على +10 XP.","Bravo ! Vous avez gagné +10 XP.","Great! You earned +10 XP."), "success");
+  } else {
+   say(tr("لقد حصلت على نقاط هذا الدرس سابقاً؛ لا يمكن تكرارها.","Vous avez déjà obtenu les points de cette leçon.","You already earned XP for this lesson."), "success");
+  }
+  return outcome;
+ } catch (e) {
+  console.warn("Could not award practice XP", e);
+  say(authError(e), "error");
+  return { awarded:false, reason:"error" };
+ }
+}
+
+window.MAAcademy = { refreshStudentData, awardPracticeXP };

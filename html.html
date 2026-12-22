@@ -2967,6 +2967,13 @@ document.addEventListener("click",event=>{
  }
  result.className="practice-result success";
  result.textContent=ui.success;
+ const lessonIndex=box.dataset.practice || "0";
+ if(window.MAAcademy?.awardPracticeXP){
+  window.MAAcademy.awardPracticeXP(lessonIndex).then(outcome=>{
+   if(outcome?.awarded) result.textContent += " (+10 XP)";
+   else if(outcome?.reason!=="signin" && outcome?.reason!=="error") result.textContent += " — "+(language==="fr"?"XP déjà obtenu":language==="en"?"XP already earned":"سبق الحصول على XP لهذا الدرس");
+  });
+ }
 });
 
 /* ================= INITIAL SETTINGS ================= */

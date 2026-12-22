@@ -2780,6 +2780,14 @@ document.getElementById("year").textContent =
    const verdict=check(input.value,required,lang);
    result.textContent=verdict.text;
    result.className='practice-result '+(verdict.ok?'success':'error');
+   if(verdict.ok && window.MAAcademy?.awardPracticeXP){
+    const lessonIndex=Array.from(document.querySelectorAll('.css-practice')).indexOf(box);
+    window.MAAcademy.awardPracticeXP(lessonIndex).then(outcome=>{
+     const lang=document.documentElement.lang||'ar';
+     if(outcome?.awarded) result.textContent += ' (+10 XP)';
+     else if(outcome?.reason!=='signin' && outcome?.reason!=='error') result.textContent += ' — '+(lang==='fr'?'XP déjà obtenu':lang==='en'?'XP already earned':'سبق الحصول على XP لهذا الدرس');
+    });
+   }
   });
   box.querySelector('.clear-css').addEventListener('click',()=>{
    input.value='';result.textContent='';result.className='practice-result';

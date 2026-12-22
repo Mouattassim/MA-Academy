@@ -24,3 +24,6 @@ How to apply:
 
 The language chooser links to html.html, css.html, js.html and py.html.
 Student XP is read from students/{uid}.xp in Firestore. The current Firestore rules already permit each signed-in student to read their own student document.
+
+
+XP reward update: a successful code check in HTML, CSS, JavaScript, or Python awards 10 XP once per practice lesson. The award is stored in students/{uid}.progress and uses a Firestore transaction to prevent duplicate claims. Sign-in is required.
