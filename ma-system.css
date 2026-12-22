@@ -19,3 +19,15 @@
 .ma-dashboard-stat { padding:13px; background:var(--card2,#171717); border-radius:12px; flex:1; min-width:120px; }
 .ma-dashboard-row { display:flex; gap:10px; flex-wrap:wrap; margin:15px 0; }
 @media(max-width:520px) { .ma-system-panel { padding:18px; } .ma-account-btn { flex-basis:39px; width:39px; height:39px; } }
+
+/* Site-wide student profile and language chooser */
+.ma-profile-head{display:flex;align-items:center;gap:14px;margin:18px 0;padding:14px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:15px;background:var(--card2,#171717)}
+.ma-profile-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:rgba(0,145,255,.13);font-size:23px}
+.ma-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.ma-profile-ident{min-width:0;display:grid;gap:4px}.ma-profile-ident strong{font-size:1rem}.ma-profile-ident span{font-size:.85rem;color:var(--muted,#a1a1aa);overflow-wrap:anywhere}
+.ma-dashboard-stat{display:grid;gap:4px}.ma-dashboard-stat strong{font-size:1.25rem;color:#16a5ff}.ma-dashboard-stat span{font-size:.78rem;color:var(--muted,#a1a1aa)}
+.ma-language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+.ma-language-card{display:flex;align-items:center;gap:11px;min-width:0;padding:14px;text-decoration:none;color:var(--text,#fff);background:var(--card2,#171717);border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;transition:transform .2s,border-color .2s}
+.ma-language-card:hover{transform:translateY(-2px);border-color:#159cff}.ma-language-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:rgba(0,145,255,.13);color:#159cff;font-size:21px}
+.ma-language-copy{display:grid;gap:3px;min-width:0}.ma-language-copy strong{font-size:.95rem}.ma-language-copy small{font-size:.72rem;line-height:1.45;color:var(--muted,#a1a1aa)}.ma-language-arrow{margin-inline-start:auto;font-size:.75rem;color:var(--muted,#a1a1aa)}
+@media(max-width:440px){.ma-language-grid{grid-template-columns:1fr}.ma-profile-head{padding:11px}.ma-system-panel{max-height:90vh}}
